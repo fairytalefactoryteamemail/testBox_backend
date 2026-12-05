@@ -1,0 +1,164 @@
+
+@baseUrl = https://testbox.taleai.ir
+
+
+# Test account
+@phone = 09231424483
+@password = YOUR_CURRENT_PASSWORD
+@newPassword = YOUR_NEW_PASSWORD
+@deviceId = local-test-device-001
+@deviceName = XAMPP Test Client
+
+# Tokens: copy values from successful responses
+@accessToken = rjw8INWqoWeAdpMNr3Lk3DT7mjHDCgonTuGelcK-Pvc
+@refreshToken = TNJxuGjX77XKEN_K5PFgAQ6Ezw9AI38i71M72qahNAeKP_dtnufKKzOQn38tfhQF
+
+
+# Keep the old refresh token only for the rotation test
+@oldRefreshToken = kRPaubn2fdqg67EyJLe8K3ewfchO8hjfZf5tij-PFQqOAGH7LdqjtED88s4-0SxX
+
+
+# OTP: read locally from storage/logs/otp-dev.log
+@otpCode = 81326
+
+
+### 00 - Health check
+GET {{baseUrl}}/health
+
+
+##################################################
+# A. REGISTRATION (ONLY FOR A NEW ACCOUNT)
+##################################################
+
+### 01 - Request registration OTP
+POST {{baseUrl}}/v1/auth/register/request-code
+Content-Type: application/json
+
+{
+  "phone": "{{phone}}"
+}
+
+
+### 02 - Complete registration
+# Read OTP from storage/logs/otp-dev.log
+POST {{baseUrl}}/v1/auth/register/complete
+Content-Type: application/json
+
+{
+  "phone": "{{phone}}",
+  "code": "{{otpCode}}",
+  "password": "{{password}}",
+  "device_id": "{{deviceId}}",
+  "device_name": "{{deviceName}}"
+}
+
+
+##################################################
+# B. LOGIN
+##################################################
+
+### 03 - Login (no SMS required)
+POST {{baseUrl}}/v1/auth/login
+Content-Type: application/json
+
+{
+  "phone": "{{phone}}",
+  "password": "{{password}}",
+  "device_id": "{{deviceId}}",
+  "device_name": "{{deviceName}}"
+}
+
+
+##################################################
+# C. AUTHENTICATED REQUESTS
+##################################################
+
+### 04 - Get current user
+GET {{baseUrl}}/v1/auth/me
+Authorization: Bearer {{accessToken}}
+
+
+##################################################
+# D. REFRESH TOKEN ROTATION
+##################################################
+
+### 05 - Refresh session
+# Save BOTH new tokens from the response.
+# Copy the previous refresh token into @oldRefreshToken first.
+POST {{baseUrl}}/v1/auth/refresh
+Content-Type: application/json
+
+{
+  "refresh_token": "{{refreshToken}}"
+}
+
+
+### 06 - Verify new access token
+# Update @accessToken with the NEW access token from step 05.
+GET {{baseUrl}}/v1/auth/me
+Authorization: Bearer {{accessToken}}
+
+
+### 07 - Replay old refresh token
+# This should fail with invalid_refresh_token.
+# Warning: replay detection may revoke the entire session.
+POST {{baseUrl}}/v1/auth/refresh
+Content-Type: application/json
+
+{
+  "refresh_token": "{{oldRefreshToken}}"
+}
+
+
+##################################################
+# E. LOGOUT
+##################################################
+
+### 08 - Logout current session
+# Use the latest access token.
+POST {{baseUrl}}/v1/auth/logout
+Authorization: Bearer {{accessToken}}
+
+
+### 09 - Verify logout
+# Expected: unauthorized / invalid access token.
+GET {{baseUrl}}/v1/auth/me
+Authorization: Bearer {{accessToken}}
+
+
+##################################################
+# F. PASSWORD RESET
+##################################################
+
+### 10 - Request password reset OTP
+POST {{baseUrl}}/v1/auth/password/reset/request-code
+Content-Type: application/json
+
+{
+  "phone": "{{phone}}"
+}
+
+
+### 11 - Complete password reset
+# Read the NEW OTP from storage/logs/otp-dev.log.
+# All active sessions should be revoked.
+POST {{baseUrl}}/v1/auth/password/reset/complete
+Content-Type: application/json
+
+{
+  "phone": "{{phone}}",
+  "code": "{{otpCode}}",
+  "new_password": "{{newPassword}}"
+}
+
+
+### 12 - Login with new password
+POST {{baseUrl}}/v1/auth/login
+Content-Type: application/json
+
+{
+  "phone": "{{phone}}",
+  "password": "{{newPassword}}",
+  "device_id": "{{deviceId}}",
+  "device_name": "{{deviceName}}"
+}

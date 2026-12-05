@@ -1,0 +1,6 @@
+# The private folders below each have their own Require all denied rule.
+# This project root is only for local XAMPP development, never use it as cPanel Document Root.
+Options -Indexes
+<FilesMatch "^(README\.md|\.gitignore)$">
+    Require all denied
+</FilesMatch>
