@@ -15,8 +15,10 @@ final class PasswordHasher
 
         preg_match_all('/./us', $password, $characters);
         $length = count($characters[0] ?? []);
-        if ($length < 12 || strlen($password) > 1024) {
-            throw new ApiException(422, 'weak_password', 'Password must contain at least 12 characters and be at most 1024 bytes.');
+
+        // تغییر از ۱۲ به ۸ کاراکتر
+        if ($length < 8 || strlen($password) > 1024) {
+            throw new ApiException(422, 'weak_password', 'Password must contain at least 8 characters and be at most 1024 bytes.');
         }
 
         if (!$this->supportsArgon2id() && strlen($password) > 72) {
@@ -39,6 +41,7 @@ final class PasswordHasher
         if (!is_string($hash)) {
             throw new \RuntimeException('Password hashing failed.');
         }
+
         return $hash;
     }
 
@@ -56,6 +59,7 @@ final class PasswordHasher
                 'threads' => 1,
             ]);
         }
+
         return password_needs_rehash($hash, PASSWORD_DEFAULT);
     }
 

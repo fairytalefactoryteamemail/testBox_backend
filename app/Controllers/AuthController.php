@@ -71,6 +71,7 @@ final class AuthController
         Response::json(['ok' => true, 'message' => 'Signed out.']);
     }
 
+    // متد me (فقط یک بار تعریف شده و شامل فیلدهای جدید است)
     public function me(): never
     {
         $token = Request::bearerToken();
@@ -78,12 +79,16 @@ final class AuthController
             throw new ApiException(401, 'unauthorized', 'A valid access token is required.');
         }
         $session = $this->authService->authenticateAccessToken($token);
+        $user = $this->authService->getUserById((int)$session['user_id']);
+
         Response::json([
             'ok' => true,
             'data' => [
                 'user' => [
-                    'id' => (int)$session['user_id'],
-                    'phone' => $session['phone'],
+                    'id' => (int)$user['id'],
+                    'phone' => $user['phone'],
+                    'full_name' => $user['full_name'],
+                    'avatar_url' => $user['avatar_url'],
                 ],
                 'session' => [
                     'id' => (int)$session['session_id'],
@@ -98,6 +103,7 @@ final class AuthController
         $body = Request::json($this->maxRequestBytes);
         $phone = AuthService::normalizeIranianPhone($this->requiredString($body, 'phone', 32));
         $this->authService->requestPasswordResetCode($phone, Request::clientIp());
+
         Response::json([
             'ok' => true,
             'message' => 'If an account exists for this number, a verification code has been sent.',
@@ -111,8 +117,34 @@ final class AuthController
         $phone = AuthService::normalizeIranianPhone($this->requiredString($body, 'phone', 32));
         $code = $this->requiredString($body, 'code', 12);
         $newPassword = $this->requiredString($body, 'new_password', 1024, false);
+
         $this->authService->completePasswordReset($phone, $code, $newPassword);
         Response::json(['ok' => true, 'message' => 'Password changed. Please sign in again.']);
+    }
+
+    // متد جدید برای آپدیت پروفایل
+    public function updateProfile(): never
+    {
+        $token = Request::bearerToken();
+        if ($token === null) {
+            throw new ApiException(401, 'unauthorized', 'A valid access token is required.');
+        }
+        $session = $this->authService->authenticateAccessToken($token);
+
+        $fullName = $_POST['full_name'] ?? null;
+        $avatarFile = $_FILES['avatar'] ?? null;
+
+        $this->authService->updateProfile((int)$session['user_id'], $fullName, $avatarFile);
+
+        $updatedUser = $this->authService->getUserById((int)$session['user_id']);
+        Response::json([
+            'ok' => true,
+            'message' => 'Profile updated successfully.',
+            'data' => [
+                'full_name' => $updatedUser['full_name'],
+                'avatar_url' => $updatedUser['avatar_url'],
+            ]
+        ]);
     }
 
     private function requiredString(array $body, string $key, int $maxBytes, bool $trimValue = true): string

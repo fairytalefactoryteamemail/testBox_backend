@@ -171,6 +171,7 @@ $routes = [
     'GET /v1/auth/me' => [$controller, 'me'],
     'POST /v1/auth/password/reset/request-code' => [$controller, 'passwordResetRequestCode'],
     'POST /v1/auth/password/reset/complete' => [$controller, 'passwordResetComplete'],
+    'POST /v1/auth/profile' => [$controller, 'updateProfile'],
 ];
 
 $routeKey = $method . ' ' . $path;

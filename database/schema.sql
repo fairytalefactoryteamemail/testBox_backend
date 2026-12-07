@@ -1,13 +1,12 @@
 -- TestBox Authentication Core
--- Compatible with MariaDB 10.11+ and 11.4+
--- Import this file into an EMPTY database named testbox_auth.
-
 SET NAMES utf8mb4;
 SET time_zone = '+00:00';
 
 CREATE TABLE IF NOT EXISTS users (
     id BIGINT UNSIGNED NOT NULL AUTO_INCREMENT,
     phone VARCHAR(16) NOT NULL,
+    full_name VARCHAR(100) NULL COMMENT 'User display name',
+    avatar_url VARCHAR(255) NULL COMMENT 'Path to profile picture',
     password_hash VARCHAR(255) NOT NULL,
     phone_verified_at DATETIME NOT NULL,
     status TINYINT UNSIGNED NOT NULL DEFAULT 1 COMMENT '1=active, 0=disabled',
@@ -46,7 +45,7 @@ CREATE TABLE IF NOT EXISTS rate_limits (
 CREATE TABLE IF NOT EXISTS auth_sessions (
     id BIGINT UNSIGNED NOT NULL AUTO_INCREMENT,
     user_id BIGINT UNSIGNED NOT NULL,
-    device_id VARCHAR(100) NULL COMMENT 'Client label only; not a security proof',
+    device_id VARCHAR(100) NULL,
     device_name VARCHAR(120) NULL,
     access_token_hash BINARY(32) NOT NULL,
     access_expires_at DATETIME NOT NULL,
@@ -77,6 +76,3 @@ CREATE TABLE IF NOT EXISTS auth_refresh_tokens (
     CONSTRAINT fk_refresh_session FOREIGN KEY (session_id) REFERENCES auth_sessions(id) ON DELETE CASCADE,
     CONSTRAINT fk_refresh_replacement FOREIGN KEY (replaced_by_id) REFERENCES auth_refresh_tokens(id) ON DELETE SET NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
-
--- Optional initial admin role is deliberately NOT created here.
--- Administrative access must be added explicitly after deployment.

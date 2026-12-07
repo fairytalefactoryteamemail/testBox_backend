@@ -442,4 +442,114 @@ final class AuthService
         }
         return [$deviceId, $deviceName];
     }
+
+        // این متد را به انتهای کلاس AuthService اضافه کنید:
+    public function getUserById(int $userId): array
+    {
+        $statement = $this->pdo->prepare('SELECT id, phone, full_name, avatar_url FROM users WHERE id = ? LIMIT 1');
+        $statement->execute([$userId]);
+        $user = $statement->fetch();
+        if (!$user) {
+            throw new ApiException(404, 'user_not_found', 'User not found.');
+        }
+        return $user;
+    }
+
+    public function updateProfile(int $userId, ?string $fullName, ?array $avatarFile): void
+    {
+        $updates = [];
+        $params = [];
+
+        if ($fullName !== null) {
+            $fullName = trim($fullName);
+            if (mb_strlen($fullName) > 100) {
+                throw new ApiException(422, 'invalid_input', 'Full name is too long.');
+            }
+            $updates[] = 'full_name = ?';
+            $params[] = $fullName;
+        }
+
+        if ($avatarFile !== null && isset($avatarFile['tmp_name']) && $avatarFile['error'] === UPLOAD_ERR_OK) {
+            $allowedTypes = ['image/jpeg', 'image/png', 'image/webp'];
+            $finfo = finfo_open(FILEINFO_MIME_TYPE);
+            $mimeType = finfo_file($finfo, $avatarFile['tmp_name']);
+            finfo_close($finfo);
+
+            if (!in_array($mimeType, $allowedTypes)) {
+                throw new ApiException(422, 'invalid_file_type', 'Only JPG, PNG, and WebP images are allowed.');
+            }
+
+            if ($avatarFile['size'] > 5 * 1024 * 1024) {
+                throw new ApiException(422, 'file_too_large', 'Image size must be less than 5MB before compression.');
+            }
+
+            $uploadDir = TESTBOX_PRIVATE_ROOT . '/storage/avatars/';
+            if (!is_dir($uploadDir)) {
+                mkdir($uploadDir, 0755, true);
+            }
+
+            $newFilename = $this->resizeAndSaveImage($avatarFile['tmp_name'], $uploadDir, $userId);
+            $avatarUrl = '/storage/avatars/' . $newFilename;
+            
+            $updates[] = 'avatar_url = ?';
+            $params[] = $avatarUrl;
+        }
+
+        if (empty($updates)) {
+            return;
+        }
+
+        $params[] = $userId;
+        $sql = 'UPDATE users SET ' . implode(', ', $updates) . ', updated_at = UTC_TIMESTAMP() WHERE id = ?';
+        $stmt = $this->pdo->prepare($sql);
+        $stmt->execute($params);
+    }
+
+    private function resizeAndSaveImage(string $sourcePath, string $uploadDir, int $userId): string
+    {
+        $imageInfo = getimagesize($sourcePath);
+        if (!$imageInfo) {
+            throw new ApiException(422, 'invalid_image', 'Invalid image file.');
+        }
+
+        $width = $imageInfo[0];
+        $height = $imageInfo[1];
+        $type = $imageInfo[2];
+
+        $srcImage = match($type) {
+            IMAGETYPE_JPEG => imagecreatefromjpeg($sourcePath),
+            IMAGETYPE_PNG => imagecreatefrompng($sourcePath),
+            IMAGETYPE_WEBP => imagecreatefromwebp($sourcePath),
+            default => throw new ApiException(422, 'invalid_image', 'Unsupported image format.')
+        };
+
+        // تغییر سایز به حداکثر 400x400 پیکسل با حفظ نسبت ابعاد
+        $maxWidth = 400;
+        $maxHeight = 400;
+        $ratio = min($maxWidth / $width, $maxHeight / $height);
+        $newWidth = (int)($width * $ratio);
+        $newHeight = (int)($height * $ratio);
+
+        $dstImage = imagecreatetruecolor($newWidth, $newHeight);
+
+        if ($type === IMAGETYPE_PNG || $type === IMAGETYPE_WEBP) {
+            imagealphablending($dstImage, false);
+            imagesavealpha($dstImage, true);
+            $transparent = imagecolorallocatealpha($dstImage, 255, 255, 255, 127);
+            imagefilledrectangle($dstImage, 0, 0, $newWidth, $newHeight, $transparent);
+        }
+
+        imagecopyresampled($dstImage, $srcImage, 0, 0, 0, 0, $newWidth, $newHeight, $width, $height);
+        
+        // ذخیره با فرمت JPG و کیفیت 85% برای کاهش شدید حجم
+        $finalFilename = 'avatar_' . $userId . '_' . time() . '.jpg';
+        $destPath = $uploadDir . $finalFilename;
+        imagejpeg($dstImage, $destPath, 85);
+
+        imagedestroy($srcImage);
+        imagedestroy($dstImage);
+
+        return $finalFilename;
+    }
+    
 }

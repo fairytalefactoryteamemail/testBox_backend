@@ -1,6 +1,7 @@
 <?php
 declare(strict_types=1);
 
+
 // XAMPP: the whole project is one folder, with app/ next to public/.
 // cPanel: the private code is outside the document root in testbox-auth-private/.
 $privateCandidates = [
