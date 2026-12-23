@@ -8,8 +8,13 @@ use Throwable;
 
 final class RateLimiter
 {
-    public function __construct(private PDO $pdo, private string $appKey)
+    private PDO $pdo;
+    private string $appKey;
+
+    public function __construct(PDO $pdo, string $appKey)
     {
+        $this->pdo = $pdo;
+        $this->appKey = $appKey;
     }
 
     public function consume(string $bucket, int $limit, int $windowSeconds): bool

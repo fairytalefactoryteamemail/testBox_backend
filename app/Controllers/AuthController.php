@@ -72,31 +72,33 @@ final class AuthController
     }
 
     // متد me (فقط یک بار تعریف شده و شامل فیلدهای جدید است)
-    public function me(): never
-    {
-        $token = Request::bearerToken();
-        if ($token === null) {
-            throw new ApiException(401, 'unauthorized', 'A valid access token is required.');
-        }
-        $session = $this->authService->authenticateAccessToken($token);
-        $user = $this->authService->getUserById((int)$session['user_id']);
+   public function me(): never
+{
+    $token = Request::bearerToken();
+    if ($token === null) {
+        throw new ApiException(401, 'unauthorized', 'A valid access token is required.');
+    }
+    $session = $this->authService->authenticateAccessToken($token);
+    $user = $this->authService->getUserById((int)$session['user_id']);
 
-        Response::json([
-            'ok' => true,
-            'data' => [
-                'user' => [
+    Response::json([
+        'ok' => true,
+        'data' => [
+               'user' => [
                     'id' => (int)$user['id'],
                     'phone' => $user['phone'],
                     'full_name' => $user['full_name'],
                     'avatar_url' => $user['avatar_url'],
+                    'coins' => (int)($user['coins'] ?? 0),
+                    'answered_questions' => (int)($user['answered_questions'] ?? 0),
                 ],
-                'session' => [
-                    'id' => (int)$session['session_id'],
-                    'absolute_expires_at' => $session['absolute_expires_at'],
-                ],
+            'session' => [
+                'id' => (int)$session['session_id'],
+                'absolute_expires_at' => $session['absolute_expires_at'],
             ],
-        ]);
-    }
+        ],
+    ]);
+}
 
     public function passwordResetRequestCode(): never
     {

@@ -162,3 +162,15 @@ Content-Type: application/json
   "device_id": "{{deviceId}}",
   "device_name": "{{deviceName}}"
 }
+
+
+
+### 15 - Start exam
+POST {{baseUrl}}/v1/exam/start
+Authorization: Bearer {{accessToken}}
+Content-Type: application/json
+
+{
+  "book_id": "110216",
+  "total_questions": 5
+}

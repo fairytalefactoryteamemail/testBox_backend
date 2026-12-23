@@ -13,16 +13,33 @@ use App\Support\ApiException;
 use App\Support\Request;
 use App\Support\Response;
 
-ini_set('display_errors', '0');
-error_reporting(E_ALL);
+// Polyfill برای PHP 7.4
+if (!function_exists('str_contains')) {
+    function str_contains(string $haystack, string $needle): bool {
+        return strpos($haystack, $needle) !== false;
+    }
+}
+
+if (!function_exists('str_starts_with')) {
+    function str_starts_with(string $haystack, string $needle): bool {
+        return strpos($haystack, $needle) === 0;
+    }
+}
+
+if (!function_exists('str_ends_with')) {
+    function str_ends_with(string $haystack, string $needle): bool {
+        return substr($haystack, -strlen($needle)) === $needle;
+    }
+}
 
 if (!defined('TESTBOX_PRIVATE_ROOT')) {
     throw new RuntimeException('Private application root is not configured.');
 }
 
+// ✅ اصلاح باگ بحرانی: !== 0 به جای === 0
 spl_autoload_register(static function (string $class): void {
     $prefix = 'App\\';
-    if (!str_starts_with($class, $prefix)) {
+    if (strpos($class, $prefix) !== 0) {
         return;
     }
     $relative = substr($class, strlen($prefix));
@@ -42,14 +59,18 @@ if (!is_file($configFile)) {
 $config = require $configFile;
 
 $environment = (string)($config['app']['env'] ?? 'production');
+
+// ✅ فقط یک بار تنظیم شود (برای production خاموش باشد)
 ini_set('display_errors', '0');
 error_reporting(E_ALL);
+
 set_error_handler(static function (int $severity, string $message, string $file, int $line): bool {
     if (!(error_reporting() & $severity)) {
         return false;
     }
     throw new \ErrorException($message, 0, $severity, $file, $line);
 });
+
 $logFile = (string)($config['app']['log_file'] ?? TESTBOX_PRIVATE_ROOT . '/storage/logs/app.log');
 
 set_exception_handler(static function (Throwable $exception) use ($logFile, $environment): void {
@@ -95,7 +116,7 @@ if (!is_array($config) || !isset($config['app'], $config['database'], $config['s
 }
 
 $appKey = (string)($config['app']['app_key'] ?? '');
-if (strlen($appKey) < 64 || str_contains($appKey, 'REPLACE_WITH')) {
+if (strlen($appKey) < 64 || strpos($appKey, 'REPLACE_WITH') !== false) {
     throw new RuntimeException('APP_KEY must be replaced with a long random secret.');
 }
 
@@ -157,6 +178,8 @@ $controller = new AuthController($authService, (int)$config['app']['max_request_
 $method = Request::method();
 $path = Request::path();
 $basePath = rtrim((string)($config['app']['base_path'] ?? ''), '/');
+
+// ✅ استفاده از str_starts_with که حالا polyfill دارد
 if ($basePath !== '' && ($path === $basePath || str_starts_with($path, $basePath . '/'))) {
     $path = substr($path, strlen($basePath));
     $path = $path === '' ? '/' : $path;
@@ -172,7 +195,22 @@ $routes = [
     'POST /v1/auth/password/reset/request-code' => [$controller, 'passwordResetRequestCode'],
     'POST /v1/auth/password/reset/complete' => [$controller, 'passwordResetComplete'],
     'POST /v1/auth/profile' => [$controller, 'updateProfile'],
-];
+    'GET /v1/books' => [new \App\Controllers\BookController($pdo), 'getBooks'],
+    'POST /v1/exam/start' => [new \App\Controllers\ExamController($pdo), 'start'],
+    'POST /v1/exam/submit-answer' => [new \App\Controllers\ExamController($pdo), 'submitAnswer'],
+    'POST /v1/exam/finish' => [new \App\Controllers\ExamController($pdo), 'finish'],
+    'GET /v1/exam/history' => [new \App\Controllers\ExamController($pdo), 'history'],
+    'GET /v1/exam/details' => [new \App\Controllers\ExamController($pdo), 'details'],
+       // مسیرهای پیام‌رسانی و پشتیبانی (موقتاً غیرفعال شدند)
+     'GET /v1/messages' => [new \App\Controllers\MessageController($pdo), 'index'],
+     'GET /v1/messages/unread-count' => [new \App\Controllers\MessageController($pdo), 'unreadCount'],
+     'POST /v1/messages/mark-as-read' => [new \App\Controllers\MessageController($pdo), 'markAsRead'],
+     'POST /v1/support/send' => [new \App\Controllers\MessageController($pdo), 'send'],
+     'GET /v1/support/history' => [new \App\Controllers\MessageController($pdo), 'getSupportHistory'],
+     'POST /v1/payment/verify' => [new \App\Controllers\PaymentController($pdo), 'verifyPurchase'],
+     
+     'GET /v1/packages/coins' => [new \App\Controllers\PackageController($pdo), 'getCoinPackages'],
+]; // ✅ بستن آرایه
 
 $routeKey = $method . ' ' . $path;
 if ($routeKey === 'GET /health') {

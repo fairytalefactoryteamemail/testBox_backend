@@ -28,11 +28,11 @@ final class AuthService
         $value = strtr(trim($input), $digitsMap);
         $value = preg_replace('/[\s\-().]/u', '', $value) ?? '';
 
-        if (str_starts_with($value, '0098')) {
-            $value = '+98' . substr($value, 4);
-        } elseif (str_starts_with($value, '98')) {
-            $value = '+' . $value;
-        } elseif (preg_match('/^09\d{9}$/', $value)) {
+        if (strpos($value, '0098') === 0) {
+    $value = '+98' . substr($value, 4);
+} elseif (strpos($value, '98') === 0) {
+    $value = '+' . $value;
+} elseif (preg_match('/^09\d{9}$/', $value)) {
             $value = '+98' . substr($value, 1);
         } elseif (preg_match('/^9\d{9}$/', $value)) {
             $value = '+98' . $value;
@@ -288,18 +288,36 @@ final class AuthService
         $this->otpService->request($phone, 'password_reset', $ip, $eligible);
     }
 
-    public function completePasswordReset(string $phone, string $code, string $newPassword): void
+       public function completePasswordReset(string $phone, string $code, string $newPassword): void
     {
         $this->passwordHasher->validate($newPassword);
         $this->validateOtpCode($code);
 
+        // 🔥 ۱. لاگ کردن ورودی‌ها 🔥
+        error_log("=== DEBUG START ===");
+        error_log("INPUT PHONE: " . var_export($phone, true));
+        error_log("INPUT CODE: " . var_export($code, true));
+
         $this->pdo->beginTransaction();
         try {
+            // 🔥 ۲. بیرون کشیدن همه رکوردهای این شماره از دیتابیس 🔥
+            $stmt = $this->pdo->prepare('SELECT id, phone, purpose, consumed_at, attempts FROM otp_challenges WHERE phone = ? ORDER BY id DESC LIMIT 3');
+            $stmt->execute([$phone]);
+            $records = $stmt->fetchAll();
+            error_log("DB RECORDS FOUND: " . var_export($records, true));
+
             $challenge = $this->otpService->latestChallengeForUpdate($phone, 'password_reset');
-            if (!$challenge || !$this->otpService->verifyLockedChallenge($challenge, $phone, 'password_reset', $code)) {
-                if ($challenge) {
-                    $this->otpService->markFailedAttempt($challenge);
-                }
+            
+            if (!$challenge) {
+                error_log("RESULT: Challenge is NULL. Throwing exception.");
+                $this->pdo->commit(); // جلوگیری از قفل ماندن ترنزکشن
+                throw new ApiException(422, 'invalid_or_expired_code', 'The verification code is invalid or expired.');
+            }
+
+            error_log("RESULT: Challenge found. ID: " . $challenge['id']);
+
+            if (!$this->otpService->verifyLockedChallenge($challenge, $phone, 'password_reset', $code)) {
+                $this->otpService->markFailedAttempt($challenge);
                 $this->pdo->commit();
                 throw new ApiException(422, 'invalid_or_expired_code', 'The verification code is invalid or expired.');
             }
@@ -307,6 +325,7 @@ final class AuthService
             $passwordHash = $this->passwordHasher->hash($newPassword);
             $update = $this->pdo->prepare('UPDATE users SET password_hash = ?, updated_at = UTC_TIMESTAMP() WHERE phone = ? AND status = 1');
             $update->execute([$passwordHash, $phone]);
+            
             if ($update->rowCount() !== 1) {
                 $this->otpService->consumeChallenge((int)$challenge['id']);
                 $this->pdo->commit();
@@ -319,6 +338,8 @@ final class AuthService
             $userId = (int)$findUser->fetchColumn();
             $this->revokeAllUserSessionsInsideTransaction($userId);
             $this->pdo->commit();
+            
+            error_log("=== DEBUG SUCCESS ===");
         } catch (Throwable $exception) {
             if ($this->pdo->inTransaction()) {
                 $this->pdo->rollBack();
@@ -329,6 +350,8 @@ final class AuthService
             throw $exception;
         }
     }
+    
+    
 
     private function createSession(int $userId, string $phone, ?string $deviceId, ?string $deviceName): array
     {
@@ -443,10 +466,15 @@ final class AuthService
         return [$deviceId, $deviceName];
     }
 
-        // این متد را به انتهای کلاس AuthService اضافه کنید:
     public function getUserById(int $userId): array
     {
-        $statement = $this->pdo->prepare('SELECT id, phone, full_name, avatar_url FROM users WHERE id = ? LIMIT 1');
+        $statement = $this->pdo->prepare(
+            'SELECT u.id, u.phone, u.full_name, u.avatar_url, u.coins,
+                    (SELECT COUNT(*) FROM examanswers ea 
+                     JOIN examattempts at ON ea.attempt_id = at.attempt_id 
+                     WHERE at.user_id = u.id) AS answered_questions
+             FROM users u WHERE u.id = ? LIMIT 1'
+        );
         $statement->execute([$userId]);
         $user = $statement->fetch();
         if (!$user) {

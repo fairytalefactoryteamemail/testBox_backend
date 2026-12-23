@@ -35,7 +35,7 @@ final class Request
 
         try {
             $decoded = json_decode($raw, true, 32, JSON_THROW_ON_ERROR);
-        } catch (\JsonException) {
+        } catch (\JsonException $e) {
             throw new ApiException(400, 'invalid_json', 'The JSON body is invalid.');
         }
 
