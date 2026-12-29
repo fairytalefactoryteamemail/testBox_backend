@@ -1,0 +1,1068 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#f7f8fc">
+    <title>ورود و ثبت‌نام | تست‌باکس</title>
+    <link rel="icon" type="image/svg+xml" href="favicon.svg">
+    
+       <!-- ✅ این اسکریپت باید قبل از CSS اجرا بشه -->
+    <script>
+        (function() {
+            const saved = localStorage.getItem('testbox-theme');
+            if (saved) document.documentElement.dataset.theme = saved;
+        })();
+    </script>
+    
+    
+    <link rel="stylesheet" href="base.css">
+    <style>
+        /* ===== Auth Page Layout ===== */
+        .auth-layout {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            min-height: 100vh;
+        }
+
+        /* ===== Showcase Panel (Right Side) ===== */
+        .auth-showcase {
+            position: relative;
+            background: linear-gradient(135deg, var(--primary) 0%, #4338ca 100%);
+            color: white;
+            padding: 48px 40px;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+        }
+
+        .auth-showcase-brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 20px;
+            font-weight: 900;
+            margin-bottom: 64px;
+            color: white;
+        }
+
+        .auth-brand-icon {
+            width: 40px;
+            height: 40px;
+            display: grid;
+            place-items: center;
+            background: rgba(255,255,255,0.2);
+            border-radius: 12px;
+        }
+
+        .auth-brand-icon svg {
+            width: 24px;
+            height: 24px;
+            stroke: white;
+            stroke-width: 2;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+        }
+
+        .auth-showcase-content {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .auth-eyebrow {
+            display: inline-block;
+            padding: 6px 14px;
+            background: rgba(255,255,255,0.15);
+            border-radius: 99px;
+            font-size: 12px;
+            font-weight: 700;
+            margin-bottom: 24px;
+            width: fit-content;
+        }
+
+        .auth-showcase-content h1 {
+            font-size: clamp(32px, 4vw, 48px);
+            font-weight: 900;
+            line-height: 1.3;
+            margin: 0 0 20px;
+            letter-spacing: -1px;
+        }
+
+        .auth-showcase-content h1 span {
+            color: #fde68a;
+        }
+
+        .auth-showcase-content > p {
+            font-size: 16px;
+            line-height: 1.9;
+            opacity: 0.9;
+            margin: 0 0 40px;
+            max-width: 420px;
+        }
+
+        .auth-benefits {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .auth-benefit {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+        }
+
+        .auth-benefit-icon {
+            width: 44px;
+            height: 44px;
+            flex-shrink: 0;
+            display: grid;
+            place-items: center;
+            background: rgba(255,255,255,0.15);
+            border-radius: 12px;
+        }
+
+        .auth-benefit-icon svg {
+            width: 22px;
+            height: 22px;
+            stroke: white;
+            stroke-width: 2;
+            fill: none;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+        }
+
+        .auth-benefit span {
+            display: flex;
+            flex-direction: column;
+            gap: 2px;
+        }
+
+        .auth-benefit strong {
+            font-size: 14px;
+            font-weight: 800;
+        }
+
+        .auth-benefit small {
+            font-size: 12px;
+            opacity: 0.8;
+        }
+
+        .auth-showcase-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-top: 24px;
+            border-top: 1px solid rgba(255,255,255,0.2);
+            font-size: 12px;
+            opacity: 0.7;
+        }
+
+        /* Decorative Circles */
+        .auth-decoration {
+            position: absolute;
+            border-radius: 50%;
+            border: 1px solid rgba(255,255,255,0.1);
+            pointer-events: none;
+        }
+
+        .auth-decoration-one {
+            width: 300px;
+            height: 300px;
+            top: -100px;
+            left: -100px;
+        }
+
+        .auth-decoration-two {
+            width: 200px;
+            height: 200px;
+            bottom: -50px;
+            right: -50px;
+        }
+
+        /* ===== Form Panel (Left Side) ===== */
+        .auth-main {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 40px;
+            background: var(--page);
+        }
+
+        .auth-form-container {
+            width: 100%;
+            max-width: 420px;
+        }
+
+        .auth-mobile-brand {
+            display: none;
+            align-items: center;
+            gap: 10px;
+            font-size: 18px;
+            font-weight: 900;
+            color: var(--text);
+            margin-bottom: 32px;
+        }
+
+        .auth-mobile-brand .auth-brand-icon {
+            background: var(--primary);
+        }
+
+        .auth-mobile-brand .auth-brand-icon svg {
+            stroke: white;
+        }
+
+        .auth-heading {
+            margin-bottom: 32px;
+        }
+
+        .auth-heading-kicker {
+            display: inline-block;
+            font-size: 11px;
+            font-weight: 800;
+            color: var(--primary);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 12px;
+        }
+
+        .auth-heading h2 {
+            font-size: 28px;
+            font-weight: 900;
+            margin: 0 0 8px;
+            color: var(--text);
+        }
+
+        .auth-heading p {
+            font-size: 14px;
+            color: var(--muted);
+            margin: 0;
+        }
+
+        /* Tabs */
+        .auth-tabs {
+            display: flex;
+            gap: 8px;
+            margin-bottom: 24px;
+            padding: 4px;
+            background: var(--surface-soft);
+            border-radius: var(--radius-md);
+        }
+
+        .auth-tab {
+            flex: 1;
+            padding: 10px;
+            border: none;
+            background: transparent;
+            color: var(--muted);
+            font-weight: 700;
+            font-size: 13px;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all .2s;
+        }
+
+        .auth-tab.active {
+            background: var(--surface);
+            color: var(--primary);
+            box-shadow: var(--shadow-sm);
+        }
+
+        /* Forms */
+        .auth-form {
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+
+        .auth-form.hidden {
+            display: none;
+        }
+
+        .auth-field {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+
+        .auth-field > span {
+            font-size: 13px;
+            font-weight: 700;
+            color: var(--text);
+        }
+
+     .auth-input {
+    width: 100%;
+    padding: 13px 16px;
+    border: 1.5px solid color-mix(in srgb, var(--muted) 50%, var(--surface));
+    border-radius: var(--radius-md);
+    background: var(--surface);
+    color: var(--text);
+    font-family: inherit;
+    font-size: 14px;
+    transition: border-color .2s, box-shadow .2s, background .2s;
+}
+
+.auth-input::placeholder {
+    color: var(--muted);
+    opacity: .75;
+}
+
+.auth-input:hover {
+    border-color: color-mix(in srgb, var(--muted) 55%, var(--surface));
+}
+
+.auth-input:focus {
+    outline: none;
+    border-color: var(--primary);
+    background: var(--primary-soft);
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(--primary) 15%, transparent);
+}
+
+        .auth-input::placeholder {
+            color: var(--muted);
+        }
+
+        .auth-extra {
+            display: flex;
+            justify-content: flex-end;
+            margin-top: -8px;
+        }
+
+        .auth-link {
+            font-size: 12px;
+            color: var(--primary);
+            font-weight: 600;
+            text-decoration: none;
+        }
+
+        .auth-link:hover {
+            text-decoration: underline;
+        }
+
+        .auth-submit {
+            width: 100%;
+            min-height: 48px;
+            margin-top: 8px;
+        }
+
+        .auth-submit span {
+            font-size: 18px;
+        }
+
+        /* Step Notes */
+        .auth-step-note {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 12px 16px;
+            background: var(--primary-soft);
+            border-radius: var(--radius-md);
+            font-size: 13px;
+            color: var(--text);
+            margin-bottom: 8px;
+        }
+
+        .auth-step-number {
+            width: 28px;
+            height: 28px;
+            flex-shrink: 0;
+            display: grid;
+            place-items: center;
+            background: var(--primary);
+            color: white;
+            border-radius: 50%;
+            font-weight: 900;
+            font-size: 14px;
+        }
+
+        .auth-form-title {
+            font-size: 20px;
+            font-weight: 900;
+            margin: 0 0 8px;
+            color: var(--text);
+        }
+
+        .auth-form-desc {
+            font-size: 13px;
+            color: var(--muted);
+            margin: 0 0 20px;
+            line-height: 1.7;
+        }
+
+        .auth-link-row {
+            text-align: center;
+            margin: 8px 0 0;
+        }
+
+        .auth-bottom-note {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            margin-top: 32px;
+            padding-top: 24px;
+            border-top: 1px solid var(--line);
+            font-size: 12px;
+            color: var(--muted);
+        }
+
+        .auth-security-icon {
+            width: 20px;
+            height: 20px;
+            display: grid;
+            place-items: center;
+            background: var(--success-soft);
+            color: var(--success);
+            border-radius: 50%;
+            font-size: 11px;
+            font-weight: 900;
+        }
+
+        /* ===== Responsive ===== */
+        @media (max-width: 900px) {
+            .auth-layout {
+                grid-template-columns: 1fr;
+            }
+
+            .auth-showcase {
+                display: none;
+            }
+
+            .auth-main {
+                padding: 24px 20px;
+            }
+
+            .auth-mobile-brand {
+                display: flex;
+            }
+
+            .auth-heading h2 {
+                font-size: 24px;
+            }
+        }
+
+        @media (max-width: 400px) {
+            .auth-main {
+                padding: 20px 16px;
+            }
+
+            .auth-heading h2 {
+                font-size: 22px;
+            }
+
+            .auth-tab {
+                font-size: 12px;
+                padding: 8px;
+            }
+        }
+
+        /* Dark Theme Adjustments */
+        html[data-theme="dark"] .auth-showcase {
+            background: linear-gradient(135deg, #4338ca 0%, #312e81 100%);
+        }
+        
+        /* Wrapper برای اینپوت + دکمه چشم */
+.auth-input-wrap {
+    position: relative;
+    display: flex;
+    align-items: center;
+}
+
+.auth-input-wrap .auth-input {
+    padding-left: 44px; /* جا برای دکمه چشم */
+}
+
+/* وقتی wrapper فوکوس می‌گیره، border آبی دور کل باکس */
+.auth-input-wrap:focus-within {
+    border-color: var(--primary);
+    border-radius: var(--radius-md);
+    box-shadow: 0 0 0 3px var(--primary-soft);
+}
+
+/* دکمه چشم */
+.auth-toggle-eye {
+    position: absolute;
+    left: 10px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 32px;
+    height: 32px;
+    display: grid;
+    place-items: center;
+    background: transparent;
+    border: none;
+    color: var(--muted);
+    cursor: pointer;
+    border-radius: 8px;
+    padding: 0;
+    transition: color .2s, background .2s;
+}
+
+.auth-toggle-eye svg {
+    width: 18px;
+    height: 18px;
+}
+
+.auth-toggle-eye:hover {
+    color: var(--primary);
+    background: var(--primary-soft);
+}
+
+.auth-toggle-eye:focus-visible {
+    outline: 2px solid var(--primary);
+    outline-offset: 2px;
+}
+
+/* فقط یکی از دو آیکون نمایش داده می‌شه */
+.auth-toggle-eye .eye-closed { display: none; }
+.auth-toggle-eye[aria-pressed="true"] .eye-open { display: none; }
+.auth-toggle-eye[aria-pressed="true"] .eye-closed { display: block; }
+.auth-back-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 16px;
+    margin-bottom: 24px;
+    color: var(--muted);
+    font-size: 13px;
+    font-weight: 600;
+    border-radius: var(--radius-md);
+    transition: color .2s, background .2s;
+}
+
+.auth-back-link:hover {
+    color: var(--primary);
+    background: var(--primary-soft);
+}
+
+.auth-back-link svg {
+    width: 16px;
+    height: 16px;
+}
+
+/* ===== Dark Theme: Auth Page Specific ===== */
+html[data-theme="dark"] .auth-showcase {
+    background: linear-gradient(135deg, #5b5fc7 0%, #4a4eb8 100%);
+}
+
+html[data-theme="dark"] .auth-main {
+    background: #1a1b2e;
+}
+
+html[data-theme="dark"] .auth-input {
+    background: #252640;
+    border-color: #3a3b5c;
+    color: #f0f1f5;
+}
+
+html[data-theme="dark"] .auth-input::placeholder {
+    color: #8b8da3;
+}
+
+html[data-theme="dark"] .auth-tabs {
+    background: #252640;
+}
+
+html[data-theme="dark"] .auth-tab.active {
+    background: #2d2e4a;
+    color: #9699ff;
+}
+
+html[data-theme="dark"] .auth-step-note {
+    background: #252640;
+    color: #f0f1f5;
+}
+
+html[data-theme="dark"] .auth-toggle-eye {
+    color: #8b8da3;
+}
+
+html[data-theme="dark"] .auth-toggle-eye:hover {
+    color: #9699ff;
+    background: #2d2e4a;
+}
+
+html[data-theme="dark"] .auth-back-link {
+    color: #a1a8b8;
+}
+
+html[data-theme="dark"] .auth-back-link:hover {
+    color: #9699ff;
+    background: #292a45;
+}
+    </style>
+</head>
+
+<body class="auth-page">
+
+<div class="auth-layout">
+
+    <!-- پنل معرفی (سمت راست) -->
+    <aside class="auth-showcase">
+        <a href="index.html" class="auth-showcase-brand">
+            <span class="auth-brand-icon">
+                <svg viewBox="0 0 32 32" fill="none">
+                    <rect x="3" y="3" width="26" height="26" rx="8"/>
+                    <path d="m9 16 4.5 4.5L23 11"/>
+                </svg>
+            </span>
+            <span>تست‌باکس</span>
+        </a>
+
+        <div class="auth-showcase-content">
+            <span class="auth-eyebrow">یادگیری هوشمند، تمرین هدفمند</span>
+
+            <h1>
+                هر سؤال،
+                <span>یک قدم به جلو.</span>
+            </h1>
+
+            <p>
+                تمرین کن، پاسخ‌ها را از کتاب درسی بررسی کن
+                و پیشرفتت را در طول زمان ببین.
+            </p>
+
+            <div class="auth-benefits">
+                <div class="auth-benefit">
+                    <span class="auth-benefit-icon">
+                        <svg viewBox="0 0 24 24">
+                            <path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v17H6.5A2.5 2.5 0 0 1 4 17.5z"/>
+                            <path d="M4 17.5A2.5 2.5 0 0 1 6.5 15H20M8 7h8M8 10h6"/>
+                        </svg>
+                    </span>
+                    <span>
+                        <strong>پاسخ مستند</strong>
+                        <small>ارجاع سؤال به کتاب و صفحه مرتبط</small>
+                    </span>
+                </div>
+
+                <div class="auth-benefit">
+                    <span class="auth-benefit-icon">
+                        <svg viewBox="0 0 24 24">
+                            <path d="M3 3v18h18"/>
+                            <path d="m7 14 4-4 4 3 6-7"/>
+                        </svg>
+                    </span>
+                    <span>
+                        <strong>پیگیری پیشرفت</strong>
+                        <small>نتایج آزمون‌ها همیشه همراهت هستند</small>
+                    </span>
+                </div>
+
+                <div class="auth-benefit">
+                    <span class="auth-benefit-icon">
+                        <svg viewBox="0 0 24 24">
+                            <circle cx="12" cy="12" r="9"/>
+                            <path d="M12 7v10M9 9h5a2 2 0 0 1 0 4h-4a2 2 0 0 0 0 4h5"/>
+                        </svg>
+                    </span>
+                    <span>
+                        <strong>شروع رایگان</strong>
+                        <small>۱۰۰ سکه رایگان برای شروع تمرین</small>
+                    </span>
+                </div>
+            </div>
+        </div>
+
+        <div class="auth-showcase-footer">
+            <span>محصولی از کارخانه افسانه‌ها</span>
+            <span>Fairy Tale Factory</span>
+        </div>
+
+        <div class="auth-decoration auth-decoration-one"></div>
+        <div class="auth-decoration auth-decoration-two"></div>
+    </aside>
+
+    <!-- بخش فرم‌ها (سمت چپ) -->
+    <main class="auth-main">
+        <div class="auth-form-container">
+
+            <a href="index.html" class="auth-mobile-brand">
+                <span class="auth-brand-icon">
+                    <svg viewBox="0 0 32 32" fill="none">
+                        <rect x="3" y="3" width="26" height="26" rx="8"/>
+                        <path d="m9 16 4.5 4.5L23 11"/>
+                    </svg>
+                </span>
+                تست‌باکس
+            </a>
+<a href="index.html" class="auth-back-link">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <line x1="19" y1="12" x2="5" y2="12"/>
+        <polyline points="12 19 5 12 12 5"/>
+    </svg>
+    بازگشت به صفحه اصلی
+</a>
+            <div class="auth-heading">
+                <span class="auth-heading-kicker">حساب کاربری تست‌باکس</span>
+                <h2>شروع کنیم؟</h2>
+                <p>برای ادامه، وارد حساب شو یا ثبت‌نام کن.</p>
+            </div>
+
+            <!-- تب‌های ورود و ثبت‌نام -->
+            <div id="auth-tabs" class="auth-tabs">
+                <button id="tab-login" type="button" class="auth-tab active" onclick="toggleAuth('login')">ورود</button>
+                <button id="tab-register" type="button" class="auth-tab" onclick="toggleAuth('register')">ثبت‌نام</button>
+            </div>
+
+            <!-- فرم ورود -->
+            <form id="login-form" class="auth-form" autocomplete="on">
+                <label class="auth-field">
+                    <span>شماره موبایل</span>
+                    <input name="phone" id="login-phone" type="tel" autocomplete="username" inputmode="tel" placeholder="مثلاً 09123456789" required class="auth-input">
+                </label>
+
+               <label class="auth-field">
+    <span>رمز عبور</span>
+    <div class="auth-input-wrap">
+        <input name="password" id="login-password" type="password"
+               autocomplete="current-password"
+               placeholder="رمز عبور خود را وارد کنید"
+               required class="auth-input">
+        <button type="button" class="auth-toggle-eye"
+                data-target="login-password"
+                aria-label="نمایش رمز عبور" aria-pressed="false">
+            <svg class="eye-open" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/>
+                <circle cx="12" cy="12" r="3"/>
+            </svg>
+            <svg class="eye-closed" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94"/>
+                <path d="M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19"/>
+                <path d="M14.12 14.12a3 3 0 1 1-4.24-4.24"/>
+                <line x1="1" y1="1" x2="23" y2="23"/>
+            </svg>
+        </button>
+    </div>
+</label>
+
+                <div class="auth-extra">
+                    <a href="#" onclick="showForgotPassword(); return false;" class="auth-link">رمز عبور را فراموش کرده‌ام</a>
+                </div>
+
+                <button type="submit" class="btn btn-primary auth-submit">
+                    ورود به حساب
+                    <span>←</span>
+                </button>
+            </form>
+
+            <!-- ثبت‌نام: مرحله اول -->
+            <form id="register-form-1" class="auth-form hidden" autocomplete="on">
+                <div class="auth-step-note">
+                    <span class="auth-step-number">۱</span>
+                    <span>شماره موبایلت را وارد کن تا کد تأیید برایت ارسال شود.</span>
+                </div>
+
+                <label class="auth-field">
+                    <span>شماره موبایل</span>
+                    <input name="phone" id="reg-phone" type="tel" autocomplete="username" inputmode="tel" placeholder="مثلاً 09123456789" required class="auth-input">
+                </label>
+
+                <button type="submit" class="btn btn-primary auth-submit">
+                    دریافت کد تأیید
+                    <span>←</span>
+                </button>
+            </form>
+
+            <!-- ثبت‌نام: مرحله دوم -->
+            <form id="register-form-2" class="auth-form hidden" autocomplete="on">
+                <div class="auth-step-note">
+                    <span class="auth-step-number">۲</span>
+                    <span>کد پیامک‌شده و رمز عبور دلخواهت را وارد کن.</span>
+                </div>
+
+                <label class="auth-field">
+                    <span>کد تأیید پیامک</span>
+                    <input id="reg-otp" type="text" inputmode="numeric" autocomplete="one-time-code" placeholder="کد تأیید" required class="auth-input">
+                </label>
+
+              <label class="auth-field">
+    <span>رمز عبور جدید</span>
+    <div class="auth-input-wrap">
+        <input id="reg-password" type="password"
+               autocomplete="new-password"
+               placeholder="رمز عبور انتخاب کن"
+               required class="auth-input">
+        <button type="button" class="auth-toggle-eye"
+                data-target="reg-password"
+                aria-label="نمایش رمز عبور" aria-pressed="false">
+            <svg class="eye-open" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/>
+                <circle cx="12" cy="12" r="3"/>
+            </svg>
+            <svg class="eye-closed" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94"/>
+                <path d="M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19"/>
+                <path d="M14.12 14.12a3 3 0 1 1-4.24-4.24"/>
+                <line x1="1" y1="1" x2="23" y2="23"/>
+            </svg>
+        </button>
+    </div>
+</label>
+
+                <button type="submit" class="btn btn-primary auth-submit">
+                    تکمیل ثبت‌نام
+                    <span>←</span>
+                </button>
+
+                <p class="auth-link-row">
+                    <a href="#" onclick="backToRegister(); return false;" class="auth-link">تغییر شماره موبایل</a>
+                </p>
+            </form>
+
+            <!-- بازیابی رمز: مرحله اول -->
+            <form id="forgot-form-1" class="auth-form hidden" autocomplete="on">
+                <h3 class="auth-form-title">بازیابی رمز عبور</h3>
+                <p class="auth-form-desc">شماره موبایلت را وارد کن تا کد تأیید برایت ارسال شود.</p>
+
+                <label class="auth-field">
+                    <span>شماره موبایل</span>
+                    <input name="phone" id="forgot-phone" type="tel" inputmode="tel" placeholder="شماره موبایل" required class="auth-input">
+                </label>
+
+                <button type="submit" class="btn btn-primary auth-submit">
+                    ارسال کد تأیید
+                    <span>←</span>
+                </button>
+
+                <p class="auth-link-row">
+                    <a href="#" onclick="toggleAuth('login'); return false;" class="auth-link">بازگشت به ورود</a>
+                </p>
+            </form>
+
+            <!-- بازیابی رمز: مرحله دوم -->
+            <form id="forgot-form-2" class="auth-form hidden" autocomplete="on">
+                <h3 class="auth-form-title">انتخاب رمز جدید</h3>
+                <p class="auth-form-desc">کد پیامک‌شده و رمز جدید را وارد کن.</p>
+
+                <label class="auth-field">
+                    <span>کد تأیید</span>
+                    <input id="forgot-otp" type="text" inputmode="numeric" autocomplete="one-time-code" placeholder="کد تأیید" required class="auth-input">
+                </label>
+
+              <label class="auth-field">
+    <span>رمز عبور جدید</span>
+    <div class="auth-input-wrap">
+        <input id="forgot-new-password" type="password"
+               autocomplete="new-password"
+               placeholder="رمز عبور جدید"
+               required class="auth-input">
+        <button type="button" class="auth-toggle-eye"
+                data-target="forgot-new-password"
+                aria-label="نمایش رمز عبور" aria-pressed="false">
+            <svg class="eye-open" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/>
+                <circle cx="12" cy="12" r="3"/>
+            </svg>
+            <svg class="eye-closed" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94"/>
+                <path d="M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19"/>
+                <path d="M14.12 14.12a3 3 0 1 1-4.24-4.24"/>
+                <line x1="1" y1="1" x2="23" y2="23"/>
+            </svg>
+        </button>
+    </div>
+</label>
+
+                <button type="submit" class="btn btn-primary auth-submit">
+                    تغییر رمز عبور
+                    <span>←</span>
+                </button>
+
+                <p class="auth-link-row">
+                    <a href="#" onclick="backToForgot(); return false;" class="auth-link">بازگشت به مرحله قبل</a>
+                </p>
+            </form>
+
+            <div class="auth-bottom-note">
+                <span class="auth-security-icon">✓</span>
+                اطلاعات حساب شما به‌صورت امن نگهداری می‌شود.
+            </div>
+
+        </div>
+    </main>
+
+</div>
+
+<script src="app.js"></script>
+<script>
+(function () {
+    'use strict';
+
+    const $ = (id) => document.getElementById(id);
+    const forms = ['login-form', 'register-form-1', 'register-form-2', 'forgot-form-1', 'forgot-form-2'];
+
+    function hideAllForms() {
+        forms.forEach(id => $(id).classList.add('hidden'));
+    }
+
+    function showForm(id) {
+        hideAllForms();
+        $(id).classList.remove('hidden');
+    }
+
+    // بررسی session
+    if (typeof isSessionExpired === 'function' && typeof getToken === 'function' && !isSessionExpired() && getToken()) {
+        window.location.href = 'dashboard.html';
+    }
+
+    // Toggle بین ورود و ثبت‌نام
+    window.toggleAuth = function (view) {
+        $('auth-tabs').classList.remove('hidden');
+        if (view === 'login') {
+            showForm('login-form');
+            $('tab-login').classList.add('active');
+            $('tab-register').classList.remove('active');
+        } else {
+            showForm('register-form-1');
+            $('tab-register').classList.add('active');
+            $('tab-login').classList.remove('active');
+        }
+    };
+
+    window.showForgotPassword = function () {
+        $('auth-tabs').classList.add('hidden');
+        showForm('forgot-form-1');
+    };
+
+    window.backToRegister = function () {
+        showForm('register-form-1');
+    };
+
+    window.backToForgot = function () {
+        showForm('forgot-form-1');
+    };
+
+    function setLoading(state) {
+        if (typeof showLoading === 'function') showLoading(state);
+    }
+
+    function notify(message, type) {
+        if (typeof toast === 'function') toast(message, type);
+        else alert(message);
+    }
+
+    // LOGIN
+    $('login-form').addEventListener('submit', async function (e) {
+        e.preventDefault();
+        const phone = $('login-phone').value.trim();
+        const password = $('login-password').value;
+        setLoading(true);
+        try {
+            const res = await apiCall('/v1/auth/login', {
+                method: 'POST',
+                body: JSON.stringify({ phone, password, device_id: 'web-client', device_name: 'Web Browser' })
+            });
+            saveSession(res.data.access_token, res.data.refresh_token);
+            notify('ورود موفق', 'success');
+            setTimeout(() => window.location.href = 'dashboard.html', 400);
+        } catch (err) {
+            notify(err.message, 'error');
+        } finally {
+            setLoading(false);
+        }
+    });
+
+    // REGISTER STEP 1
+    $('register-form-1').addEventListener('submit', async function (e) {
+        e.preventDefault();
+        const phone = $('reg-phone').value.trim();
+        setLoading(true);
+        try {
+            await apiCall('/v1/auth/register/request-code', { method: 'POST', body: JSON.stringify({ phone }) });
+            notify('کد تأیید ارسال شد', 'success');
+            showForm('register-form-2');
+        } catch (err) {
+            notify(err.message, 'error');
+        } finally {
+            setLoading(false);
+        }
+    });
+
+    // REGISTER STEP 2
+    $('register-form-2').addEventListener('submit', async function (e) {
+        e.preventDefault();
+        const phone = $('reg-phone').value.trim();
+        const code = $('reg-otp').value.trim();
+        const password = $('reg-password').value;
+        setLoading(true);
+        try {
+            await apiCall('/v1/auth/register/complete', {
+                method: 'POST',
+                body: JSON.stringify({ phone, code, password, device_id: 'web-client', device_name: 'Web Browser' })
+            });
+            notify('ثبت‌نام موفق! وارد شوید', 'success');
+            $('login-phone').value = phone;
+            $('login-password').value = '';
+            window.toggleAuth('login');
+        } catch (err) {
+            notify(err.message, 'error');
+        } finally {
+            setLoading(false);
+        }
+    });
+
+    // FORGOT PASSWORD STEP 1
+    $('forgot-form-1').addEventListener('submit', async function (e) {
+        e.preventDefault();
+        const phone = $('forgot-phone').value.trim();
+        setLoading(true);
+        try {
+            await apiCall('/v1/auth/password/reset/request-code', { method: 'POST', body: JSON.stringify({ phone }) });
+            notify('کد تأیید ارسال شد', 'success');
+            showForm('forgot-form-2');
+        } catch (err) {
+            notify(err.message, 'error');
+        } finally {
+            setLoading(false);
+        }
+    });
+
+    // FORGOT PASSWORD STEP 2
+    $('forgot-form-2').addEventListener('submit', async function (e) {
+        e.preventDefault();
+        const phone = $('forgot-phone').value.trim();
+        const code = $('forgot-otp').value.trim();
+        const new_password = $('forgot-new-password').value;
+        setLoading(true);
+        try {
+            await apiCall('/v1/auth/password/reset/complete', {
+                method: 'POST',
+                body: JSON.stringify({ phone, code, new_password })
+            });
+            notify('رمز عبور تغییر کرد! اکنون وارد شوید', 'success');
+            $('login-phone').value = phone;
+            $('login-password').value = '';
+            window.toggleAuth('login');
+        } catch (err) {
+            notify(err.message, 'error');
+        } finally {
+            setLoading(false);
+        }
+    });
+    
+    // ===== Toggle Show/Hide Password =====
+document.querySelectorAll('.auth-toggle-eye').forEach(btn => {
+    btn.addEventListener('click', function () {
+        const targetId = this.getAttribute('data-target');
+        const input = document.getElementById(targetId);
+        if (!input) return;
+
+        const isHidden = input.type === 'password';
+        input.type = isHidden ? 'text' : 'password';
+        this.setAttribute('aria-pressed', String(isHidden));
+        this.setAttribute('aria-label',
+            isHidden ? 'مخفی کردن رمز عبور' : 'نمایش رمز عبور'
+        );
+        input.focus();
+    });
+});
+
+})();
+</script>
+
+</body>
+</html>

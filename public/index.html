@@ -1,0 +1,919 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#f7f8fc">
+    <meta name="description" content="تست‌باکس؛ آزمون آنلاین با پاسخ تشریحی و ارجاع دقیق به کتاب درسی. با ۱۰۰ سکه رایگان شروع کن.">
+    <title>تست‌باکس | تست بزن، دلیلش را بخوان، پیشرفتت را ببین</title>
+    <link rel="icon" href="favicon.svg" type="image/svg+xml">
+    <link rel="preload" href="./assets/fonts/estedad/estedad/variable/estedad-arabic-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="landing.css">
+</head>
+<body>
+    <header class="site-header" id="top">
+        <div class="container header-inner">
+            <a href="#top" class="brand" aria-label="تست‌باکس، صفحه اصلی">
+                <span class="brand-mark" aria-hidden="true">
+                    <svg viewBox="0 0 32 32" fill="none">
+                        <rect x="3" y="3" width="26" height="26" rx="8"></rect>
+                        <path d="m9 16 4.5 4.5L23 11"></path>
+                    </svg>
+                </span>
+                <span class="brand-name">تست‌باکس</span>
+            </a>
+
+            <nav class="main-nav" id="main-nav" aria-label="منوی اصلی">
+                <a href="#features">امکانات</a>
+                <a href="#how-it-works">نحوه کار</a>
+                <a href="#pricing">هزینه‌ها</a>
+                <a href="#faq">سوالات متداول</a>
+            </nav>
+
+            <div class="header-actions">
+                <button class="theme-toggle" id="theme-toggle" type="button" aria-label="تغییر پوسته" title="تغییر پوسته">
+                    <svg class="sun-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"></path></svg>
+                    <svg class="moon-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.2 15.4A8.5 8.5 0 0 1 8.6 3.8 8.5 8.5 0 1 0 20.2 15.4Z"></path></svg>
+                </button>
+                <a href="auth.html" class="button button-primary button-small">ورود / ثبت‌نام</a>
+                <button class="mobile-menu-toggle" id="mobile-menu-toggle" type="button" aria-label="باز کردن منو" aria-expanded="false">
+                    <span></span><span></span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <section class="hero">
+            <div class="hero-grid-pattern" aria-hidden="true"></div>
+            <div class="container hero-layout">
+                <div class="hero-content">
+                    <div class="eyebrow"><span class="eyebrow-dot"></span> یادگیری با دلیل، نه فقط با جواب</div>
+                    <h1>هر تست، یک قدم<br><span class="headline-accent">به فهمیدن نزدیک‌تر.</span></h1>
+                    <p class="hero-description">
+                        آزمون بده، پاسخ درست را همراه با توضیح و نشانی دقیق آن در کتاب درسی ببین و روند پیشرفتت را دنبال کن.
+                    </p>
+                    <div class="hero-buttons">
+                        <a href="auth.html" class="button button-primary button-large">
+                            شروع با ۱۰۰ سکه رایگان
+                            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"></path></svg>
+                        </a>
+                        <a href="#how-it-works" class="text-link">ببین چطور کار می‌کند <span>←</span></a>
+                    </div>
+                    <div class="hero-trust">
+                        <span class="trust-icon">✓</span>
+                        <span>برای شروع نیازی به پرداخت نیست</span>
+                        <span class="trust-separator"></span>
+                        <span>سکه‌ها تاریخ انقضا ندارند</span>
+                    </div>
+                </div>
+
+                <div class="hero-visual" aria-label="نمونه نمایش پاسخ و منبع سوال در تست‌باکس">
+                    <div class="visual-orbit orbit-one"></div>
+                    <div class="visual-orbit orbit-two"></div>
+                    <div class="floating-note note-top"><span class="note-check">✓</span><span>پاسخ ثبت شد</span></div>
+                    <div class="question-preview">
+                        <div class="preview-topline">
+                            <span class="preview-label">نمونه محیط آزمون</span>
+                            <span class="preview-counter">۰۳ / ۱۰</span>
+                        </div>
+                        <div class="preview-progress"><span></span></div>
+                        <div class="preview-subject">زیست‌شناسی · پایه یازدهم</div>
+                        <h2>کدام گزینه درباره ساختار یاخته درست است؟</h2>
+                        <div class="preview-options">
+                            <div class="preview-option selected"><span class="option-letter">الف</span><span>گزینه انتخاب‌شده</span><span class="option-check">✓</span></div>
+                            <div class="preview-option"><span class="option-letter">ب</span><span>گزینه دوم</span></div>
+                            <div class="preview-option"><span class="option-letter">ج</span><span>گزینه سوم</span></div>
+                            <div class="preview-option"><span class="option-letter">د</span><span>گزینه چهارم</span></div>
+                        </div>
+                        <div class="preview-explanation">
+                            <div class="explanation-heading"><span>✦</span> توضیح پاسخ</div>
+                            <p>پاسخ را فقط حفظ نکن؛ دلیل درستی آن را بخوان و مفهوم را بهتر یاد بگیر.</p>
+                            <div class="book-reference">
+                                <span class="book-icon">▤</span>
+                                <span><strong>ارجاع به کتاب درسی</strong><small>فصل و صفحه مرتبط با سوال</small></span>
+                                <span class="reference-arrow">←</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="floating-note note-bottom"><span class="coin-symbol">●</span><span>هر سوال = ۱ سکه</span></div>
+                </div>
+            </div>
+            <div class="hero-bottom-line" aria-hidden="true"></div>
+        </section>
+
+        <section class="proof-strip" aria-label="ویژگی‌های کلیدی">
+            <div class="container proof-grid">
+                <div class="proof-item"><span class="proof-number">۱</span><span><strong>هزینه شفاف</strong><small>هر سوال فقط یک سکه</small></span></div>
+                <div class="proof-item"><span class="proof-number">۲</span><span><strong>پاسخ مستند</strong><small>همراه با ارجاع کتاب درسی</small></span></div>
+                <div class="proof-item"><span class="proof-number">۳</span><span><strong>روند قابل پیگیری</strong><small>نتیجه آزمون‌ها ثبت می‌شود</small></span></div>
+            </div>
+        </section>
+
+        <section class="section features-section" id="features">
+            <div class="container">
+                <div class="section-heading">
+                    <span class="section-kicker">چرا تست‌باکس؟</span>
+                    <h2>فقط جواب را نبین؛ <span>یاد بگیر چرا.</span></h2>
+                    <p>تست‌باکس برای این ساخته شده که تمرین‌کردن هدفمندتر، قابل‌پیگیری‌تر و کم‌هزینه‌تر باشد.</p>
+                </div>
+
+                <div class="feature-layout">
+                    <article class="feature-card feature-primary">
+                        <div class="feature-visual reference-visual">
+                            <div class="reference-sheet">
+                                <div class="sheet-top"><span></span><span></span><span></span></div>
+                                <div class="sheet-title-line"></div>
+                                <div class="sheet-line long"></div>
+                                <div class="sheet-line medium"></div>
+                                <div class="sheet-highlight"><span></span><span></span></div>
+                                <div class="sheet-line long"></div>
+                                <div class="sheet-line short"></div>
+                                <div class="sheet-page">۴۷</div>
+                            </div>
+                            <div class="reference-tag">منبع پاسخ <b>↗</b></div>
+                        </div>
+                        <div class="feature-copy">
+                            <span class="feature-index">01 / مزیت اصلی</span>
+                            <h3>هر سوال، نشانی مشخصی در کتاب دارد</h3>
+                            <p>به‌جای یک جواب کوتاه، می‌توانی به فصل، بخش و صفحه مرتبط در کتاب درسی مراجعه کنی و پاسخ را از منبعش بررسی کنی.</p>
+                        </div>
+                    </article>
+
+                    <article class="feature-card feature-secondary">
+                        <div class="mini-chart" aria-hidden="true">
+                            <div class="chart-caption"><span>روند عملکرد</span><b>+</b></div>
+                            <div class="chart-bars"><i style="height:34%"></i><i style="height:51%"></i><i style="height:43%"></i><i style="height:72%"></i><i style="height:62%"></i><i style="height:91%"></i><i style="height:78%"></i></div>
+                            <div class="chart-axis"><span>شروع</span><span>آخرین آزمون</span></div>
+                        </div>
+                        <div class="feature-copy">
+                            <span class="feature-index">02 / پیگیری</span>
+                            <h3>پیشرفتت از یادت نمی‌رود</h3>
+                            <p>نتیجه آزمون‌ها ذخیره می‌شود تا بتوانی نمره‌ها و عملکرد قبلی‌ات را در طول زمان مقایسه کنی.</p>
+                        </div>
+                    </article>
+
+                    <article class="feature-card feature-secondary">
+                        <div class="coin-visual" aria-hidden="true">
+                            <div class="coin-stack"><span>●</span><span>●</span><span>●</span></div>
+                            <div class="coin-caption"><strong>۱ سکه</strong><small>برای هر سوال</small></div>
+                        </div>
+                        <div class="feature-copy">
+                            <span class="feature-index">03 / پرداخت منصفانه</span>
+                            <h3>به‌اندازه نیازت تمرین کن</h3>
+                            <p>لازم نیست یک مجموعه بزرگ سوال بخری. تعداد سوال آزمون را خودت انتخاب می‌کنی و هزینه بر اساس تعداد سوال محاسبه می‌شود.</p>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <section class="sample-section">
+            <div class="container sample-layout">
+                <div class="sample-copy">
+                    <span class="section-kicker">یک نمونه از تجربه تست‌باکس</span>
+                    <h2>پاسخ درست،<br><span>با دلیل روشن.</span></h2>
+                    <p>در تست‌باکس قرار نیست فقط بفهمی کدام گزینه درست بوده؛ توضیح پاسخ و ارجاع کتاب درسی کمک می‌کند علت را هم بررسی کنی.</p>
+                    <a href="auth.html" class="button button-secondary">خودت امتحان کن <span>←</span></a>
+                </div>
+                <div class="sample-question">
+                    <div class="sample-meta"><span>سوال نمونه</span><span>ریاضی دهم</span></div>
+                    <p class="sample-question-text">اگر f(x) = x² - 4x + 3 باشد، مقدار \( f(2) \) کدام است؟</p>
+                    <div class="sample-answers">
+                        <div class="sample-answer"><b>الف</b><span>۱</span></div>
+                        <div class="sample-answer answer-correct"><b>ب</b><span>−۱</span><i>✓</i></div>
+                        <div class="sample-answer"><b>ج</b><span>۳</span></div>
+                        <div class="sample-answer"><b>د</b><span>−۳</span></div>
+                    </div>
+                    <div class="sample-reason">
+                        <div class="reason-title"><span>✦</span> چرا گزینه ب درست است؟</div>
+                        <p>با جای‌گذاری عدد ۲ داریم: ۴ − ۸ + ۳ = <strong>−۱</strong>. پس گزینه ب پاسخ صحیح است.</p>
+                    </div>
+                    <div class="sample-source"><span>▤</span><span>ارجاع نمونه: ریاضی دهم، فصل ۲، صفحه ۴۷</span></div>
+                </div>
+            </div>
+        </section>
+
+
+
+<!-- ===== بخش محیط زیست + ارزش افزوده ===== -->
+<section class="eco-section">
+    <div class="container eco-layout">
+
+        <!-- ===== Visual: نمونه واقعی تجربه تست‌باکس ===== -->
+        <div class="eco-visual" aria-hidden="true">
+            <div class="eco-mockup">
+                <div class="mock-question-card">
+                    <div class="mock-header">
+                        <span class="mock-num">سوال ۱</span>
+                        <span class="mock-badge wrong">غلط</span>
+                    </div>
+
+                    <p class="mock-question">
+                        سیتوپلاسم از چه اجزایی تشکیل شده است؟
+                    </p>
+
+                    <div class="mock-analysis">
+                        <span class="mock-analysis-title">
+                            <svg viewBox="0 0 24 24" fill="none"
+                                 stroke="currentColor" stroke-width="2">
+                                <circle cx="12" cy="12" r="10"/>
+                                <path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/>
+                                <line x1="12" y1="17" x2="12.01" y2="17"/>
+                            </svg>
+                            تحلیل پاسخ
+                        </span>
+                        <p>
+                            سیتوپلاسم فاصله بین غشای یاخته و هسته را پر می‌کند
+                            و از اندامک‌ها و ماده زمینه تشکیل شده است.
+                        </p>
+                    </div>
+
+                    <div class="mock-reference">
+                        <svg viewBox="0 0 24 24" fill="none"
+                             stroke="currentColor" stroke-width="2">
+                            <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/>
+                            <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/>
+                        </svg>
+                        <span>منبع: فصل ۱، گفتار ۳، صفحه ۱۲</span>
+                    </div>
+
+                    <div class="mock-options">
+                        <div class="mock-option wrong">
+                            <span class="mo-marker">✗</span>
+                            <span class="mo-letter">الف</span>
+                            <span class="mo-text">فقط اندامک‌ها</span>
+                        </div>
+
+                        <div class="mock-option">
+                            <span class="mo-marker">ب</span>
+                            <span class="mo-letter"></span>
+                            <span class="mo-text">فقط ماده زمینه</span>
+                        </div>
+
+                        <div class="mock-option">
+                            <span class="mo-marker">ج</span>
+                            <span class="mo-letter"></span>
+                            <span class="mo-text">هسته و غشا</span>
+                        </div>
+
+                        <div class="mock-option correct">
+                            <span class="mo-marker">✓</span>
+                            <span class="mo-letter">د</span>
+                            <span class="mo-text">اندامک‌ها و ماده زمینه</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- شاخص‌های ارزش افزوده -->
+                <div class="eco-stat-bubble bubble-one">
+                    <span class="eco-stat-num">۳۵۰,۰۰۰</span>
+                    <span class="eco-stat-unit">تن — برآورد مصرف سالانه کاغذ ایران</span>
+                </div>
+
+                <div class="eco-stat-bubble bubble-two">
+                    <span class="eco-stat-num">۱۰۰٪</span>
+                    <span class="eco-stat-unit">تمرکز روی یادگیری از کتاب درسی</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- ===== Copy ===== -->
+        <div class="eco-copy">
+
+            <span class="section-kicker">
+                <span class="eco-leaf-icon">🌱</span>
+                یادگیری بهتر، آینده سبزتر
+            </span>
+
+            <h2>
+                هم بهتر درس بخون؛
+                <span>هم به حفظ درخت‌ها کمک کن.</span>
+            </h2>
+
+            <p class="eco-description">
+                هر سال حجم زیادی کاغذ برای تولید و چاپ کتاب در ایران مصرف
+                می‌شود. بر اساس برآوردهای منتشرشده در سال ۱۴۰۴، مصرف سالانه
+                کاغذ در کشور حدود <strong>۳۵۰ هزار تن</strong> تخمین زده
+                شده که حدود <strong>۳۰ تا ۳۵ هزار تن</strong> آن به صنعت
+                نشر اختصاص دارد.
+
+                همچنین برای سال تحصیلی ۱۴۰۴–۱۴۰۵ بیش از
+                <strong>۱۵۶ میلیون جلد کتاب درسی</strong> چاپ شده است.
+
+                بخشی از این مصرف به کتاب‌های کمک‌آموزشی و تستی مربوط
+                می‌شود؛ کتاب‌هایی که بسیاری از دانش‌آموزان برای تمرین
+                بیشتر تهیه می‌کنند.
+
+                اما آیا برای هر بار تمرین بیشتر، واقعاً باید یک کتاب
+                کاغذی جدید بخریم؟
+            </p>
+
+            <p class="eco-description">
+                تست‌باکس تلاش می‌کند این نیاز را به تجربه‌ای دیجیتال
+                تبدیل کند؛ با استفاده از محتوای کتاب درسی، آزمون‌های
+                متنوع، تحلیل پاسخ‌ها و ارجاع دقیق به فصل، گفتار و صفحه
+                کتاب. به این ترتیب، هم فرصت یادگیری و تمرین بیشتری داری
+                و هم نیاز کمتری به خرید کتاب‌های تست کاغذی پیدا می‌کنی.
+            </p>
+
+            <!-- ===== Comparison ===== -->
+            <div class="eco-comparison">
+
+                <div class="eco-compare-item old-way">
+                    <div class="compare-icon">
+                        <svg viewBox="0 0 24 24" fill="none"
+                             stroke="currentColor" stroke-width="2"
+                             stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/>
+                            <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/>
+                        </svg>
+                    </div>
+
+                    <div class="compare-text">
+                        <strong>روش سنتی؛ کتاب تست کاغذی</strong>
+                        <ul>
+                            <li>پرداخت هزینه خرید هر کتاب</li>
+                            <li>تعداد تست محدود به محتوای کتاب</li>
+                            <li>نیاز به خرید کتاب‌های جدید برای تمرین بیشتر</li>
+                            <li>مصرف کاغذ، چاپ و حمل‌ونقل</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="eco-compare-item new-way">
+                    <div class="compare-icon">
+                        <svg viewBox="0 0 32 32" fill="none"
+                             stroke="currentColor" stroke-width="2"
+                             stroke-linecap="round" stroke-linejoin="round">
+                            <rect x="3" y="3" width="26" height="26" rx="8"/>
+                            <path d="m9 16 4.5 4.5L23 11"/>
+                        </svg>
+                    </div>
+
+                    <div class="compare-text">
+                        <strong>روش هوشمند؛ تست‌باکس</strong>
+                        <ul>
+                            <li>پرداخت متناسب با میزان استفاده</li>
+                            <li>آزمون از محتوای کتاب درسی</li>
+                            <li>تحلیل و توضیح پاسخ هر سؤال</li>
+                            <li>ارجاع دقیق به صفحه کتاب درسی</li>
+                            <li>پیگیری عملکرد و نقاط ضعف</li>
+                            <li>بدون نیاز به چاپ کتاب تست جدید</li>
+                        </ul>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- ===== Final Message ===== -->
+            <div class="eco-cta-row">
+                <a href="auth.html" class="button button-primary button-large">
+                    شروع یادگیری با تست‌باکس
+                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                        <path d="M5 12h14m-6-6 6 6-6 6"></path>
+                    </svg>
+                </a>
+
+                <span class="eco-impact-note">
+                    تمرین بیشتر، یادگیری عمیق‌تر و مصرف کاغذ کمتر.
+                </span>
+            </div>
+
+            <!-- ===== منابع آماری ===== -->
+            <div class="eco-sources">
+                <span class="eco-sources-title">
+                    منابع و مستندات آماری:
+                </span>
+
+                <a href="https://www.tasnimnews.ir/fa/news/1404/09/29/3476025"
+                   target="_blank" rel="noopener">
+                    آمار مصرف سالانه کاغذ و سهم صنعت نشر ـ ۱۴۰۴
+                </a>
+
+                <span class="src-sep">•</span>
+
+                <a href="https://newsmedia.tasnimnews.ir/fa/news/1404/02/27/3315022"
+                   target="_blank" rel="noopener">
+                    آمار چاپ کتاب‌های درسی و مصرف کاغذ ـ ۱۴۰۴
+                </a>
+
+                <span class="src-sep">•</span>
+
+                <a href="https://namafar.com/en/insights/iran-book-publishing"
+                   target="_blank" rel="noopener">
+                    اطلاعات صنعت نشر ایران
+                </a>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+
+
+        <section class="section how-section" id="how-it-works">
+            <div class="container">
+                <div class="section-heading">
+                    <span class="section-kicker">شروع ساده است</span>
+                    <h2>در سه قدم، <span>اولین آزمونت را بده.</span></h2>
+                    <p>برای تجربه تست‌باکس کافی است حساب بسازی و درس موردنظرت را انتخاب کنی.</p>
+                </div>
+                <div class="steps">
+                    <article class="step"><span class="step-number">۱</span><div><h3>ثبت‌نام کن</h3><p>حساب کاربری بساز و ۱۰۰ سکه رایگان شروع را دریافت کن.</p></div></article>
+                    <article class="step"><span class="step-number">۲</span><div><h3>درس و تعداد سوال را انتخاب کن</h3><p>موضوع موردنظرت را انتخاب کن و آزمون را متناسب با نیازت شروع کن.</p></div></article>
+                    <article class="step"><span class="step-number">۳</span><div><h3>پاسخ‌ها و نتیجه را بررسی کن</h3><p>نتیجه را ببین، توضیحات را بخوان و سابقه آزمون‌هایت را دنبال کن.</p></div></article>
+                </div>
+            </div>
+        </section>
+<section class="pricing-section" id="pricing">
+    <div class="container">
+
+        <div class="pricing-heading">
+            <div class="section-heading">
+                <span class="section-kicker">
+                    <span class="pricing-kicker-icon">✦</span>
+                    هزینه‌ها روشن و قابل‌فهم
+                </span>
+
+                <h2>
+                    فقط به‌اندازه‌ای که
+                    <span>استفاده می‌کنی.</span>
+                </h2>
+
+                <p>
+                    هر سؤال آزمون یک سکه هزینه دارد.
+                    سکه‌ها منقضی نمی‌شوند و هر زمان بخواهی می‌توانی از آن‌ها استفاده کنی.
+                </p>
+            </div>
+
+            <div class="pricing-note">
+                <div class="free-coin-art">
+                    <div class="coin-glow"></div>
+                    <svg viewBox="0 0 100 100" fill="none">
+                        <circle cx="50" cy="50" r="43" fill="#D98B18"/>
+                        <circle cx="50" cy="47" r="39" fill="#FFCF52"/>
+                        <circle cx="50" cy="47" r="32" fill="#F5AA24"/>
+                        <circle cx="50" cy="47" r="27" stroke="#FFE99A" stroke-width="2.5"/>
+                        <path d="M50 24v46M39 34h17c10 0 10 14 0 14H43c-10 0-10 14 0 14h18"
+                              stroke="#FFF1B8" stroke-width="5"
+                              stroke-linecap="round"/>
+                        <path d="M50 24v46" stroke="#A85B0C" stroke-width="1" opacity=".3"/>
+                        <path d="M18 28l4-5M77 72l5-5"
+                              stroke="#FFF1B8" stroke-width="3"
+                              stroke-linecap="round"/>
+                    </svg>
+                    <span class="coin-sparkle">✦</span>
+                </div>
+
+                <div class="pricing-note-text">
+                    <strong>تازه‌واردی؟</strong>
+                    <small>برای شروع ۱۰۰ سکه رایگان داری.</small>
+                    <span class="free-tag">بدون نیاز به پرداخت</span>
+                </div>
+            </div>
+        </div>
+
+        <div id="pricing-grid" class="pricing-grid" aria-live="polite">
+            <div class="pricing-loading">
+                <span class="loading-spinner"></span>
+                در حال دریافت بسته‌ها…
+            </div>
+        </div>
+
+        <div class="pricing-footnote">
+            <span class="footnote-icon">🎁</span>
+            برای شروع و بررسی برنامه، نیازی به خرید بسته نیست؛
+            ۱۰۰ سکه رایگان اولیه در اختیارت قرار می‌گیرد.
+        </div>
+
+    </div>
+</section>
+
+
+<section class="download-section" id="download">
+    <div class="download-container">
+
+        <div class="download-heading">
+            <span class="download-eyebrow">
+                <span class="eyebrow-dot"></span>
+                TESTBOX EVERYWHERE
+            </span>
+
+            <h2>تست‌باکس، همیشه در دسترس تو</h2>
+
+            <p>
+                روی موبایل، کامپیوتر یا مستقیماً در مرورگر؛
+                مسیر یادگیری خودت را انتخاب کن.
+            </p>
+        </div>
+
+        <div class="download-grid">
+
+            <!-- Android APK -->
+            <a href="assets/downloads/testbox.apk"
+               class="download-card android-card"
+               download>
+
+                <div class="download-art android-art">
+                    <div class="art-glow"></div>
+
+                    <svg viewBox="0 0 100 100" fill="none">
+                        <path d="M29 36 21 22M71 36l8-14"
+                              stroke="#A4F5C2" stroke-width="5"
+                              stroke-linecap="round"/>
+                        <path d="M20 43c0-17 13-29 30-29s30 12 30 29v29
+                                 c0 5-4 9-9 9H29c-5 0-9-4-9-9V43Z"
+                              fill="#35C978"/>
+                        <path d="M20 48h60v24c0 5-4 9-9 9H29
+                                 c-5 0-9-4-9-9V48Z"
+                              fill="#20A95E"/>
+                        <circle cx="37" cy="39" r="3" fill="#123E2A"/>
+                        <circle cx="63" cy="39" r="3" fill="#123E2A"/>
+                        <path d="M10 50v20M90 50v20M37 85v8M63 85v8"
+                              stroke="#35C978" stroke-width="6"
+                              stroke-linecap="round"/>
+                    </svg>
+
+                    <span class="art-sparkle sparkle-one">✦</span>
+                    <span class="art-sparkle sparkle-two">✧</span>
+                </div>
+
+                <div class="download-content">
+                    <span class="download-label">ANDROID APP</span>
+                    <h3>دانلود مستقیم اندروید</h3>
+                    <p>فایل نصب مستقیم برنامه با فرمت APK</p>
+
+                    <span class="download-action">
+                        دانلود برنامه <b>↓</b>
+                    </span>
+                </div>
+
+                <span class="download-corner">01</span>
+            </a>
+
+            <!-- Cafe Bazaar -->
+            <a href="https://cafebazaar.ir/app/ir.testbox.app"
+               target="_blank"
+               rel="noopener"
+               class="download-card bazaar-card">
+
+                <div class="download-art bazaar-art">
+                    <div class="art-glow"></div>
+
+                    <div class="bazaar-logo-wrap">
+                        <img src="/assets/brands/cafebazaar.svg"
+                             alt="لوگوی کافه‌بازار">
+                    </div>
+
+                    <span class="bazaar-spark">✦</span>
+                </div>
+
+                <div class="download-content">
+                    <span class="download-label">CAFE BAZAAR</span>
+                    <h3>دریافت از کافه‌بازار</h3>
+                    <p>نصب مطمئن و دریافت به‌روزرسانی‌ها</p>
+
+                    <span class="download-action">
+                        مشاهده در بازار <b>↗</b>
+                    </span>
+                </div>
+
+                <span class="download-corner">02</span>
+            </a>
+
+            <!-- Windows -->
+            <a href="assets/downloads/TestBox-Setup.exe"
+               class="download-card windows-card">
+
+                <div class="download-art windows-art">
+                    <div class="art-glow"></div>
+
+                    <svg viewBox="0 0 100 100">
+                        <path d="M12 23 46 18v30H12V23Z"
+                              fill="#F35325"/>
+                        <path d="M52 17 88 12v36H52V17Z"
+                              fill="#81BC06"/>
+                        <path d="M12 54h34v30l-34-5V54Z"
+                              fill="#05A6F0"/>
+                        <path d="M52 54h36v36l-36-5V54Z"
+                              fill="#FFBA08"/>
+                    </svg>
+
+                    <span class="windows-orbit">✦</span>
+                </div>
+
+                <div class="download-content">
+                    <span class="download-label">WINDOWS DESKTOP</span>
+                    <h3>نسخه ویندوز</h3>
+                    <p>تجربه تست‌باکس روی کامپیوتر</p>
+
+                    <span class="download-action">
+                        دانلود نسخه ویندوز <b>↓</b>
+                    </span>
+                </div>
+
+                <span class="download-corner">03</span>
+            </a>
+
+            <!-- Web -->
+            <a href="https://testbox.taleai.ir/auth.html"
+               class="download-card web-card">
+
+                <div class="download-art web-art">
+                    <div class="art-glow"></div>
+
+                    <svg viewBox="0 0 100 100" fill="none">
+                        <rect x="12" y="17" width="76" height="62"
+                              rx="10" fill="#FFFFFF" fill-opacity=".95"/>
+                        <path d="M12 31h76" stroke="#C9D7FF" stroke-width="3"/>
+                        <circle cx="22" cy="24" r="2.5" fill="#FF7777"/>
+                        <circle cx="31" cy="24" r="2.5" fill="#FFCA62"/>
+                        <circle cx="40" cy="24" r="2.5" fill="#59D99A"/>
+                        <circle cx="50" cy="54" r="16"
+                                stroke="#536DFE" stroke-width="3"/>
+                        <path d="M34 54h32M50 38c8 9 8 23 0 32
+                                 M50 38c-8 9-8 23 0 32"
+                              stroke="#536DFE" stroke-width="2.5"
+                              stroke-linecap="round"/>
+                        <path d="M39 87h22"
+                              stroke="#FFFFFF" stroke-width="5"
+                              stroke-linecap="round"/>
+                    </svg>
+
+                    <span class="web-star">✧</span>
+                </div>
+
+                <div class="download-content">
+                    <span class="download-label">WEB VERSION</span>
+                    <h3>استفاده در مرورگر</h3>
+                    <p>بدون نصب، مستقیم وارد حساب خودت شو</p>
+
+                    <span class="download-action">
+                        ورود به تست‌باکس <b>↗</b>
+                    </span>
+                </div>
+
+                <span class="download-corner">04</span>
+            </a>
+
+        </div>
+
+        <div class="download-footer">
+            <span class="download-footer-icon">✦</span>
+            یک حساب کاربری؛ دسترسی از دستگاه‌های مختلف
+        </div>
+
+    </div>
+</section>
+
+
+        <section class="faq-section" id="faq">
+            <div class="container faq-layout">
+                <div class="faq-intro">
+                    <span class="section-kicker">پاسخ پرسش‌ها</span>
+                    <h2>قبل از شروع،<br><span>این‌ها را بدان.</span></h2>
+                    <p>اگر سوال دیگری داری، از طریق پشتیبانی با ما در ارتباط باش.</p>
+                    <a href="mailto:support@taleai.ir" class="text-link">ارتباط با پشتیبانی <span>←</span></a>
+                </div>
+                <div class="faq-list">
+                    <details class="faq-item" open>
+                        <summary>برای شروع باید پول پرداخت کنم؟<span class="faq-plus"></span></summary>
+                        <p>خیر. پس از ثبت‌نام ۱۰۰ سکه رایگان برای شروع و امتحان‌کردن برنامه دریافت می‌کنی.</p>
+                    </details>
+                    <details class="faq-item">
+                        <summary>هر سوال چند سکه هزینه دارد؟<span class="faq-plus"></span></summary>
+                        <p>هر سوال آزمون یک سکه هزینه دارد. بنابراین هزینه آزمون بر اساس تعداد سوال‌هایی است که انتخاب می‌کنی.</p>
+                    </details>
+                    <details class="faq-item">
+                        <summary>سکه‌ها تاریخ انقضا دارند؟<span class="faq-plus"></span></summary>
+                        <p>خیر. سکه‌ها منقضی نمی‌شوند و می‌توانی در زمان دلخواه از آن‌ها استفاده کنی.</p>
+                    </details>
+                    <details class="faq-item">
+                        <summary>اگر درس موردنظرم در برنامه نبود چه کنم؟<span class="faq-plus"></span></summary>
+                        <p>به پشتیبانی پیام بده و نام درس و پایه را اعلام کن تا درخواستت بررسی شود.</p>
+                    </details>
+                    <details class="faq-item">
+                        <summary>پاسخ سوال‌ها منبع مشخص دارد؟<span class="faq-plus"></span></summary>
+                        <p>تست‌باکس برای سوال‌ها ارجاع به کتاب درسی، از جمله فصل، بخش و صفحه مرتبط را نمایش می‌دهد.</p>
+                    </details>
+                </div>
+            </div>
+        </section>
+
+        <section class="final-cta">
+            <div class="container cta-panel">
+                <div class="cta-decoration" aria-hidden="true">✓</div>
+                <div class="cta-copy">
+                    <span class="section-kicker">اول تجربه کن، بعد تصمیم بگیر</span>
+                    <h2>۱۰۰ سکه رایگان منتظرته.</h2>
+                    <p>بدون پرداخت اولیه، اولین آزمونت را شروع کن و با فضای تست‌باکس آشنا شو.</p>
+                </div>
+                <a href="auth.html" class="button button-cta">ساخت حساب رایگان <span>←</span></a>
+            </div>
+        </section>
+    </main>
+
+<footer class="site-footer">
+    <div class="container footer-main">
+
+        <div class="footer-about">
+            <a href="#top" class="brand">
+                <span class="brand-mark" aria-hidden="true">
+                    <svg viewBox="0 0 32 32" fill="none">
+                        <rect x="3" y="3" width="26" height="26" rx="8"></rect>
+                        <path d="m9 16 4.5 4.5L23 11"></path>
+                    </svg>
+                </span>
+                <span class="brand-name">تست‌باکس</span>
+            </a>
+
+            <p>آزمون هدفمند، پاسخ مستند و یادگیری قابل‌پیگیری.</p>
+            <small>محصولی از کارخانه افسانه‌ها · Fairy Tale Factory</small>
+        </div>
+
+        <div class="footer-column">
+            <strong>دسترسی سریع</strong>
+            <a href="#features">امکانات</a>
+            <a href="#how-it-works">نحوه کار</a>
+            <a href="#pricing">بسته‌های سکه</a>
+            <a href="#faq">سوالات متداول</a>
+        </div>
+
+        <div class="footer-column">
+            <strong>حساب کاربری</strong>
+            <a href="auth.html">ورود / ثبت‌نام</a>
+            <a href="mailto:support@taleai.ir">پشتیبانی ایمیلی</a>
+        </div>
+
+     <div class="footer-column footer-contact">
+    <strong>ارتباط با ما</strong>
+
+    <a href="tel:09371546478" dir="ltr">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M22 16.92v3a2 2 0 0 1-2.18 2
+            19.8 19.8 0 0 1-8.63-3.07
+            19.5 19.5 0 0 1-6-6
+            A19.8 19.8 0 0 1 2.12 4.18
+            2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72
+            c.12.96.36 1.9.7 2.8
+            a2 2 0 0 1-.45 2.11L8.1 9.9
+            a16 16 0 0 0 6 6l1.27-1.27
+            a2 2 0 0 1 2.11-.45
+            c.9.34 1.84.58 2.8.7
+            A2 2 0 0 1 22 16.92z"/>
+        </svg>
+        <span>09371546478</span>
+    </a>
+
+    <a href="https://t.me/Unity_coder_1381"
+       target="_blank" rel="noopener noreferrer">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="m22 2-7 20-4-9-9-4 20-7Z"/>
+            <path d="M22 2 11 13"/>
+        </svg>
+        <span>تلگرام</span>
+    </a>
+
+    <a href="https://ble.ir/amir_mashhori"
+       target="_blank" rel="noopener noreferrer">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M12 3a9 9 0 0 0-9 9v7a2 2 0 0 0 2 2h7a9 9 0 1 0 0-18Z"/>
+            <path d="M8 12h8M8 16h5"/>
+        </svg>
+        <span>بله</span>
+    </a>
+
+    <a href="mailto:support@taleai.ir">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+            <rect x="3" y="5" width="18" height="14" rx="2"/>
+            <path d="m3 7 9 6 9-6"/>
+        </svg>
+        <span>support@taleai.ir</span>
+    </a>
+</div>
+
+    </div>
+
+    <div class="container footer-bottom">
+        <span>© ۱۴۰۵ تست‌باکس. تمامی حقوق محفوظ است.</span>
+        <a href="#">بازگشت به بالا ↑</a>
+    </div>
+</footer>
+    <script src="app.js"></script>
+    <script>
+    (() => {
+        const root = document.documentElement;
+        const themeButton = document.getElementById('theme-toggle');
+        const themeMeta = document.querySelector('meta[name="theme-color"]');
+
+        function applyTheme(theme) {
+            root.dataset.theme = theme;
+            themeMeta.content = theme === 'dark' ? '#111318' : '#f7f8fc';
+            try { localStorage.setItem('testbox-theme', theme); } catch (_) {}
+            themeButton.setAttribute('aria-label', theme === 'dark' ? 'فعال‌کردن پوسته روشن' : 'فعال‌کردن پوسته تاریک');
+        }
+
+        let savedTheme = 'light';
+        try { savedTheme = localStorage.getItem('testbox-theme') || 'light'; } catch (_) {}
+        applyTheme(savedTheme === 'dark' ? 'dark' : 'light');
+
+        themeButton.addEventListener('click', () => {
+            applyTheme(root.dataset.theme === 'dark' ? 'light' : 'dark');
+        });
+
+        const menuButton = document.getElementById('mobile-menu-toggle');
+        const nav = document.getElementById('main-nav');
+        menuButton.addEventListener('click', () => {
+            const isOpen = nav.classList.toggle('is-open');
+            menuButton.setAttribute('aria-expanded', String(isOpen));
+        });
+        nav.querySelectorAll('a').forEach(link => link.addEventListener('click', () => {
+            nav.classList.remove('is-open');
+            menuButton.setAttribute('aria-expanded', 'false');
+        }));
+
+        const escapeHtml = value => String(value ?? '').replace(/[&<>"']/g, ch => ({
+            '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;'
+        }[ch]));
+
+        async function loadPackages() {
+            const grid = document.getElementById('pricing-grid');
+            try {
+                const response = await fetch('https://testbox.taleai.ir/v1/packages/coins', {
+                    method: 'GET',
+                    headers: { 'Accept': 'application/json' }
+                });
+                if (!response.ok) throw new Error('پاسخ سرور ناموفق بود');
+                const result = await response.json();
+                if (!result.ok || !Array.isArray(result.data) || result.data.length === 0) {
+                    grid.innerHTML = '<div class="pricing-empty">در حال حاضر بسته‌ای برای فروش موجود نیست.</div>';
+                    return;
+                }
+
+                grid.innerHTML = result.data.map((pkg, index) => {
+    const coins = Number(pkg.coins) || 0;
+    const bonus = Number(pkg.bonus) || 0;
+    const price = Number(pkg.price_toman) || 0;
+
+    const title = pkg.description
+        ? `بسته ${escapeHtml(pkg.description)}`
+        : 'بسته سکه';
+
+    const badge = pkg.badge
+        ? `<span class="package-badge">${escapeHtml(pkg.badge)}</span>`
+        : '';
+
+   
+
+    return `
+        <article class="price-card ${pkg.badge ? 'is-featured' : ''}">
+
+            ${badge}
+
+        <div class="package-icon" aria-hidden="true">
+       <img src="/assets/icons/coin.png" alt="سکه تست‌باکس">
+</div>
+<h3 class="package-title">${title}</h3>
+
+            <div class="package-coin-count">
+                ${coins.toLocaleString('fa-IR')}
+                <small>سکه</small>
+            </div>
+
+            ${bonus > 0
+                ? `<p class="package-bonus">
+                       <span>✦</span>
+                       ${bonus.toLocaleString('fa-IR')} سکه هدیه
+                   </p>`
+                : `<p class="package-bonus package-bonus-muted">
+                       مناسب برای شروع و ادامه تمرین
+                   </p>`
+            }
+
+            <div class="package-price">
+                ${price.toLocaleString('fa-IR')}
+                <small>تومان</small>
+            </div>
+
+            <a class="button button-package" href="auth.html">
+                ورود و خرید بسته
+                <span>←</span>
+            </a>
+
+           
+
+        </article>`;
+}).join('');
+            } catch (error) {
+                console.error('خطا در دریافت بسته‌ها:', error);
+                grid.innerHTML = '<div class="pricing-error">دریافت بسته‌ها با مشکل روبه‌رو شد. لطفاً کمی بعد دوباره تلاش کن.</div>';
+            }
+        }
+        
+        
+        loadPackages();
+    })();
+    </script>
+</body>
+</html>

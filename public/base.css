@@ -1,0 +1,149 @@
+@font-face {
+    font-family: "Estedad";
+    src: url("./assets/fonts/estedad/estedad/variable/estedad-arabic-wght-normal.woff2") format("woff2");
+    font-style: normal; font-weight: 100 900; font-display: swap;
+}
+
+:root {
+    color-scheme: light;
+
+    /* پس‌زمینه‌ها — حالا عمق دارن */
+    --page: #eef2f9;            /* خاکستری-آبی ملایم، مثل Linear/Notion */
+    --surface: #ffffff;         /* سفید خالص — کارت روی page می‌درخشه */
+    --surface-soft: #f6f8fc;    /* chip، input، hover */
+    --surface-strong: #e8ecf5;  /* placeholder، track */
+
+    /* متن */
+    --text: #0f1424;
+    --muted: #5a6378;
+    --muted-2: #8a92a6;
+    --line: #dfe4ef;            /* پررنگ‌تر → مرز کارت دیده می‌شه */
+
+    /* برند */
+    --primary: #5b61e8;
+    --primary-soft: #e9ebff;
+    --accent: #d98e1f;          /* طلایی عمیق‌تر → روی سفید کنتراست داره */
+    --success: #1a7f5e;         /* سبز عمیق‌تر */
+    --success-soft: #e3f5ee;
+    --danger: #d94646;
+    --danger-soft: #fde8e8;
+
+    /* سایه‌ها — دو لایه برای عمق واقعی */
+    --shadow-sm: 0 1px 2px rgba(15,20,36,.04), 0 4px 14px rgba(15,20,36,.06);
+    --shadow-md: 0 2px 4px rgba(15,20,36,.04), 0 12px 32px rgba(15,20,36,.08);
+    --shadow-lg: 0 4px 8px rgba(15,20,36,.05), 0 24px 48px rgba(15,20,36,.10);
+
+    --radius-md: 12px;
+    --radius-lg: 18px;
+    --header-h: 70px;
+}
+
+html[data-theme="dark"] {
+    color-scheme: dark;
+    --page: #111318; --surface: #191c23; --surface-soft: #20242d;
+    --text: #f0f1f5; --muted: #a1a8b8; --line: #2b303b;
+    --primary: #9699ff; --primary-soft: #292a45;
+    --accent: #e8b65e; --success: #65c9a7; --success-soft: #1d342e;
+    --danger: #f87171; --danger-soft: #451a1a;
+    --shadow-sm: 0 4px 12px rgba(0, 0, 0, .2);
+}
+
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--page); color: var(--text); font-family: "Estedad", Tahoma, sans-serif; line-height: 1.8; transition: background .25s, color .25s; }
+a { color: inherit; text-decoration: none; }
+button, input, select { font: inherit; }
+
+/* کامپوننت‌های پایه */
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 10px 20px; border-radius: var(--radius-md); font-weight: 700; cursor: pointer; border: 1px solid transparent; transition: all .2s; }
+.btn-primary { background: var(--primary); color: #fff; }
+.btn-primary:hover { filter: brightness(1.1); transform: translateY(-1px); }
+.btn-outline { border-color: var(--line); background: var(--surface); }
+.btn-outline:hover { border-color: var(--primary); color: var(--primary); }
+
+.input-field { width: 100%; padding: 12px 16px; border: 1px solid var(--line); border-radius: var(--radius-md); background: var(--surface); color: var(--text); transition: border-color .2s; }
+.input-field:focus { outline: none; border-color: var(--primary); box-shadow: 0 0 0 3px var(--primary-soft); }
+
+.card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius-lg); padding: 24px; box-shadow: var(--shadow-sm); }
+/* =========================================
+   DARK THEME — Global Controls
+   ========================================= */
+
+/* Inputs */
+html[data-theme="dark"] .input-field {
+    background: var(--surface-soft);
+    border: 1px solid rgba(161, 168, 184, .18);
+    color: var(--text);
+}
+
+html[data-theme="dark"] .input-field::placeholder {
+    color: var(--muted);
+    opacity: .65;
+}
+
+html[data-theme="dark"] .input-field:hover {
+    border-color: rgba(161, 168, 184, .35);
+}
+
+html[data-theme="dark"] .input-field:focus {
+    outline: none;
+    border-color: var(--primary);
+    background: rgba(150, 153, 255, .08);
+    box-shadow: 0 0 0 3px rgba(150, 153, 255, .15);
+}
+
+/* Safari autofill fix */
+html[data-theme="dark"] .input-field:-webkit-autofill,
+html[data-theme="dark"] .input-field:-webkit-autofill:hover,
+html[data-theme="dark"] .input-field:-webkit-autofill:focus {
+    -webkit-text-fill-color: var(--text);
+    -webkit-box-shadow: 0 0 0 1000px var(--surface-soft) inset;
+    caret-color: var(--text);
+    transition: background-color 9999s ease-in-out 0s;
+}
+
+/* Buttons */
+html[data-theme="dark"] .btn-outline {
+    background: var(--surface-soft);
+    border: 1px solid rgba(161, 168, 184, .2);
+    color: var(--text);
+}
+
+html[data-theme="dark"] .btn-outline:hover {
+    border-color: var(--primary);
+    color: var(--primary);
+    background: rgba(150, 153, 255, .08);
+}
+
+/* Cards */
+html[data-theme="dark"] .card {
+    background: var(--surface);
+    border: 1px solid rgba(161, 168, 184, .12);
+    box-shadow: 0 4px 16px rgba(0, 0, 0, .25);
+}
+
+/* Scrollbar */
+::-webkit-scrollbar { width: 10px; height: 10px; }
+::-webkit-scrollbar-track { background: transparent; }
+
+::-webkit-scrollbar-thumb {
+    background: rgba(161, 168, 184, .22);
+    border-radius: 99px;
+    border: 2px solid transparent;
+    background-clip: padding-box;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: rgba(161, 168, 184, .4);
+    background-clip: padding-box;
+}
+
+/* Light theme scrollbar (مغایرت نده) */
+html[data-theme="light"] ::-webkit-scrollbar-thumb {
+    background: rgba(104, 112, 135, .22);
+    background-clip: padding-box;
+}
+
+html[data-theme="light"] ::-webkit-scrollbar-thumb:hover {
+    background: rgba(104, 112, 135, .4);
+    background-clip: padding-box;
+}

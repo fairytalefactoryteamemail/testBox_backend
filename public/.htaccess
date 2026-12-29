@@ -1,42 +1,73 @@
 Options -Indexes
-DirectoryIndex index.php
+
+# اولویت: index.html بعد index.php
+DirectoryIndex index.html index.php
 
 <IfModule mod_rewrite.c>
     RewriteEngine On
+
+    # حیاتی: عبور Authorization به PHP
     RewriteRule .* - [E=HTTP_AUTHORIZATION:%{HTTP:Authorization}]
 
-    # Force HTTPS on Apache/cPanel. On local XAMPP, HTTPS redirect is not forced.
-    RewriteCond %{HTTP_HOST} !^(localhost|127\.0\.0\.1)(:[0-9]+)?$ [NC]
+    # اجبار HTTPS
+    RewriteCond %{HTTP_HOST} ^testbox\.taleai\.ir$ [NC]
     RewriteCond %{HTTPS} !=on
-    RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [R=308,L]
+    RewriteRule ^ https://testbox.taleai.ir%{REQUEST_URI} [R=301,L]
 
-    # Route API endpoints through the front controller.
-    RewriteCond %{REQUEST_FILENAME} !-f
-    RewriteCond %{REQUEST_FILENAME} !-d
+    # API → PHP
+    RewriteRule ^v1/ index.php [QSA,L]
+
+    # فایل/پوشه واقعی → مستقیم
+    RewriteCond %{REQUEST_FILENAME} -f [OR]
+    RewriteCond %{REQUEST_FILENAME} -d
+    RewriteRule ^ - [L]
+
+    # بقیه → PHP
     RewriteRule ^ index.php [QSA,L]
 </IfModule>
 
-# Deny dotfiles and common sensitive files if they are ever copied here by mistake.
-<FilesMatch "^(\.|.*\.(env|ini|log|sql|bak|dist|example))">
+# ============================================
+# CORS — چند Origin مجاز + درخواست بدون Origin
+# ============================================
+<IfModule mod_headers.c>
+
+    # ۱. Origin‌های مجاز (وب‌سایت + اپ اندروید WebView + لوکال تست)
+    SetEnvIfNoCase Origin "^https://testbox\.taleai\.ir$"            CORS_ALLOW
+    SetEnvIfNoCase Origin "^https://www\.testbox\.taleai\.ir$"       CORS_ALLOW
+    SetEnvIfNoCase Origin "^https://app\.testbox\.taleai\.ir$"       CORS_ALLOW
+    SetEnvIfNoCase Origin "^https://taleai\.ir$"                     CORS_ALLOW
+    SetEnvIfNoCase Origin "^https://www\.taleai\.ir$"                CORS_ALLOW
+    SetEnvIfNoCase Origin "^http://localhost(:[0-9]+)?$"             CORS_ALLOW
+    SetEnvIfNoCase Origin "^http://127\.0\.0\.1(:[0-9]+)?$"          CORS_ALLOW
+    SetEnvIfNoCase Origin "^app://testbox$"                          CORS_ALLOW
+    SetEnvIfNoCase Origin "^capacitor://localhost$"                  CORS_ALLOW
+    SetEnvIfNoCase Origin "^ionic://localhost$"                      CORS_ALLOW
+
+    # ۲. درخواست‌های بدون Origin (اپ native / Postman / curl)
+    SetEnvIf ^Origin$ "^$" CORS_ALLOW_NO_ORIGIN
+
+    # ۳. اعمال headerها
+    Header always set Access-Control-Allow-Origin "https://testbox.taleai.ir" env=CORS_ALLOW
+    Header always set Access-Control-Allow-Origin "*" env=CORS_ALLOW_NO_ORIGIN
+    Header always set Access-Control-Allow-Methods "GET, POST, PUT, PATCH, DELETE, OPTIONS" env=CORS_ALLOW
+    Header always set Access-Control-Allow-Methods "GET, POST, PUT, PATCH, DELETE, OPTIONS" env=CORS_ALLOW_NO_ORIGIN
+    Header always set Access-Control-Allow-Headers "Content-Type, Authorization, Accept, X-Requested-With" env=CORS_ALLOW
+    Header always set Access-Control-Allow-Headers "Content-Type, Authorization, Accept, X-Requested-With" env=CORS_ALLOW_NO_ORIGIN
+    Header always set Access-Control-Max-Age "86400" env=CORS_ALLOW
+    Header always set Access-Control-Max-Age "86400" env=CORS_ALLOW_NO_ORIGIN
+
+    # ۴. هندل OPTIONS preflight (مهم!)
+    RewriteCond %{REQUEST_METHOD} OPTIONS
+    RewriteRule ^(.*)$ $1 [R=204,L]
+
+</IfModule>
+
+# محافظت فایل‌های حساس
+<FilesMatch "(^\.|.*\.(env|ini|log|sql|bak|dist|example|old|orig|swp|json|xml))$">
     Require all denied
 </FilesMatch>
 
-
-<IfModule mod_rewrite.c>
-    RewriteEngine On
-    
-    # اگر درخواست برای یک فایل واقعی است، مستقیماً اجرا شود (جلوگیری از دزدیده شدن توسط روتر)
-    RewriteCond %{REQUEST_FILENAME} !-f
-    # اگر درخواست برای یک پوشه واقعی است، مستقیماً اجرا شود
-    RewriteCond %{REQUEST_FILENAME} !-d
-    
-    # در غیر این صورت، همه چیز به index.php (روتر) فرستاده شود
-    RewriteRule ^(.*)$ index.php [QSA,L]
-</IfModule>
-
-# php -- BEGIN cPanel-generated handler, do not edit
-# Set the “ea-php84” package as the default “PHP” programming language.
+# PHP هاست
 <IfModule mime_module>
-  AddHandler application/x-httpd-ea-php84___lsphp .php .php8 .phtml
+    AddHandler application/x-httpd-ea-php84___lsphp .php .php8 .phtml
 </IfModule>
-# php -- END cPanel-generated handler, do not edit

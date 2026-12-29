@@ -1,0 +1,711 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#f7f8fc">
+    <title>آزمون | تست‌باکس</title>
+    <link rel="icon" href="favicon.svg" type="image/svg+xml">
+
+    <script>
+        (function() {
+            const saved = localStorage.getItem('testbox-theme') || 'light';
+            document.documentElement.dataset.theme = saved;
+            document.querySelector('meta[name="theme-color"]').content = saved === 'dark' ? '#111318' : '#f7f8fc';
+        })();
+    </script>
+
+    <!-- ✅ فقط base.css -->
+    <link rel="stylesheet" href="base.css">
+    <style>
+        /* ===== Exam Page ===== */
+        /* همه رنگ‌ها از متغیرهای base.css — هیچ رنگ سفت (hardcoded) نداریم */
+
+        .exam-page {
+            background: var(--page);
+            min-height: 100vh;
+        }
+
+        /* ===== Header ===== */
+        .exam-header {
+            position: sticky;
+            top: 0;
+            z-index: 50;
+            background: var(--surface);
+            border-bottom: 1px solid var(--line);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+        }
+
+        .exam-header-inner {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 14px 24px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 16px;
+        }
+
+        .exam-brand {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-weight: 900;
+            font-size: 16px;
+            color: var(--text);
+        }
+
+        .exam-brand svg {
+            width: 26px;
+            height: 26px;
+            stroke: var(--primary);
+            stroke-width: 2;
+            stroke-linecap: round;
+            fill: none;
+        }
+
+        .exam-header-actions {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .coin-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            padding: 7px 14px;
+            background: var(--surface-soft);
+            border: 1px solid var(--line);
+            border-radius: var(--radius-md);
+            font-size: 13px;
+            font-weight: 700;
+            color: var(--accent);
+        }
+
+        .coin-pill svg {
+            width: 15px;
+            height: 15px;
+            stroke: currentColor;
+            stroke-width: 2;
+            fill: none;
+        }
+
+        .theme-toggle {
+            width: 38px;
+            height: 38px;
+            display: grid;
+            place-items: center;
+            background: var(--surface-soft);
+            border: 1px solid var(--line);
+            border-radius: var(--radius-md);
+            color: var(--muted);
+            cursor: pointer;
+            transition: all .2s;
+        }
+
+        .theme-toggle:hover {
+            color: var(--primary);
+            border-color: var(--primary);
+        }
+
+        .theme-toggle svg {
+            width: 17px;
+            height: 17px;
+            stroke: currentColor;
+            stroke-width: 2;
+            fill: none;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+        }
+
+        html[data-theme="light"] .theme-toggle .moon-icon { display: none; }
+        html[data-theme="dark"] .theme-toggle .sun-icon { display: none; }
+
+        /* ===== Main ===== */
+        .exam-main {
+            max-width: 760px;
+            margin: 0 auto;
+            padding: 32px 24px 80px;
+        }
+
+        /* ===== Setup Card ===== */
+        .setup-card {
+            padding: 32px;
+            border: 1px solid var(--line);
+            border-radius: var(--radius-lg);
+            background: var(--surface);
+            box-shadow: var(--shadow-sm);
+        }
+
+        .setup-header {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 28px;
+        }
+
+        .setup-header svg {
+            width: 28px;
+            height: 28px;
+            stroke: var(--primary);
+            stroke-width: 2;
+            fill: none;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+        }
+
+        .setup-header h2 {
+            font-size: 22px;
+            font-weight: 900;
+            color: var(--text);
+            margin: 0;
+        }
+
+        .setup-field {
+            margin-bottom: 18px;
+        }
+
+        .setup-field label {
+            display: block;
+            font-size: 13px;
+            font-weight: 700;
+            color: var(--text);
+            margin-bottom: 8px;
+        }
+
+        .exam-select,
+        .exam-input {
+            width: 100%;
+            padding: 13px 16px;
+            border: 1px solid var(--line);
+            border-radius: var(--radius-md);
+            background: var(--surface-soft);
+            color: var(--text);
+            font-family: inherit;
+            font-size: 14px;
+            transition: border-color .2s, box-shadow .2s;
+        }
+
+        .exam-select:focus,
+        .exam-input:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px var(--primary-soft);
+        }
+
+        .exam-input {
+            font-variant-numeric: tabular-nums;
+        }
+
+        .setup-btn {
+            width: 100%;
+            margin-top: 8px;
+            min-height: 52px;
+            font-size: 15px;
+        }
+
+        .setup-btn svg {
+            width: 18px;
+            height: 18px;
+            stroke: currentColor;
+            stroke-width: 2;
+            fill: none;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+        }
+
+        /* ===== Progress ===== */
+        .exam-progress {
+            margin-bottom: 16px;
+        }
+
+        .progress-info {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 8px;
+            font-size: 13px;
+            font-weight: 700;
+            color: var(--muted);
+        }
+
+        .progress-info #progress-percent {
+            color: var(--primary);
+            font-weight: 800;
+        }
+
+        .progress-bar {
+            height: 6px;
+            background: var(--surface-soft);
+            border-radius: 99px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: var(--primary);
+            border-radius: 99px;
+            transition: width .4s cubic-bezier(.4, 0, .2, 1);
+        }
+
+        /* ===== Warning ===== */
+        .exam-warning {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 12px 16px;
+            border-radius: var(--radius-md);
+            background: var(--surface-soft);
+            border: 1px solid var(--line);
+            color: var(--muted);
+            font-size: 12px;
+            font-weight: 600;
+            margin-bottom: 20px;
+        }
+
+        .exam-warning svg {
+            width: 16px;
+            height: 16px;
+            stroke: var(--accent);
+            stroke-width: 2;
+            fill: none;
+            flex-shrink: 0;
+        }
+
+        /* ===== Question Card ===== */
+        .question-card {
+            padding: 32px;
+            border: 1px solid var(--line);
+            border-radius: var(--radius-lg);
+            background: var(--surface);
+            box-shadow: var(--shadow-sm);
+            margin-bottom: 20px;
+        }
+
+        .question-number {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 6px 14px;
+            background: var(--primary-soft);
+            color: var(--primary);
+            border-radius: 99px;
+            font-size: 12px;
+            font-weight: 800;
+            margin-bottom: 20px;
+        }
+
+        .question-number::before {
+            content: "";
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            background: var(--primary);
+        }
+
+        .question-text {
+            font-size: 17px;
+            font-weight: 700;
+            line-height: 2;
+            color: var(--text);
+            margin-bottom: 24px;
+        }
+
+        /* ===== Options ===== */
+        .options-list {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .option-label {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            padding: 14px 18px;
+            border: 1.5px solid var(--line);
+            border-radius: var(--radius-md);
+            background: var(--surface-soft);
+            cursor: pointer;
+            transition: border-color .2s, background .2s;
+        }
+
+        .option-label:hover {
+            border-color: var(--primary);
+            background: var(--primary-soft);
+        }
+
+        .option-label.selected {
+            border-color: var(--primary);
+            background: var(--primary-soft);
+        }
+
+        .option-label input[type="radio"] {
+            width: 18px;
+            height: 18px;
+            accent-color: var(--primary);
+            cursor: pointer;
+            flex-shrink: 0;
+            margin: 0;
+        }
+
+        .option-key {
+            min-width: 32px;
+            height: 28px;
+            padding: 0 8px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 8px;
+            background: var(--surface);
+            color: var(--muted);
+            font-size: 13px;
+            font-weight: 800;
+            flex-shrink: 0;
+            transition: all .2s;
+        }
+
+        .option-label.selected .option-key {
+            background: var(--primary);
+            color: #fff;
+        }
+
+        .option-text {
+            flex: 1;
+            font-size: 14px;
+            line-height: 1.9;
+            color: var(--text);
+            font-weight: 500;
+        }
+
+        /* ===== Nav Buttons ===== */
+        .exam-nav-buttons {
+            display: flex;
+            gap: 12px;
+        }
+
+        .exam-nav-buttons .btn {
+            flex: 1;
+            min-height: 52px;
+            font-size: 14px;
+        }
+
+        .exam-nav-buttons .btn svg {
+            width: 18px;
+            height: 18px;
+            stroke: currentColor;
+            stroke-width: 2;
+            fill: none;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+        }
+
+        .btn-danger {
+            background: var(--danger);
+            color: #fff;
+            border: 1px solid transparent;
+        }
+
+        .btn-danger:hover {
+            filter: brightness(1.1);
+            transform: translateY(-1px);
+        }
+
+        /* ===== Hidden ===== */
+        .hidden { display: none !important; }
+
+        /* ===== Loading ===== */
+        .question-loading {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 12px;
+            padding: 48px 24px;
+            color: var(--muted);
+            font-size: 13px;
+        }
+
+        .spinner {
+            width: 32px;
+            height: 32px;
+            border: 3px solid var(--line);
+            border-top-color: var(--primary);
+            border-radius: 50%;
+            animation: spin .8s linear infinite;
+        }
+
+        @keyframes spin { to { transform: rotate(360deg); } }
+
+        /* ===== Responsive ===== */
+        @media (max-width: 600px) {
+            .exam-header-inner { padding: 12px 16px; }
+            .exam-main { padding: 20px 16px 80px; }
+            .setup-card { padding: 24px 20px; }
+            .question-card { padding: 24px 20px; }
+            .question-text { font-size: 15px; }
+            .option-label { padding: 12px 14px; gap: 10px; }
+            .exam-nav-buttons { flex-direction: column; }
+        }
+    </style>
+</head>
+<body class="exam-page">
+
+<!-- ========== HEADER ========== -->
+<header class="exam-header">
+    <div class="exam-header-inner">
+        <a href="dashboard.html" class="exam-brand">
+            <svg viewBox="0 0 32 32">
+                <rect x="3" y="3" width="26" height="26" rx="8"/>
+                <path d="M9 16l4.5 4.5L23 11"/>
+            </svg>
+            <span>تست‌باکس</span>
+        </a>
+        <div class="exam-header-actions">
+            <div class="coin-pill">
+                <svg viewBox="0 0 24 24">
+                    <circle cx="12" cy="12" r="9"/>
+                    <path d="M12 7v10M9 10h6M9 14h6"/>
+                </svg>
+                <span id="user-coins">…</span>
+            </div>
+            <button class="theme-toggle" id="theme-toggle" aria-label="تغییر تم">
+                <svg class="sun-icon" viewBox="0 0 24 24">
+                    <circle cx="12" cy="12" r="4"/>
+                    <path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"/>
+                </svg>
+                <svg class="moon-icon" viewBox="0 0 24 24">
+                    <path d="M20.2 15.4A8.5 8.5 0 018.6 3.8 8.5 8.5 0 1020.2 15.4Z"/>
+                </svg>
+            </button>
+        </div>
+    </div>
+</header>
+
+<!-- ========== MAIN ========== -->
+<main class="exam-main">
+
+    <!-- Setup -->
+    <section id="exam-setup" class="setup-card">
+        <div class="setup-header">
+            <svg viewBox="0 0 24 24">
+                <path d="M9 11l3 3L22 4"/>
+                <path d="M21 12v7a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2h11"/>
+            </svg>
+            <h2>شروع آزمون</h2>
+        </div>
+
+        <div class="setup-field">
+            <label for="exam-book-select">انتخاب کتاب</label>
+            <select id="exam-book-select" class="exam-select">
+                <option value="">در حال بارگذاری…</option>
+            </select>
+        </div>
+
+        <div class="setup-field">
+            <label for="exam-questions-count">تعداد سوالات</label>
+            <input type="number" id="exam-questions-count" class="exam-input" value="5" min="1" max="100">
+        </div>
+
+        <button class="btn btn-primary setup-btn" onclick="startExam()">
+            <svg viewBox="0 0 24 24">
+                <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/>
+            </svg>
+            شروع و کسر سکه
+        </button>
+    </section>
+
+    <!-- Active -->
+    <section id="exam-active" class="hidden">
+
+        <div class="exam-progress">
+            <div class="progress-info">
+                <span id="progress-text">سوال ۱ از ۵</span>
+                <span id="progress-percent">۰٪</span>
+            </div>
+            <div class="progress-bar">
+                <div class="progress-fill" id="progress-fill" style="width: 0%"></div>
+            </div>
+        </div>
+
+        <div class="exam-warning">
+            <svg viewBox="0 0 24 24">
+                <circle cx="12" cy="12" r="10"/>
+                <path d="M12 8v4M12 16h.01"/>
+            </svg>
+            <span>آزمون در جریان است — صفحه را نبندید.</span>
+        </div>
+
+        <div id="question-card" class="question-card">
+            <div class="question-loading">
+                <div class="spinner"></div>
+                <p>در حال بارگذاری سوال…</p>
+            </div>
+        </div>
+
+        <div class="exam-nav-buttons">
+            <button id="btn-next" class="btn btn-primary" onclick="nextQuestion()">
+                سوال بعدی
+                <svg viewBox="0 0 24 24">
+                    <line x1="19" y1="12" x2="5" y2="12"/>
+                    <polyline points="12 19 5 12 12 5"/>
+                </svg>
+            </button>
+            <button id="btn-finish" class="btn btn-danger hidden" onclick="finishExam()">
+                پایان آزمون و ثبت نمره
+            </button>
+        </div>
+
+    </section>
+
+</main>
+
+<script src="app.js"></script>
+<script>
+    if (!requireAuth()) throw new Error('stop');
+
+    // ===== Theme Toggle =====
+    const themeToggle = document.getElementById('theme-toggle');
+    const themeMeta = document.querySelector('meta[name="theme-color"]');
+    themeToggle.addEventListener('click', () => {
+        const current = document.documentElement.dataset.theme;
+        const next = current === 'dark' ? 'light' : 'dark';
+        document.documentElement.dataset.theme = next;
+        themeMeta.content = next === 'dark' ? '#111318' : '#f7f8fc';
+        localStorage.setItem('testbox-theme', next);
+    });
+
+    // ===== حروف فارسی گزینه‌ها =====
+    const OPTION_LABELS = { a: 'الف', b: 'ب', c: 'ج', d: 'د', e: 'ه', f: 'و' };
+
+    const urlBook = new URLSearchParams(location.search).get('book_id');
+    let attemptId = null, questions = [], currentQIndex = 0, answers = {};
+
+    async function init() {
+        try {
+            const me = await apiCall('/v1/auth/me');
+            if (me.data && me.data.user && me.data.user.coins !== undefined) {
+                document.getElementById('user-coins').textContent = faNum(me.data.user.coins);
+            }
+            const r = await apiCall('/v1/books');
+            const sel = document.getElementById('exam-book-select');
+            sel.innerHTML = '<option value="">انتخاب کتاب…</option>' + (r.data || []).map(b => `<option value="${b.book_id}" ${b.book_id == urlBook ? 'selected' : ''}>${b.title}</option>`).join('');
+        } catch (e) { console.error(e); }
+    }
+
+    async function startExam() {
+        const book_id = document.getElementById('exam-book-select').value;
+        const total_questions = parseInt(document.getElementById('exam-questions-count').value);
+        if (!book_id) return toast('یک کتاب انتخاب کنید', 'error');
+        if (!total_questions || total_questions < 1) return toast('تعداد سوال نامعتبر است', 'error');
+
+        showLoading(true);
+        try {
+            const res = await apiCall('/v1/exam/start', { method: 'POST', body: JSON.stringify({ book_id, total_questions }) });
+            attemptId = res.data.attempt_id;
+            questions = res.data.questions || [];
+            currentQIndex = 0;
+            answers = {};
+            document.getElementById('user-coins').textContent = faNum(res.data.remaining_coins);
+            document.getElementById('exam-setup').classList.add('hidden');
+            document.getElementById('exam-active').classList.remove('hidden');
+            showQuestion();
+        } catch (e) { toast(e.message, 'error'); }
+        showLoading(false);
+    }
+
+    function showQuestion() {
+        if (currentQIndex >= questions.length) return;
+        const q = questions[currentQIndex];
+
+        let opts = {};
+        if (typeof q.options === 'string') {
+            try { opts = JSON.parse(q.options); } catch (e) { opts = {}; }
+        } else if (typeof q.options === 'object') {
+            opts = q.options;
+        }
+
+        const progress = ((currentQIndex + 1) / questions.length) * 100;
+        document.getElementById('progress-fill').style.width = progress + '%';
+        document.getElementById('progress-text').textContent = `سوال ${faNum(currentQIndex + 1)} از ${faNum(questions.length)}`;
+        document.getElementById('progress-percent').textContent = `${faNum(Math.round(progress))}٪`;
+
+        const card = document.getElementById('question-card');
+        const optionsHtml = Object.entries(opts).map(([key, value]) => {
+            const isChecked = answers[q.question_id] === key ? 'checked' : '';
+            const isSelected = answers[q.question_id] === key ? 'selected' : '';
+            const label = OPTION_LABELS[key.toLowerCase()] || key;
+            return `
+                <label class="option-label ${isSelected}">
+                    <input type="radio" name="current_q" value="${key}" ${isChecked} onchange="selectOption('${key}')">
+                    <span class="option-key">${label}</span>
+                    <span class="option-text">${value}</span>
+                </label>
+            `;
+        }).join('');
+
+        card.innerHTML = `
+            <div class="question-number">سوال ${faNum(currentQIndex + 1)}</div>
+            <div class="question-text">${q.question}</div>
+            <div class="options-list">${optionsHtml}</div>
+        `;
+
+        const isLast = currentQIndex === questions.length - 1;
+        document.getElementById('btn-next').classList.toggle('hidden', isLast);
+        document.getElementById('btn-finish').classList.toggle('hidden', !isLast);
+
+        card.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+
+    function selectOption(key) {
+        const q = questions[currentQIndex];
+        answers[q.question_id] = key;
+        document.querySelectorAll('.option-label').forEach(l => l.classList.remove('selected'));
+        document.querySelectorAll('input[name="current_q"]').forEach(inp => {
+            if (inp.value === key) inp.closest('.option-label').classList.add('selected');
+        });
+    }
+
+    async function nextQuestion() {
+        const q = questions[currentQIndex];
+        const selectedKey = answers[q.question_id];
+        if (!selectedKey) return toast('لطفاً یک گزینه انتخاب کنید', 'error');
+
+        showLoading(true);
+        try {
+            await apiCall('/v1/exam/submit-answer', {
+                method: 'POST',
+                body: JSON.stringify({ attempt_id: attemptId, question_id: q.question_id, selected_option: selectedKey })
+            });
+            currentQIndex++;
+            showQuestion();
+        } catch (e) { toast(e.message, 'error'); }
+        showLoading(false);
+    }
+
+    async function finishExam() {
+        const q = questions[currentQIndex];
+        const selectedKey = answers[q.question_id];
+        if (!selectedKey) return toast('لطفاً به آخرین سوال پاسخ دهید', 'error');
+
+        showLoading(true);
+        try {
+            await apiCall('/v1/exam/submit-answer', {
+                method: 'POST',
+                body: JSON.stringify({ attempt_id: attemptId, question_id: q.question_id, selected_option: selectedKey })
+            });
+            const res = await apiCall('/v1/exam/finish', {
+                method: 'POST',
+                body: JSON.stringify({ attempt_id: attemptId })
+            });
+            toast(`نمره: ${res.data.score}% — صحیح: ${res.data.correct_count}/${res.data.total_questions}`, 'success');
+            setTimeout(() => location.href = 'history.html', 1500);
+        } catch (e) { toast(e.message, 'error'); }
+        showLoading(false);
+    }
+
+    init();
+</script>
+</body>
+</html>

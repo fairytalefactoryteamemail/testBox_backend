@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#f7f8fc">
+    <title>جزئیات آزمون | تست‌باکس</title>
+    <link rel="icon" href="favicon.svg" type="image/svg+xml">
+
+    <script>
+        (function() {
+            const saved = localStorage.getItem('testbox-theme') || 'light';
+            document.documentElement.dataset.theme = saved;
+            document.querySelector('meta[name="theme-color"]').content = saved === 'dark' ? '#111318' : '#f7f8fc';
+        })();
+    </script>
+
+    <link rel="stylesheet" href="base.css">
+    <style>
+        .exam-details-page { background: var(--page); min-height: 100vh; }
+
+        .exam-header {
+            position: sticky; top: 0; z-index: 50;
+            background: var(--surface); border-bottom: 1px solid var(--line);
+            backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+        }
+        .exam-header-inner {
+            max-width: 900px; margin: 0 auto;
+            padding: 14px 24px;
+            display: flex; align-items: center; justify-content: space-between; gap: 16px;
+        }
+        .exam-header-left { display: flex; align-items: center; gap: 12px; }
+        .back-btn {
+            display: inline-flex; align-items: center; gap: 8px;
+            padding: 8px 14px; border: 1px solid var(--line); border-radius: var(--radius-md);
+            background: var(--surface-soft); color: var(--muted);
+            font-size: 13px; font-weight: 600; text-decoration: none; transition: all .2s;
+        }
+        .back-btn:hover { color: var(--primary); border-color: var(--primary); }
+        .back-btn svg { width: 16px; height: 16px; stroke: currentColor; stroke-width: 2; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+        .exam-title { font-size: 15px; font-weight: 800; color: var(--text); margin: 0; }
+
+        .theme-toggle {
+            width: 38px; height: 38px; display: grid; place-items: center;
+            background: var(--surface-soft); border: 1px solid var(--line); border-radius: var(--radius-md);
+            color: var(--muted); cursor: pointer; transition: all .2s;
+        }
+        .theme-toggle:hover { color: var(--primary); border-color: var(--primary); }
+        .theme-toggle svg { width: 17px; height: 17px; stroke: currentColor; stroke-width: 2; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+        html[data-theme="light"] .theme-toggle .moon-icon { display: none; }
+        html[data-theme="dark"] .theme-toggle .sun-icon { display: none; }
+
+        .exam-main { max-width: 900px; margin: 0 auto; padding: 32px 24px 80px; }
+
+        /* ===== Result Card ===== */
+        .result-card {
+            padding: 32px; border: 1px solid var(--line); border-radius: var(--radius-lg);
+            background: var(--surface); box-shadow: var(--shadow-sm); margin-bottom: 28px;
+        }
+        .result-top {
+            display: flex; align-items: flex-start; justify-content: space-between; gap: 16px;
+            margin-bottom: 24px; flex-wrap: wrap;
+        }
+        .result-book { flex: 1; min-width: 0; }
+        .result-book h2 { font-size: 20px; font-weight: 900; color: var(--text); margin: 0 0 8px; line-height: 1.5; }
+        .result-meta { display: flex; flex-wrap: wrap; gap: 16px; font-size: 12px; color: var(--muted); }
+        .result-meta span { display: inline-flex; align-items: center; gap: 6px; }
+        .result-meta svg { width: 14px; height: 14px; stroke: currentColor; stroke-width: 2; fill: none; }
+
+        .result-score-badge {
+            padding: 12px 20px; border-radius: var(--radius-md); text-align: center; flex-shrink: 0;
+        }
+        .result-score-badge.good {
+            background: var(--success-soft); color: var(--success);
+            border: 1px solid color-mix(in srgb, var(--success) 25%, var(--line));
+        }
+        .result-score-badge.bad {
+            background: var(--danger-soft); color: var(--danger);
+            border: 1px solid color-mix(in srgb, var(--danger) 25%, var(--line));
+        }
+        .result-score-badge .score-num { font-size: 28px; font-weight: 900; line-height: 1.2; display: block; }
+        .result-score-badge .score-label { font-size: 11px; font-weight: 600; opacity: .85; }
+
+        .result-stats {
+            display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px;
+            padding-top: 20px; border-top: 1px solid var(--line);
+        }
+        .result-stat { text-align: center; padding: 14px; border-radius: var(--radius-md); background: var(--surface-soft); }
+        .result-stat strong { display: block; font-size: 18px; font-weight: 900; color: var(--text); margin-bottom: 4px; }
+        .result-stat span { font-size: 11px; color: var(--muted); }
+
+        /* ===== Section Title ===== */
+        .section-title {
+            font-size: 16px; font-weight: 800; color: var(--text);
+            margin: 0 0 16px; display: flex; align-items: center; gap: 10px;
+        }
+        .section-title::before { content: ""; width: 4px; height: 20px; border-radius: 2px; background: var(--primary); }
+
+        /* ===== Question Card ===== */
+        .question-card {
+            padding: 28px; border: 1px solid var(--line); border-radius: var(--radius-lg);
+            background: var(--surface); box-shadow: var(--shadow-sm);
+            margin-bottom: 16px; border-right: 4px solid var(--muted);
+        }
+        .question-card.correct { border-right-color: var(--success); }
+        .question-card.wrong { border-right-color: var(--danger); }
+        .question-card.unanswered { border-right-color: var(--muted); opacity: .75; }
+
+        .question-header {
+            display: flex; justify-content: space-between; align-items: center;
+            margin-bottom: 16px; flex-wrap: wrap; gap: 10px;
+        }
+        .question-number {
+            display: inline-flex; align-items: center; gap: 8px;
+            padding: 6px 14px; background: var(--primary-soft); color: var(--primary);
+            border-radius: 99px; font-size: 12px; font-weight: 800;
+        }
+        .question-number::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: var(--primary); }
+        .question-status { padding: 6px 14px; border-radius: 99px; font-size: 12px; font-weight: 700; }
+        .question-status.correct { background: var(--success-soft); color: var(--success); }
+        .question-status.wrong { background: var(--danger-soft); color: var(--danger); }
+        .question-status.unanswered { background: var(--surface-soft); color: var(--muted); }
+
+        .question-text { font-size: 16px; font-weight: 700; line-height: 2; color: var(--text); margin-bottom: 20px; }
+
+        /* ===== Explanation Box (جدید) ===== */
+        .explanation-box {
+            padding: 14px 16px;
+            border-radius: var(--radius-md);
+            background: var(--primary-soft);
+            border-right: 3px solid var(--primary);
+            margin-bottom: 20px;
+        }
+        .explanation-heading {
+            display: flex; align-items: center; gap: 8px;
+            font-size: 12px; font-weight: 800; color: var(--primary);
+            margin-bottom: 6px;
+        }
+        .explanation-heading svg { width: 14px; height: 14px; stroke: currentColor; stroke-width: 2.5; fill: none; }
+        .explanation-box p {
+            font-size: 13px; line-height: 1.9; color: var(--text); margin: 0;
+        }
+
+        /* ===== Reference ===== */
+        .reference-box {
+            display: flex; align-items: center; gap: 10px;
+            padding: 12px 16px; border-radius: var(--radius-md);
+            background: color-mix(in srgb, var(--accent) 10%, var(--surface));
+            border: 1px solid color-mix(in srgb, var(--accent) 25%, var(--line));
+            margin-bottom: 20px;
+            font-size: 13px; color: var(--accent); font-weight: 600;
+        }
+        .reference-box svg { width: 16px; height: 16px; stroke: currentColor; stroke-width: 2; fill: none; flex-shrink: 0; }
+        .reference-box strong { font-weight: 800; margin-left: 4px; }
+
+        /* ===== Options ===== */
+        .options-list { display: flex; flex-direction: column; gap: 10px; }
+        .option-item {
+            display: flex; align-items: center; gap: 14px;
+            padding: 14px 18px; border: 1.5px solid var(--line); border-radius: var(--radius-md);
+            background: var(--surface-soft); transition: border-color .2s;
+        }
+        .option-item.correct-answer { border-color: var(--success); background: var(--success-soft); }
+        .option-item.user-wrong { border-color: var(--danger); background: var(--danger-soft); }
+        .option-marker {
+            width: 28px; height: 28px; display: grid; place-items: center;
+            border-radius: 8px; background: var(--surface); color: var(--muted);
+            font-size: 13px; font-weight: 800; flex-shrink: 0;
+        }
+        .option-marker.correct { background: var(--success); color: #fff; }
+        .option-marker.wrong { background: var(--danger); color: #fff; }
+        .option-label-text { min-width: 20px; font-size: 13px; font-weight: 800; color: var(--muted); flex-shrink: 0; }
+        .option-text { flex: 1; font-size: 14px; line-height: 1.9; color: var(--text); font-weight: 500; }
+
+        /* ===== Empty / Loading ===== */
+        .empty-state, .question-loading {
+            display: flex; flex-direction: column; align-items: center; gap: 12px;
+            padding: 48px 24px; text-align: center; color: var(--muted); font-size: 13px;
+        }
+        .empty-state svg, .question-loading svg { width: 48px; height: 48px; stroke: var(--muted); stroke-width: 1.5; fill: none; opacity: .5; }
+        .spinner { width: 32px; height: 32px; border: 3px solid var(--line); border-top-color: var(--primary); border-radius: 50%; animation: spin .8s linear infinite; }
+        @keyframes spin { to { transform: rotate(360deg); } }
+
+        @media (max-width: 600px) {
+            .exam-header-inner { padding: 12px 16px; }
+            .exam-main { padding: 20px 16px 60px; }
+            .result-card { padding: 24px 20px; }
+            .question-card { padding: 20px; }
+            .result-stats { grid-template-columns: 1fr; }
+            .result-top { flex-direction: column; }
+            .result-score-badge { width: 100%; }
+        }
+    </style>
+</head>
+<body class="exam-details-page">
+
+<header class="exam-header">
+    <div class="exam-header-inner">
+        <div class="exam-header-left">
+            <a href="history.html" class="back-btn">
+                <svg viewBox="0 0 24 24"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>
+                بازگشت
+            </a>
+            <h1 class="exam-title">جزئیات آزمون</h1>
+        </div>
+        <button class="theme-toggle" id="theme-toggle" aria-label="تغییر تم">
+            <svg class="sun-icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"/></svg>
+            <svg class="moon-icon" viewBox="0 0 24 24"><path d="M20.2 15.4A8.5 8.5 0 018.6 3.8 8.5 8.5 0 1020.2 15.4Z"/></svg>
+        </button>
+    </div>
+</header>
+
+<main class="exam-main">
+    <section id="result-header" class="result-card">
+        <div class="question-loading">
+            <div class="spinner"></div>
+            <p>در حال بارگذاری نتیجه آزمون…</p>
+        </div>
+    </section>
+
+    <h2 class="section-title">سوالات آزمون</h2>
+    <section id="questions-container">
+        <div class="question-card">
+            <div class="question-loading">
+                <div class="spinner"></div>
+                <p>در حال بارگذاری سوالات…</p>
+            </div>
+        </div>
+    </section>
+</main>
+
+<script src="app.js"></script>
+<script>
+    if (!requireAuth()) throw new Error('stop');
+
+    // ===== Theme Toggle =====
+    const themeToggle = document.getElementById('theme-toggle');
+    const themeMeta = document.querySelector('meta[name="theme-color"]');
+    themeToggle.addEventListener('click', () => {
+        const current = document.documentElement.dataset.theme;
+        const next = current === 'dark' ? 'light' : 'dark';
+        document.documentElement.dataset.theme = next;
+        themeMeta.content = next === 'dark' ? '#111318' : '#f7f8fc';
+        localStorage.setItem('testbox-theme', next);
+    });
+
+    const attemptId = new URLSearchParams(window.location.search).get('attempt_id');
+    if (!attemptId) {
+        document.body.innerHTML = `<div style="text-align:center;padding:80px 24px;">
+            <h2 style="font-size:20px;font-weight:900;margin-bottom:16px;">شناسه آزمون مشخص نیست</h2>
+            <a href="history.html" class="btn btn-primary">بازگشت به تاریخچه</a>
+        </div>`;
+        throw new Error('stop');
+    }
+
+    function parseOptions(opts) {
+        if (!opts) return {};
+        if (typeof opts === 'string') { try { return JSON.parse(opts); } catch (e) { return {}; } }
+        return opts;
+    }
+
+    const OPTION_LABELS = { a: 'الف', b: 'ب', c: 'ج', d: 'د', e: 'ه', f: 'و' };
+
+    async function loadExamDetails() {
+        try {
+            const res = await apiCall(`/v1/exam/details?attempt_id=${attemptId}`);
+            const data = res.data;
+            const attempt = data.attempt;
+            const questions = data.questions || [];
+
+            const scoreNum = parseFloat(attempt.score);
+            const scoreClass = scoreNum >= 50 ? 'good' : 'bad';
+
+            const dateParts = attempt.finished_at ? attempt.finished_at.split(' ') : [];
+            const durationMin = Math.floor(attempt.duration_seconds / 60);
+            const durationSec = attempt.duration_seconds % 60;
+            const durationText = durationMin > 0
+                ? `${faNum(durationMin)} دقیقه و ${faNum(durationSec)} ثانیه`
+                : `${faNum(durationSec)} ثانیه`;
+
+            document.getElementById('result-header').innerHTML = `
+                <div class="result-top">
+                    <div class="result-book">
+                        <h2>${attempt.book_title || 'آزمون'}</h2>
+                        <div class="result-meta">
+                            <span>
+                                <svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+                                ${dateParts[0] || '—'}
+                            </span>
+                            <span>
+                                <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                                ${dateParts[1] || ''}
+                            </span>
+                            <span>
+                                <svg viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg>
+                                ${attempt.status === 'completed' ? 'تکمیل‌شده' : attempt.status || '—'}
+                            </span>
+                        </div>
+                    </div>
+                    <div class="result-score-badge ${scoreClass}">
+                        <span class="score-num">${faNum(attempt.score)}٪</span>
+                        <span class="score-label">نمره نهایی</span>
+                    </div>
+                </div>
+                <div class="result-stats">
+                    <div class="result-stat">
+                        <strong>${faNum(attempt.correct_count)} / ${faNum(attempt.total_questions)}</strong>
+                        <span>پاسخ صحیح</span>
+                    </div>
+                    <div class="result-stat">
+                        <strong>${durationText}</strong>
+                        <span>مدت زمان</span>
+                    </div>
+                    <div class="result-stat">
+                        <strong>${faNum(attempt.total_questions - attempt.correct_count)}</strong>
+                        <span>پاسخ نادرست</span>
+                    </div>
+                </div>
+            `;
+
+            // ===== سوالات =====
+            const container = document.getElementById('questions-container');
+            if (!questions.length) {
+                container.innerHTML = `<div class="empty-state">
+                    <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+                    <p>سوالی یافت نشد.</p>
+                </div>`;
+                return;
+            }
+
+            container.innerHTML = questions.map((q, idx) => {
+                const opts = parseOptions(q.options);
+                const isCorrect = q.is_correct === 1;
+                const hasAnswer = q.selected_option && q.selected_option.trim() !== '';
+                const statusClass = hasAnswer ? (isCorrect ? 'correct' : 'wrong') : 'unanswered';
+                const statusText = hasAnswer ? (isCorrect ? 'صحیح' : 'غلط') : 'بدون پاسخ';
+
+                // ✅ باکس تحلیل — فقط اگر analysis وجود داشت نمایش داده می‌شود
+const explanationHtml = q.analysis ? `
+    <div class="explanation-box">
+        <div class="explanation-heading">
+            <svg viewBox="0 0 24 24">
+                <circle cx="12" cy="12" r="10"/>
+                <path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/>
+                <line x1="12" y1="17" x2="12.01" y2="17"/>
+            </svg>
+            <span>تحلیل پاسخ</span>
+        </div>
+        <p>${q.analysis}</p>
+    </div>
+` : '';
+
+                const refHtml = q.reference ? `
+                    <div class="reference-box">
+                        <svg viewBox="0 0 24 24">
+                            <path d="M4 19.5A2.5 2.5 0 016.5 17H20"/>
+                            <path d="M6.5 2H20v20H6.5A2.5 2.5 0 014 19.5v-15A2.5 2.5 0 016.5 2z"/>
+                        </svg>
+                        <span><strong>منبع:</strong> ${q.reference}</span>
+                    </div>
+                ` : '';
+
+                const optionsHtml = Object.entries(opts).map(([key, value]) => {
+                    let className = 'option-item';
+                    let markerClass = 'option-marker';
+                    let markerIcon = OPTION_LABELS[key.toLowerCase()] || key.toUpperCase();
+
+                    if (key === q.correct_answer) {
+                        className += ' correct-answer';
+                        markerClass += ' correct';
+                        markerIcon = '✓';
+                    }
+                    if (hasAnswer && key === q.selected_option && key !== q.correct_answer) {
+                        className += ' user-wrong';
+                        markerClass += ' wrong';
+                        markerIcon = '✗';
+                    }
+                    if (hasAnswer && key === q.selected_option && key === q.correct_answer) {
+                        markerIcon = '✓';
+                    }
+
+                    return `
+                        <div class="${className}">
+                            <div class="${markerClass}">${markerIcon}</div>
+                            <span class="option-label-text">${key.toUpperCase()})</span>
+                            <div class="option-text">${value}</div>
+                        </div>
+                    `;
+                }).join('');
+
+                return `
+                    <div class="question-card ${statusClass}">
+                        <div class="question-header">
+                            <span class="question-number">سوال ${faNum(idx + 1)}</span>
+                            <span class="question-status ${statusClass}">${statusText}</span>
+                        </div>
+                        <div class="question-text">${q.question}</div>
+                        ${explanationHtml}
+                        ${refHtml}
+                        <div class="options-list">${optionsHtml}</div>
+                    </div>
+                `;
+            }).join('');
+
+        } catch (e) {
+            console.error(e);
+            document.getElementById('questions-container').innerHTML = `
+                <div class="empty-state">
+                    <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+                    <p>خطا در دریافت جزئیات: ${e.message || 'نامشخص'}</p>
+                </div>`;
+        }
+    }
+
+    loadExamDetails();
+</script>
+</body>
+</html>

@@ -1,121 +1,21 @@
-[10-Dec-2026 11:40:16 Asia/Tehran] PHP Fatal error:  Uncaught Error: Call to undefined function str_starts_with() in /home/taleaiir/public_html/testbox/app/bootstrap.php:25
-Stack trace:
-#0 [internal function]: {closure}('App\\Support\\Res...')
-#1 /home/taleaiir/public_html/testbox/app/bootstrap.php(83): spl_autoload_call('App\\Support\\Res...')
-#2 [internal function]: {closure}(Object(Error))
-#3 {main}
-  thrown in /home/taleaiir/public_html/testbox/app/bootstrap.php on line 25
-[10-Dec-2026 11:43:45 Asia/Tehran] PHP Fatal error:  Uncaught Error: Call to undefined function str_starts_with() in /home/taleaiir/public_html/testbox/app/bootstrap.php:25
-Stack trace:
-#0 [internal function]: {closure}('App\\Support\\Res...')
-#1 /home/taleaiir/public_html/testbox/app/bootstrap.php(83): spl_autoload_call('App\\Support\\Res...')
-#2 [internal function]: {closure}(Object(Error))
-#3 {main}
-  thrown in /home/taleaiir/public_html/testbox/app/bootstrap.php on line 25
-[10-Dec-2026 11:43:47 Asia/Tehran] PHP Fatal error:  Uncaught Error: Call to undefined function str_starts_with() in /home/taleaiir/public_html/testbox/app/bootstrap.php:25
-Stack trace:
-#0 [internal function]: {closure}('App\\Support\\Res...')
-#1 /home/taleaiir/public_html/testbox/app/bootstrap.php(83): spl_autoload_call('App\\Support\\Res...')
-#2 [internal function]: {closure}(Object(Error))
-#3 {main}
-  thrown in /home/taleaiir/public_html/testbox/app/bootstrap.php on line 25
-[10-Dec-2026 11:49:36 Asia/Tehran] PHP Fatal error:  Uncaught Error: Call to undefined function str_starts_with() in /home/taleaiir/public_html/testbox/app/bootstrap.php:25
-Stack trace:
-#0 [internal function]: {closure}('App\\Support\\Res...')
-#1 /home/taleaiir/public_html/testbox/app/bootstrap.php(83): spl_autoload_call('App\\Support\\Res...')
-#2 [internal function]: {closure}(Object(Error))
-#3 {main}
-  thrown in /home/taleaiir/public_html/testbox/app/bootstrap.php on line 25
-[10-Dec-2026 11:49:37 Asia/Tehran] PHP Fatal error:  Uncaught Error: Call to undefined function str_starts_with() in /home/taleaiir/public_html/testbox/app/bootstrap.php:25
-Stack trace:
-#0 [internal function]: {closure}('App\\Support\\Res...')
-#1 /home/taleaiir/public_html/testbox/app/bootstrap.php(83): spl_autoload_call('App\\Support\\Res...')
-#2 [internal function]: {closure}(Object(Error))
-#3 {main}
-  thrown in /home/taleaiir/public_html/testbox/app/bootstrap.php on line 25
-[10-Dec-2026 11:52:19 Asia/Tehran] PHP Fatal error:  Uncaught Error: Call to undefined function str_starts_with() in /home/taleaiir/public_html/testbox/app/bootstrap.php:25
-Stack trace:
-#0 [internal function]: {closure}('App\\Support\\Res...')
-#1 /home/taleaiir/public_html/testbox/app/bootstrap.php(83): spl_autoload_call('App\\Support\\Res...')
-#2 [internal function]: {closure}(Object(Error))
-#3 {main}
-  thrown in /home/taleaiir/public_html/testbox/app/bootstrap.php on line 25
-[10-Dec-2026 08:23:28 UTC] PHP Fatal error:  Uncaught Error: Call to undefined function str_starts_with() in /home/taleaiir/public_html/testbox/app/bootstrap.php:25
-Stack trace:
-#0 [internal function]: {closure}('App\\Support\\Res...')
-#1 /home/taleaiir/public_html/testbox/app/bootstrap.php(83): spl_autoload_call('App\\Support\\Res...')
-#2 [internal function]: {closure}(Object(Error))
-#3 {main}
-  thrown in /home/taleaiir/public_html/testbox/app/bootstrap.php on line 25
-[10-Dec-2026 08:24:26 UTC] PHP Fatal error:  Uncaught Error: Class 'App\Support\Response' not found in /home/taleaiir/public_html/testbox/app/bootstrap.php:83
-Stack trace:
-#0 [internal function]: {closure}(Object(Error))
-#1 {main}
-  thrown in /home/taleaiir/public_html/testbox/app/bootstrap.php on line 83
-[11-Dec-2026 19:35:37 UTC] PHP Fatal error:  A never-returning method must not return in /home/taleaiir/public_html/testbox/app/Controllers/MessageController.php on line 108
-[11-Dec-2026 19:36:20 UTC] PHP Fatal error:  A never-returning method must not return in /home/taleaiir/public_html/testbox/app/Controllers/MessageController.php on line 108
-[11-Dec-2026 19:36:27 UTC] PHP Fatal error:  A never-returning method must not return in /home/taleaiir/public_html/testbox/app/Controllers/MessageController.php on line 108
-[11-Dec-2026 19:36:33 UTC] PHP Fatal error:  A never-returning method must not return in /home/taleaiir/public_html/testbox/app/Controllers/MessageController.php on line 108
-[11-Dec-2026 19:37:01 UTC] PHP Fatal error:  A never-returning method must not return in /home/taleaiir/public_html/testbox/app/Controllers/MessageController.php on line 108
-[11-Dec-2026 19:37:19 UTC] PHP Fatal error:  A never-returning method must not return in /home/taleaiir/public_html/testbox/app/Controllers/MessageController.php on line 108
-[11-Dec-2026 19:39:11 UTC] PHP Fatal error:  A never-returning method must not return in /home/taleaiir/public_html/testbox/app/Controllers/MessageController.php on line 108
-[11-Dec-2026 19:39:29 UTC] PHP Fatal error:  A never-returning method must not return in /home/taleaiir/public_html/testbox/app/Controllers/MessageController.php on line 108
-[11-Dec-2026 19:52:14 UTC] PHP Fatal error:  A never-returning method must not return in /home/taleaiir/public_html/testbox/app/Controllers/MessageController.php on line 108
-[11-Dec-2026 19:54:14 UTC] PHP Fatal error:  A never-returning method must not return in /home/taleaiir/public_html/testbox/app/Controllers/MessageController.php on line 108
-[11-Dec-2026 19:59:11 UTC] PHP Fatal error:  A never-returning method must not return in /home/taleaiir/public_html/testbox/app/Controllers/MessageController.php on line 108
-[11-Dec-2026 19:59:46 UTC] PHP Fatal error:  A never-returning method must not return in /home/taleaiir/public_html/testbox/app/Controllers/MessageController.php on line 108
-[11-Dec-2026 20:01:19 UTC] PHP Fatal error:  A never-returning method must not return in /home/taleaiir/public_html/testbox/app/Controllers/MessageController.php on line 108
-[11-Dec-2026 20:01:25 UTC] PHP Fatal error:  A never-returning method must not return in /home/taleaiir/public_html/testbox/app/Controllers/MessageController.php on line 108
-[13-Dec-2026 09:33:59 UTC] PHP Fatal error:  Uncaught Error: Undefined constant "log" in /home/taleaiir/public_html/testbox/config/config.php:27
-Stack trace:
-#0 /home/taleaiir/public_html/testbox/app/bootstrap.php(59): require()
-#1 /home/taleaiir/public_html/testbox/public/index.php(29): require('/home/taleaiir/...')
-#2 {main}
-  thrown in /home/taleaiir/public_html/testbox/config/config.php on line 27
-[13-Dec-2026 09:34:11 UTC] PHP Fatal error:  Uncaught Error: Undefined constant "log" in /home/taleaiir/public_html/testbox/config/config.php:27
-Stack trace:
-#0 /home/taleaiir/public_html/testbox/app/bootstrap.php(59): require()
-#1 /home/taleaiir/public_html/testbox/public/index.php(29): require('/home/taleaiir/...')
-#2 {main}
-  thrown in /home/taleaiir/public_html/testbox/config/config.php on line 27
-[13-Dec-2026 19:09:02 UTC] OTP DEBUG: Challenge already consumed (locked due to max attempts or already used). ID: 3
-[13-Dec-2026 19:11:09 UTC] ❌ OTP DEBUG: Challenge is NULL for phone=+989371546478. No record exists in DB (maybe eligible was false?).
-[13-Dec-2026 19:30:14 UTC] 🔥 NUCLEAR DEBUG START 🔥
-[13-Dec-2026 19:30:14 UTC] Phone being checked: '+989371546478'
-[13-Dec-2026 19:30:14 UTC] All DB records for this phone: [{"id":1,"phone":"+989371546478","purpose":"password_reset","consumed_at":"2026-12-13 19:29:53","attempts":0,"expires_at":"2026-12-13 19:34:52"}]
-[13-Dec-2026 19:30:14 UTC] 🔥 NUCLEAR DEBUG END 🔥
-[13-Dec-2026 19:30:14 UTC] OTP DEBUG: Challenge already consumed (locked due to max attempts or already used). ID: 1
-[13-Dec-2026 19:37:40 UTC] === DEBUG START ===
-[13-Dec-2026 19:37:40 UTC] INPUT PHONE: '+989371546478'
-[13-Dec-2026 19:37:40 UTC] INPUT CODE: '72680'
-[13-Dec-2026 19:37:40 UTC] DB RECORDS FOUND: array (
+[23-Dec-2026 17:31:10 UTC] === OTP DEBUG START ===
+[23-Dec-2026 17:31:10 UTC] Phone: +989231424483
+[23-Dec-2026 17:31:10 UTC] Purpose: register
+[23-Dec-2026 17:31:10 UTC] Code Received: 81893
+[23-Dec-2026 17:31:10 UTC] DB Expires At: 2026-12-23 17:35:45 (Unix: 1798047345)
+[23-Dec-2026 17:31:10 UTC] PHP Current Time: 2026-12-23 17:31:10 (Unix: 1798047070)
+[23-Dec-2026 17:31:10 UTC] Hash Match: YES
+[23-Dec-2026 17:31:10 UTC] Attempts OK: YES
+[23-Dec-2026 17:31:10 UTC] Consumed At: NULL
+[23-Dec-2026 17:31:10 UTC] FINAL RESULT: ✅ SUCCESS
+[23-Dec-2026 17:31:10 UTC] === OTP DEBUG END ===
+[23-Dec-2026 17:39:04 UTC] === DEBUG START ===
+[23-Dec-2026 17:39:04 UTC] INPUT PHONE: '+989371546478'
+[23-Dec-2026 17:39:04 UTC] INPUT CODE: '61731'
+[23-Dec-2026 17:39:04 UTC] DB RECORDS FOUND: array (
   0 => 
   array (
-    'id' => 2,
-    'phone' => '+989371546478',
-    'purpose' => 'password_reset',
-    'consumed_at' => '2026-12-13 19:37:13',
-    'attempts' => 0,
-  ),
-  1 => 
-  array (
-    'id' => 1,
-    'phone' => '+989371546478',
-    'purpose' => 'password_reset',
-    'consumed_at' => '2026-12-13 19:29:53',
-    'attempts' => 1,
-  ),
-)
-[13-Dec-2026 19:37:40 UTC] RESULT: Challenge found. ID: 2
-[13-Dec-2026 19:37:40 UTC] OTP DEBUG: Challenge already consumed (locked due to max attempts or already used). ID: 2
-[13-Dec-2026 19:44:09 UTC] ⚠️ SMS Sender Warning for +989371546478: Amoot SMS did not accept the OTP request.
-[13-Dec-2026 19:44:40 UTC] === DEBUG START ===
-[13-Dec-2026 19:44:40 UTC] INPUT PHONE: '+989371546478'
-[13-Dec-2026 19:44:40 UTC] INPUT CODE: '48756'
-[13-Dec-2026 19:44:40 UTC] DB RECORDS FOUND: array (
-  0 => 
-  array (
-    'id' => 3,
+    'id' => 6,
     'phone' => '+989371546478',
     'purpose' => 'password_reset',
     'consumed_at' => NULL,
@@ -123,42 +23,75 @@ Stack trace:
   ),
   1 => 
   array (
+    'id' => 3,
+    'phone' => '+989371546478',
+    'purpose' => 'password_reset',
+    'consumed_at' => '2026-12-13 19:44:40',
+    'attempts' => 0,
+  ),
+  2 => 
+  array (
     'id' => 2,
     'phone' => '+989371546478',
     'purpose' => 'password_reset',
     'consumed_at' => '2026-12-13 19:37:13',
     'attempts' => 1,
   ),
-  2 => 
-  array (
-    'id' => 1,
-    'phone' => '+989371546478',
-    'purpose' => 'password_reset',
-    'consumed_at' => '2026-12-13 19:29:53',
-    'attempts' => 1,
-  ),
 )
-[13-Dec-2026 19:44:40 UTC] RESULT: Challenge found. ID: 3
-[13-Dec-2026 19:44:40 UTC] === OTP DEBUG START ===
-[13-Dec-2026 19:44:40 UTC] Phone: +989371546478
-[13-Dec-2026 19:44:40 UTC] Purpose: password_reset
-[13-Dec-2026 19:44:40 UTC] Code Received: 48756
-[13-Dec-2026 19:44:40 UTC] DB Expires At: 2026-12-13 19:49:08 (Unix: 1797191348)
-[13-Dec-2026 19:44:40 UTC] PHP Current Time: 2026-12-13 19:44:40 (Unix: 1797191080)
-[13-Dec-2026 19:44:40 UTC] Hash Match: YES
-[13-Dec-2026 19:44:40 UTC] Attempts OK: YES
-[13-Dec-2026 19:44:40 UTC] Consumed At: NULL
-[13-Dec-2026 19:44:40 UTC] FINAL RESULT: ✅ SUCCESS
-[13-Dec-2026 19:44:40 UTC] === OTP DEBUG END ===
-[13-Dec-2026 19:44:40 UTC] === DEBUG SUCCESS ===
-[22-Dec-2026 09:52:16 UTC] === OTP DEBUG START ===
-[22-Dec-2026 09:52:16 UTC] Phone: +989966190556
-[22-Dec-2026 09:52:16 UTC] Purpose: register
-[22-Dec-2026 09:52:16 UTC] Code Received: 45285
-[22-Dec-2026 09:52:16 UTC] DB Expires At: 2026-12-22 09:56:28 (Unix: 1797933388)
-[22-Dec-2026 09:52:16 UTC] PHP Current Time: 2026-12-22 09:52:16 (Unix: 1797933136)
-[22-Dec-2026 09:52:16 UTC] Hash Match: YES
-[22-Dec-2026 09:52:16 UTC] Attempts OK: YES
-[22-Dec-2026 09:52:16 UTC] Consumed At: NULL
-[22-Dec-2026 09:52:16 UTC] FINAL RESULT: ✅ SUCCESS
-[22-Dec-2026 09:52:16 UTC] === OTP DEBUG END ===
+[23-Dec-2026 17:39:04 UTC] RESULT: Challenge found. ID: 6
+[23-Dec-2026 17:39:04 UTC] === OTP DEBUG START ===
+[23-Dec-2026 17:39:04 UTC] Phone: +989371546478
+[23-Dec-2026 17:39:04 UTC] Purpose: password_reset
+[23-Dec-2026 17:39:04 UTC] Code Received: 61731
+[23-Dec-2026 17:39:04 UTC] DB Expires At: 2026-12-23 17:43:47 (Unix: 1798047827)
+[23-Dec-2026 17:39:04 UTC] PHP Current Time: 2026-12-23 17:39:04 (Unix: 1798047544)
+[23-Dec-2026 17:39:04 UTC] Hash Match: YES
+[23-Dec-2026 17:39:04 UTC] Attempts OK: YES
+[23-Dec-2026 17:39:04 UTC] Consumed At: NULL
+[23-Dec-2026 17:39:04 UTC] FINAL RESULT: ✅ SUCCESS
+[23-Dec-2026 17:39:04 UTC] === OTP DEBUG END ===
+[23-Dec-2026 17:39:04 UTC] === DEBUG SUCCESS ===
+[24-Dec-2026 16:02:47 UTC] === OTP DEBUG START ===
+[24-Dec-2026 16:02:47 UTC] Phone: +989923191670
+[24-Dec-2026 16:02:47 UTC] Purpose: register
+[24-Dec-2026 16:02:47 UTC] Code Received: 50223
+[24-Dec-2026 16:02:47 UTC] DB Expires At: 2026-12-24 16:07:06 (Unix: 1798128426)
+[24-Dec-2026 16:02:47 UTC] PHP Current Time: 2026-12-24 16:02:47 (Unix: 1798128167)
+[24-Dec-2026 16:02:47 UTC] Hash Match: YES
+[24-Dec-2026 16:02:47 UTC] Attempts OK: YES
+[24-Dec-2026 16:02:47 UTC] Consumed At: NULL
+[24-Dec-2026 16:02:47 UTC] FINAL RESULT: ✅ SUCCESS
+[24-Dec-2026 16:02:47 UTC] === OTP DEBUG END ===
+[24-Dec-2026 20:15:32 UTC] === OTP DEBUG START ===
+[24-Dec-2026 20:15:32 UTC] Phone: +989935796885
+[24-Dec-2026 20:15:32 UTC] Purpose: register
+[24-Dec-2026 20:15:32 UTC] Code Received: 24221
+[24-Dec-2026 20:15:32 UTC] DB Expires At: 2026-12-24 20:19:46 (Unix: 1798143586)
+[24-Dec-2026 20:15:32 UTC] PHP Current Time: 2026-12-24 20:15:32 (Unix: 1798143332)
+[24-Dec-2026 20:15:32 UTC] Hash Match: YES
+[24-Dec-2026 20:15:32 UTC] Attempts OK: YES
+[24-Dec-2026 20:15:32 UTC] Consumed At: NULL
+[24-Dec-2026 20:15:32 UTC] FINAL RESULT: ✅ SUCCESS
+[24-Dec-2026 20:15:32 UTC] === OTP DEBUG END ===
+[26-Dec-2026 18:34:53 UTC] === OTP DEBUG START ===
+[26-Dec-2026 18:34:53 UTC] Phone: +989179563720
+[26-Dec-2026 18:34:53 UTC] Purpose: register
+[26-Dec-2026 18:34:53 UTC] Code Received: 39523
+[26-Dec-2026 18:34:53 UTC] DB Expires At: 2026-12-26 18:39:25 (Unix: 1798310365)
+[26-Dec-2026 18:34:53 UTC] PHP Current Time: 2026-12-26 18:34:53 (Unix: 1798310093)
+[26-Dec-2026 18:34:53 UTC] Hash Match: YES
+[26-Dec-2026 18:34:53 UTC] Attempts OK: YES
+[26-Dec-2026 18:34:53 UTC] Consumed At: NULL
+[26-Dec-2026 18:34:53 UTC] FINAL RESULT: ✅ SUCCESS
+[26-Dec-2026 18:34:53 UTC] === OTP DEBUG END ===
+[28-Dec-2026 17:59:33 UTC] === OTP DEBUG START ===
+[28-Dec-2026 17:59:33 UTC] Phone: +989113180924
+[28-Dec-2026 17:59:33 UTC] Purpose: register
+[28-Dec-2026 17:59:33 UTC] Code Received: 64880
+[28-Dec-2026 17:59:33 UTC] DB Expires At: 2026-12-28 18:04:00 (Unix: 1798481040)
+[28-Dec-2026 17:59:33 UTC] PHP Current Time: 2026-12-28 17:59:33 (Unix: 1798480773)
+[28-Dec-2026 17:59:33 UTC] Hash Match: YES
+[28-Dec-2026 17:59:33 UTC] Attempts OK: YES
+[28-Dec-2026 17:59:33 UTC] Consumed At: NULL
+[28-Dec-2026 17:59:33 UTC] FINAL RESULT: ✅ SUCCESS
+[28-Dec-2026 17:59:33 UTC] === OTP DEBUG END ===

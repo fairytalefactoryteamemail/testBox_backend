@@ -18,7 +18,7 @@ final class PaymentController
     // نگاشت Product ID به تعداد سکه و قیمت (برای جلوگیری از دستکاری کلاینت)
     private const PRODUCT_MAP = [
      
-        'coin_pack_50'  => ['coins' => 50,  'price' => 50000],
+        'coin_pack_50'  => ['coins' => 50,  'price' => 38000],
         'coin_pack_100' => ['coins' => 100, 'price' => 90000],
         'coin_pack_250' => ['coins' => 250, 'price' => 200000],
         'coin_pack_500' => ['coins' => 500, 'price' => 350000],

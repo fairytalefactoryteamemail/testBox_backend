@@ -1,0 +1,439 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#f7f8fc">
+    <title>خرید سکه | تست‌باکس</title>
+    <link rel="icon" href="favicon.svg" type="image/svg+xml">
+
+    <script>
+        (function() {
+            const saved = localStorage.getItem('testbox-theme') || 'light';
+            document.documentElement.dataset.theme = saved;
+            document.querySelector('meta[name="theme-color"]').content = saved === 'dark' ? '#111318' : '#f7f8fc';
+        })();
+    </script>
+
+    <link rel="stylesheet" href="base.css">
+    <style>
+        .packages-page { background: var(--page); min-height: 100vh; }
+
+        /* ===== Header ===== */
+        .exam-header {
+            position: sticky; top: 0; z-index: 50;
+            background: var(--surface);
+            border-bottom: 1px solid var(--line);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+        }
+        .exam-header-inner {
+            max-width: 900px; margin: 0 auto;
+            padding: 14px 24px;
+            display: flex; align-items: center; justify-content: space-between; gap: 16px;
+        }
+        .exam-header-left { display: flex; align-items: center; gap: 12px; }
+        .back-btn {
+            display: inline-flex; align-items: center; gap: 8px;
+            padding: 8px 14px;
+            border: 1px solid var(--line); border-radius: var(--radius-md);
+            background: var(--surface-soft); color: var(--muted);
+            font-size: 13px; font-weight: 600; text-decoration: none;
+            transition: all .2s;
+        }
+        .back-btn:hover { color: var(--primary); border-color: var(--primary); }
+        .back-btn svg { width: 16px; height: 16px; stroke: currentColor; stroke-width: 2; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+        .exam-title { font-size: 15px; font-weight: 800; color: var(--text); margin: 0; }
+
+        .theme-toggle {
+            width: 38px; height: 38px;
+            display: grid; place-items: center;
+            background: var(--surface-soft);
+            border: 1px solid var(--line); border-radius: var(--radius-md);
+            color: var(--muted); cursor: pointer; transition: all .2s;
+        }
+        .theme-toggle:hover { color: var(--primary); border-color: var(--primary); }
+        .theme-toggle svg { width: 17px; height: 17px; stroke: currentColor; stroke-width: 2; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+        html[data-theme="light"] .theme-toggle .moon-icon { display: none; }
+        html[data-theme="dark"] .theme-toggle .sun-icon { display: none; }
+
+        /* ===== Main ===== */
+        .exam-main { max-width: 900px; margin: 0 auto; padding: 32px 24px 80px; }
+
+        /* ===== Balance Card (تمیز و ساده) ===== */
+        .balance-card {
+    display: flex; align-items: center; gap: 18px;
+    padding: 22px 26px;
+    border: 1px solid var(--line);
+    border-radius: var(--radius-lg);
+    background: var(--surface);
+    box-shadow: var(--shadow-sm);
+    margin-bottom: 32px;
+}
+        .balance-card::before {
+            content: "";
+            position: absolute; top: 0; right: 0;
+            width: 4px; height: 100%;
+            background: var(--accent);
+        }
+        .balance-coin-img {
+            width: 52px; height: 52px;
+            object-fit: contain;
+            flex-shrink: 0;
+        }
+        .balance-text { flex: 1; min-width: 0; }
+        .balance-label {
+            font-size: 13px; color: var(--muted);
+            font-weight: 600; margin-bottom: 2px;
+        }
+        .balance-amount {
+            font-size: 30px; font-weight: 900;
+            color: var(--text); line-height: 1.2;
+            display: flex; align-items: baseline; gap: 8px;
+        }
+        .balance-amount .unit {
+            font-size: 14px; font-weight: 700;
+            color: var(--accent);
+        }
+        .balance-hint {
+            display: inline-flex; align-items: center; gap: 6px;
+            padding: 6px 12px;
+            border-radius: 99px;
+            background: var(--success-soft);
+            color: var(--success);
+            font-size: 11px; font-weight: 700;
+            flex-shrink: 0;
+        }
+        .balance-hint svg { width: 14px; height: 14px; stroke: currentColor; stroke-width: 2; fill: none; }
+
+        /* ===== Section Title ===== */
+        .section-title { font-size: 18px; font-weight: 800; color: var(--text); margin: 0 0 8px; }
+        .section-desc { font-size: 13px; color: var(--muted); margin: 0 0 20px; }
+
+        /* ===== Packages Grid ===== */
+        .packages-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+            gap: 16px; margin-bottom: 32px;
+        }
+        .package-card {
+            position: relative;
+            padding: 28px 24px;
+            border: 1.5px solid var(--line);
+            border-radius: var(--radius-lg);
+            background: var(--surface);
+            box-shadow: var(--shadow-sm);
+            display: flex; flex-direction: column; align-items: center;
+            text-align: center;
+            transition: all .25s;
+        }
+        .package-card:hover {
+            transform: translateY(-4px);
+            border-color: var(--primary);
+            box-shadow: 0 12px 32px rgba(0, 0, 0, .08);
+        }
+        html[data-theme="dark"] .package-card:hover {
+            box-shadow: 0 12px 32px rgba(0, 0, 0, .35);
+        }
+        .package-card.featured {
+            border-color: var(--accent);
+            background: linear-gradient(180deg, color-mix(in srgb, var(--accent) 6%, var(--surface)) 0%, var(--surface) 100%);
+        }
+        .package-badge {
+            position: absolute; top: -10px; left: 50%;
+            transform: translateX(-50%);
+            padding: 5px 14px; border-radius: 99px;
+            background: var(--accent); color: #fff;
+            font-size: 11px; font-weight: 800; white-space: nowrap;
+            box-shadow: 0 4px 12px color-mix(in srgb, var(--accent) 40%, transparent);
+        }
+        .pkg-coin-icon {
+            width: 64px; height: 64px;
+            display: grid; place-items: center;
+            margin-bottom: 14px;
+        }
+        .pkg-coin-icon img {
+            width: 100%; height: 100%;
+            object-fit: contain;
+            transition: transform .3s;
+        }
+        .package-card:hover .pkg-coin-icon img {
+            transform: rotate(-8deg) scale(1.08);
+        }
+        .package-card h3 {
+            font-size: 14px; font-weight: 700;
+            color: var(--text); margin: 0 0 14px;
+        }
+        .package-coins {
+            font-size: 32px; font-weight: 900;
+            color: var(--text); line-height: 1;
+            margin-bottom: 10px; letter-spacing: -1px;
+            display: flex; align-items: baseline; justify-content: center; gap: 6px;
+        }
+        .package-coins small {
+            font-size: 13px; font-weight: 600;
+            color: var(--muted); letter-spacing: 0;
+        }
+        .package-bonus {
+            display: inline-flex; align-items: center; gap: 6px;
+            padding: 6px 12px; border-radius: 99px;
+            background: var(--success-soft); color: var(--success);
+            font-size: 12px; font-weight: 700;
+            margin: 4px 0 16px;
+        }
+        .package-bonus svg { width: 14px; height: 14px; stroke: currentColor; stroke-width: 2; fill: none; }
+        .package-bonus-muted {
+            background: var(--surface-soft); color: var(--muted);
+        }
+        .package-price {
+            font-size: 22px; font-weight: 900;
+            color: var(--text);
+            margin: 0 0 16px; padding-top: 16px;
+            border-top: 1px solid var(--line);
+            width: 100%;
+            display: flex; align-items: baseline; justify-content: center; gap: 6px;
+        }
+        .package-price small {
+            font-size: 12px; font-weight: 600;
+            color: var(--muted); letter-spacing: 0;
+        }
+        .buy-btn { width: 100%; min-height: 44px; font-size: 14px; }
+
+        /* ===== Info Box ===== */
+        .info-box {
+            padding: 28px;
+            border: 1px solid var(--line);
+            border-radius: var(--radius-lg);
+            background: var(--surface);
+            box-shadow: var(--shadow-sm);
+        }
+        .info-title {
+            display: flex; align-items: center; gap: 10px;
+            font-size: 15px; font-weight: 800;
+            color: var(--text); margin: 0 0 16px;
+        }
+        .info-title svg { width: 20px; height: 20px; stroke: var(--primary); stroke-width: 2; fill: none; }
+        .info-list { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 12px; }
+        .info-list li { display: flex; align-items: flex-start; gap: 12px; font-size: 13px; color: var(--muted); line-height: 1.7; }
+        .check-icon {
+            width: 20px; height: 20px; border-radius: 50%;
+            background: var(--success-soft); color: var(--success);
+            display: grid; place-items: center;
+            flex-shrink: 0; margin-top: 2px;
+        }
+        .check-icon svg { width: 12px; height: 12px; stroke: currentColor; stroke-width: 2.5; fill: none; }
+
+        /* ===== Empty / Loading / Error ===== */
+        .package-card.loading, .package-card.empty, .package-card.error {
+            grid-column: 1 / -1;
+            padding: 48px 24px; color: var(--muted);
+        }
+        .package-card.error { color: var(--danger); border-color: color-mix(in srgb, var(--danger) 30%, var(--line)); }
+        .spinner {
+            width: 32px; height: 32px;
+            border: 3px solid var(--line); border-top-color: var(--primary);
+            border-radius: 50%; animation: spin .8s linear infinite; margin-bottom: 12px;
+        }
+        @keyframes spin { to { transform: rotate(360deg); } }
+
+        /* ===== Responsive ===== */
+        @media (max-width: 600px) {
+            .exam-header-inner { padding: 12px 16px; }
+            .exam-main { padding: 20px 16px 60px; }
+            .balance-card { padding: 18px 20px; gap: 14px; }
+            .balance-coin-img { width: 44px; height: 44px; }
+            .balance-amount { font-size: 26px; }
+            .balance-hint { display: none; }
+            .packages-grid { grid-template-columns: 1fr; }
+            .package-card { padding: 24px 20px; }
+            .info-box { padding: 20px; }
+        }
+    </style>
+</head>
+<body class="packages-page">
+
+<header class="exam-header">
+    <div class="exam-header-inner">
+        <div class="exam-header-left">
+            <a href="dashboard.html" class="back-btn">
+                <svg viewBox="0 0 24 24">
+                    <line x1="19" y1="12" x2="5" y2="12"/>
+                    <polyline points="12 19 5 12 12 5"/>
+                </svg>
+                بازگشت
+            </a>
+            <h1 class="exam-title">خرید سکه</h1>
+        </div>
+        <button class="theme-toggle" id="theme-toggle" aria-label="تغییر تم">
+            <svg class="sun-icon" viewBox="0 0 24 24">
+                <circle cx="12" cy="12" r="4"/>
+                <path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"/>
+            </svg>
+            <svg class="moon-icon" viewBox="0 0 24 24">
+                <path d="M20.2 15.4A8.5 8.5 0 018.6 3.8 8.5 8.5 0 1020.2 15.4Z"/>
+            </svg>
+        </button>
+    </div>
+</header>
+
+<main class="exam-main">
+
+    <!-- Balance Card — ساده و تمیز -->
+    <section class="balance-card">
+        <img src="/assets/icons/coin.png" alt="سکه" class="balance-coin-img">
+        <div class="balance-text">
+            <div class="balance-label">موجودی سکه شما</div>
+            <div class="balance-amount">
+                <span id="user-coins">…</span>
+                <span class="unit">سکه</span>
+            </div>
+        </div>
+        <span class="balance-hint">
+            <svg viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg>
+            بدون تاریخ انقضا
+        </span>
+    </section>
+
+    <!-- Packages -->
+    <h2 class="section-title">بسته‌های سکه</h2>
+    <p class="section-desc">هر سوال آزمون = ۱ سکه. سکه‌ها هرگز منقضی نمی‌شوند.</p>
+
+    <div id="packages-grid" class="packages-grid">
+        <div class="package-card loading">
+            <div class="spinner"></div>
+            <p>در حال بارگذاری بسته‌ها…</p>
+        </div>
+    </div>
+
+    <!-- Info Box -->
+    <section class="info-box">
+        <h3 class="info-title">
+            <svg viewBox="0 0 24 24">
+                <circle cx="12" cy="12" r="10"/>
+                <line x1="12" y1="16" x2="12" y2="12"/>
+                <line x1="12" y1="8" x2="12.01" y2="8"/>
+            </svg>
+            راهنمای خرید
+        </h3>
+        <ul class="info-list">
+            <li>
+                <span class="check-icon"><svg viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg></span>
+                <span>هر سوال آزمون = ۱ سکه</span>
+            </li>
+            <li>
+                <span class="check-icon"><svg viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg></span>
+                <span>سکه‌ها هرگز منقضی نمی‌شوند</span>
+            </li>
+            <li>
+                <span class="check-icon"><svg viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg></span>
+                <span>پس از پرداخت، سکه بلافاصله به حساب شما اضافه می‌شود</span>
+            </li>
+            <li>
+                <span class="check-icon"><svg viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg></span>
+                <span>برای پشتیبانی با ما تماس بگیرید</span>
+            </li>
+        </ul>
+    </section>
+
+</main>
+
+<script src="app.js"></script>
+<script>
+    if (!requireAuth()) throw new Error('stop');
+
+    // ===== Theme Toggle =====
+    const themeToggle = document.getElementById('theme-toggle');
+    const themeMeta = document.querySelector('meta[name="theme-color"]');
+    themeToggle.addEventListener('click', () => {
+        const current = document.documentElement.dataset.theme;
+        const next = current === 'dark' ? 'light' : 'dark';
+        document.documentElement.dataset.theme = next;
+        themeMeta.content = next === 'dark' ? '#111318' : '#f7f8fc';
+        localStorage.setItem('testbox-theme', next);
+    });
+
+    async function loadPackages() {
+        try {
+            const me = await apiCall('/v1/auth/me');
+            const u = (me.data && me.data.user) || {};
+            document.getElementById('user-coins').textContent = faNum(u.coins || 0);
+
+            const res = await apiCall('/v1/packages/coins');
+            const packages = res.data || [];
+            const grid = document.getElementById('packages-grid');
+
+            if (!packages.length) {
+                grid.innerHTML = `
+                    <div class="package-card empty">
+                        <svg viewBox="0 0 24 24" style="width:48px;height:48px;stroke:var(--muted);stroke-width:1.5;fill:none;opacity:.5;margin-bottom:12px;">
+                            <circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/>
+                        </svg>
+                        <p>در حال حاضر بسته‌ای موجود نیست.</p>
+                    </div>`;
+                return;
+            }
+
+            grid.innerHTML = packages.map((pkg) => {
+                const priceFormatted = Number(pkg.price_toman).toLocaleString('fa-IR');
+                const coinsText = Number(pkg.coins).toLocaleString('fa-IR');
+                const bonusText = pkg.bonus > 0 ? `+ ${Number(pkg.bonus).toLocaleString('fa-IR')} سکه هدیه` : '';
+                const title = pkg.description ? `بسته ${pkg.description}` : 'بسته سکه';
+                const isFeatured = pkg.badge && pkg.badge.trim() !== '';
+
+                return `
+                    <div class="package-card ${isFeatured ? 'featured' : ''}">
+                        ${isFeatured ? `<div class="package-badge">${pkg.badge}</div>` : ''}
+                        <div class="pkg-coin-icon">
+                            <img src="/assets/icons/coin.png" alt="سکه">
+                        </div>
+                        <h3>${title}</h3>
+                        <div class="package-coins">${coinsText} <small>سکه</small></div>
+                        ${bonusText
+                            ? `<div class="package-bonus">
+                                    <svg viewBox="0 0 24 24">
+                                        <polyline points="20 12 20 22 4 22 4 12"/>
+                                        <rect x="2" y="7" width="20" height="5"/>
+                                        <line x1="12" y1="22" x2="12" y2="7"/>
+                                        <path d="M12 7H7.5a2.5 2.5 0 010-5C11 2 12 7 12 7z"/>
+                                        <path d="M12 7h4.5a2.5 2.5 0 000-5C13 2 12 7 12 7z"/>
+                                    </svg>
+                                    ${bonusText}
+                               </div>`
+                            : `<div class="package-bonus package-bonus-muted">مناسب برای شروع</div>`
+                        }
+                        <div class="package-price">${priceFormatted} <small>تومان</small></div>
+                        <button class="btn btn-primary buy-btn" onclick="purchasePackage('${pkg.product_id}', '${title}', ${pkg.price_toman})">
+                            خرید بسته
+                        </button>
+                    </div>
+                `;
+            }).join('');
+        } catch (e) {
+            console.error(e);
+            document.getElementById('packages-grid').innerHTML = `
+                <div class="package-card error">
+                    <svg viewBox="0 0 24 24" style="width:48px;height:48px;stroke:var(--danger);stroke-width:1.5;fill:none;opacity:.7;margin-bottom:12px;">
+                        <circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/>
+                    </svg>
+                    <p>خطا در بارگذاری بسته‌ها: ${e.message || 'نامشخص'}</p>
+                </div>`;
+        }
+    }
+
+    async function purchasePackage(productId, title, price) {
+        showLoading(true);
+        try {
+            setTimeout(() => {
+                toast(`درگاه پرداخت به زودی فعال می‌شود. بسته: ${title} - ${Number(price).toLocaleString('fa-IR')} تومان`, 'info');
+                showLoading(false);
+            }, 500);
+        } catch (e) {
+            toast(e.message, 'error');
+            showLoading(false);
+        }
+    }
+
+    loadPackages();
+</script>
+</body>
+</html>

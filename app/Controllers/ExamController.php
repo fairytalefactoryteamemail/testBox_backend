@@ -308,66 +308,66 @@ final class ExamController
         ]);
     }
 
-       // جزئیات یک آزمون (نمایش سوالات و پاسخ‌ها)
-    public function details(): never
-    {
-        $token = Request::bearerToken();
-        if ($token === null) {
-            throw new ApiException(401, 'unauthorized', 'A valid access token is required.');
-        }
-
-        $tokenHash = hash('sha256', $token, true);
-        $stmt = $this->pdo->prepare(
-            'SELECT s.user_id FROM auth_sessions s 
-             WHERE s.access_token_hash = ? AND s.revoked_at IS NULL 
-             AND s.access_expires_at > UTC_TIMESTAMP() LIMIT 1'
-        );
-        $stmt->execute([$tokenHash]);
-        $session = $stmt->fetch();
-
-        if (!$session) {
-            throw new ApiException(401, 'unauthorized', 'Invalid or expired token.');
-        }
-
-        $userId = (int)$session['user_id'];
-
-        // دریافت attempt_id از query parameter
-        $attemptId = (int)($_GET['attempt_id'] ?? 0);
-
-        if (!$attemptId) {
-            throw new ApiException(422, 'invalid_input', 'Missing attempt_id.');
-        }
-
-        // بررسی مالکیت (نام جدول lowercase)
-        $stmt = $this->pdo->prepare(
-            'SELECT * FROM examattempts WHERE attempt_id = ? AND user_id = ?'
-        );
-        $stmt->execute([$attemptId, $userId]);
-        $attempt = $stmt->fetch();
-
-        if (!$attempt) {
-            throw new ApiException(404, 'attempt_not_found', 'Exam attempt not found.');
-        }
-
-        // دریافت سوالات با پاسخ کاربر (نام جداول lowercase)
-               // دریافت سوالات با پاسخ کاربر (نام جداول lowercase)
-        $stmt = $this->pdo->prepare(
-            'SELECT ea.question_id, q.question, q.options, q.correct_answer, q.reference, 
-                    ea.selected_option, ea.is_correct
-             FROM examanswers ea
-             JOIN questions q ON ea.question_id = q.question_id
-             WHERE ea.attempt_id = ?
-             ORDER BY q.question_id'
-        );
-        $stmt->execute([$attemptId]);
-        $questions = $stmt->fetchAll(PDO::FETCH_ASSOC);
-
-        Response::json([
-            'ok' => true,
-            'data' => [
-                'attempt' => $attempt,
-                'questions' => $questions,
-            ]
-        ]);
+    // جزئیات یک آزمون (نمایش سوالات، پاسخ‌ها و تحلیل)
+public function details(): never
+{
+    $token = Request::bearerToken();
+    if ($token === null) {
+        throw new ApiException(401, 'unauthorized', 'A valid access token is required.');
     }
+
+    $tokenHash = hash('sha256', $token, true);
+    $stmt = $this->pdo->prepare(
+        'SELECT s.user_id FROM auth_sessions s 
+         WHERE s.access_token_hash = ? AND s.revoked_at IS NULL 
+         AND s.access_expires_at > UTC_TIMESTAMP() LIMIT 1'
+    );
+    $stmt->execute([$tokenHash]);
+    $session = $stmt->fetch();
+
+    if (!$session) {
+        throw new ApiException(401, 'unauthorized', 'Invalid or expired token.');
+    }
+
+    $userId = (int)$session['user_id'];
+
+    // دریافت attempt_id از query parameter
+    $attemptId = (int)($_GET['attempt_id'] ?? 0);
+
+    if (!$attemptId) {
+        throw new ApiException(422, 'invalid_input', 'Missing attempt_id.');
+    }
+
+    // بررسی مالکیت attempt
+    $stmt = $this->pdo->prepare(
+        'SELECT * FROM examattempts WHERE attempt_id = ? AND user_id = ?'
+    );
+    $stmt->execute([$attemptId, $userId]);
+    $attempt = $stmt->fetch();
+
+    if (!$attempt) {
+        throw new ApiException(404, 'attempt_not_found', 'Exam attempt not found.');
+    }
+
+    // دریافت سوالات همراه با تحلیل و منبع
+    $stmt = $this->pdo->prepare(
+        'SELECT ea.question_id, q.question, q.options, q.correct_answer, 
+                q.analysis, q.reference,
+                ea.selected_option, ea.is_correct
+         FROM examanswers ea
+         JOIN questions q ON ea.question_id = q.question_id
+         WHERE ea.attempt_id = ?
+         ORDER BY ea.question_id ASC'
+    );
+    $stmt->execute([$attemptId]);
+    $questions = $stmt->fetchAll(PDO::FETCH_ASSOC);
+
+    Response::json([
+        'ok' => true,
+        'data' => [
+            'attempt' => $attempt,
+            'questions' => $questions,
+        ]
+    ]);
+}
 }

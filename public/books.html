@@ -1,0 +1,702 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#f7f8fc">
+    <title>دروس | تست‌باکس</title>
+    <link rel="icon" href="favicon.svg" type="image/svg+xml">
+
+    <script>
+        (function() {
+            const saved = localStorage.getItem('testbox-theme') || 'light';
+            document.documentElement.dataset.theme = saved;
+            document.querySelector('meta[name="theme-color"]').content = saved === 'dark' ? '#111318' : '#f7f8fc';
+        })();
+    </script>
+
+    <link rel="stylesheet" href="base.css">
+    <style>
+        /* ===== Layout ===== */
+        .app-layout { display: grid; grid-template-columns: 260px 1fr; min-height: 100vh; }
+
+        /* ===== Sidebar ===== */
+        .sidebar {
+            background: var(--surface); border-left: 1px solid var(--line);
+            padding: 24px 16px; display: flex; flex-direction: column; gap: 8px;
+            position: sticky; top: 0; height: 100vh; overflow-y: auto;
+            transition: background .25s, border-color .25s;
+        }
+        .sidebar-brand { display: flex; align-items: center; gap: 12px; padding: 0 8px 24px; font-weight: 900; font-size: 18px; color: var(--text); }
+        .sidebar-brand svg { width: 28px; height: 28px; stroke: var(--primary); stroke-width: 2; stroke-linecap: round; fill: none; }
+        .sidebar-nav { display: flex; flex-direction: column; gap: 4px; flex: 1; }
+        .sidebar-link { display: flex; align-items: center; gap: 12px; padding: 12px 16px; border-radius: var(--radius-md); color: var(--muted); font-weight: 600; font-size: 14px; transition: all .2s; }
+        .sidebar-link:hover { background: var(--surface-soft); color: var(--text); }
+        .sidebar-link.active { background: var(--primary-soft); color: var(--primary); }
+        .sidebar-link svg { width: 20px; height: 20px; stroke: currentColor; stroke-width: 2; fill: none; }
+        .sidebar-footer { margin-top: auto; padding-top: 24px; border-top: 1px solid var(--line); }
+
+        /* ===== Main ===== */
+        .main-content { padding: 32px 40px; max-width: 1200px; width: 100%; }
+        .page-header { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 24px; gap: 16px; flex-wrap: wrap; }
+        .page-title { font-size: 24px; font-weight: 900; margin: 0; color: var(--text); display: flex; align-items: center; gap: 12px; }
+        .page-title svg { width: 28px; height: 28px; stroke: var(--primary); stroke-width: 2; fill: none; }
+        .page-subtitle { font-size: 13px; color: var(--muted); margin: 6px 0 0; }
+        .books-count { display: inline-flex; align-items: center; gap: 6px; padding: 8px 14px; background: var(--surface-soft); border: 1px solid var(--line); border-radius: var(--radius-md); font-size: 13px; font-weight: 700; color: var(--muted); }
+        .books-count svg { width: 14px; height: 14px; stroke: currentColor; stroke-width: 2; fill: none; }
+
+        /* ===== Typography helpers (فونت هماهنگ) ===== */
+        .latin-text {
+            font-family: "Inter", "Segoe UI", system-ui, -apple-system, "Helvetica Neue", sans-serif;
+            font-weight: 700;
+            letter-spacing: .01em;
+            direction: ltr;
+            unicode-bidi: isolate;
+            font-variant-numeric: tabular-nums;
+        }
+        .mono-text {
+            font-family: "JetBrains Mono", "SF Mono", "Consolas", monospace;
+            font-weight: 600;
+            direction: ltr;
+            unicode-bidi: isolate;
+            font-variant-numeric: tabular-nums;
+            letter-spacing: .02em;
+        }
+
+        /* ===== Search ===== */
+        .search-wrap { position: relative; margin-bottom: 18px; }
+        .search-wrap svg { position: absolute; right: 16px; top: 50%; transform: translateY(-50%); width: 18px; height: 18px; stroke: var(--muted); stroke-width: 2; fill: none; pointer-events: none; }
+        .search-input { width: 100%; padding: 14px 48px 14px 16px; border: 1px solid var(--line); border-radius: var(--radius-md); background: var(--surface); color: var(--text); font-family: inherit; font-size: 14px; transition: border-color .2s, box-shadow .2s; }
+        .search-input::placeholder { color: var(--muted); opacity: .7; }
+        .search-input:hover { border-color: color-mix(in srgb, var(--muted) 40%, var(--surface)); }
+        .search-input:focus { outline: none; border-color: var(--primary); box-shadow: 0 0 0 3px var(--primary-soft); }
+
+        /* ===== Filter Bar ===== */
+        .filter-bar { display: flex; flex-direction: column; gap: 12px; margin-bottom: 18px; }
+        .filter-row { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+        .filter-label { font-size: 12px; font-weight: 800; color: var(--muted); flex-shrink: 0; display: inline-flex; align-items: center; gap: 6px; }
+        .filter-label svg { width: 14px; height: 14px; stroke: currentColor; stroke-width: 2; fill: none; }
+        .chip-group { display: flex; gap: 8px; flex-wrap: wrap; }
+
+        .track-chip { padding: 8px 16px; border: 1px solid var(--line); border-radius: 99px; background: var(--surface); color: var(--muted); font-size: 13px; font-weight: 600; cursor: pointer; transition: all .2s; font-family: inherit; }
+        .track-chip:hover { border-color: var(--primary); color: var(--primary); }
+        .track-chip.active { background: var(--primary); border-color: var(--primary); color: #fff; }
+
+        .grade-chip { padding: 7px 14px; border: 1px solid var(--line); border-radius: 99px; background: var(--surface); color: var(--muted); font-size: 12px; font-weight: 700; cursor: pointer; transition: all .2s; font-family: inherit; }
+        .grade-chip:hover { border-color: var(--accent); color: var(--accent); }
+        .grade-chip.active { background: var(--accent); border-color: var(--accent); color: #fff; }
+
+        /* ===== Sort ===== */
+        .sort-wrap { position: relative; margin-inline-start: auto; }
+        .sort-select { appearance: none; -webkit-appearance: none; padding: 9px 36px 9px 14px; border: 1px solid var(--line); border-radius: var(--radius-md); background: var(--surface); color: var(--text); font-family: inherit; font-size: 13px; font-weight: 600; cursor: pointer; transition: border-color .2s; }
+        .sort-select:hover { border-color: var(--primary); }
+        .sort-select:focus { outline: none; border-color: var(--primary); box-shadow: 0 0 0 3px var(--primary-soft); }
+        .sort-arrow { position: absolute; left: 12px; top: 50%; transform: translateY(-50%); width: 14px; height: 14px; stroke: var(--muted); stroke-width: 2; fill: none; pointer-events: none; }
+
+        /* ===== Results bar ===== */
+        .results-bar { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 12px 16px; margin-bottom: 18px; border-radius: var(--radius-md); background: var(--surface-soft); border: 1px solid var(--line); font-size: 13px; color: var(--muted); }
+        .results-bar strong { color: var(--text); font-weight: 800; }
+        .results-bar .filter-summary { display: inline-flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+        .active-filter-tag { display: inline-flex; align-items: center; gap: 5px; padding: 3px 10px; border-radius: 99px; background: var(--surface); border: 1px solid var(--line); font-size: 11px; font-weight: 700; color: var(--text); }
+        .active-filter-tag b { color: var(--primary); font-weight: 800; }
+        .reset-btn { display: inline-flex; align-items: center; gap: 6px; padding: 6px 12px; border: 1px solid var(--line); border-radius: var(--radius-md); background: var(--surface); color: var(--danger); font-family: inherit; font-size: 12px; font-weight: 700; cursor: pointer; transition: all .2s; }
+        .reset-btn:hover { border-color: var(--danger); background: var(--danger-soft); }
+        .reset-btn svg { width: 14px; height: 14px; stroke: currentColor; stroke-width: 2; fill: none; }
+        .reset-btn[hidden] { display: none; }
+
+        /* ===== Track Colors (Light) ===== */
+        .track-experimental { --track: #059669; --track-bg: rgba(5, 150, 105, .1); }
+        .track-math         { --track: #4f46e5; --track-bg: rgba(79, 70, 229, .1); }
+        .track-humanities   { --track: #d97706; --track-bg: rgba(217, 119, 6, .1); }
+        .track-vocational   { --track: #9333ea; --track-bg: rgba(147, 51, 234, .1); }
+        .track-general      { --track: #64748b; --track-bg: rgba(100, 116, 139, .1); }
+
+        /* ===== Track Colors (Dark) ===== */
+        html[data-theme="dark"] .track-experimental { --track: #34d399; --track-bg: rgba(52, 211, 153, .14); }
+        html[data-theme="dark"] .track-math         { --track: #818cf8; --track-bg: rgba(129, 140, 248, .14); }
+        html[data-theme="dark"] .track-humanities   { --track: #fbbf24; --track-bg: rgba(251, 191, 36, .14); }
+        html[data-theme="dark"] .track-vocational   { --track: #c084fc; --track-bg: rgba(192, 132, 252, .14); }
+        html[data-theme="dark"] .track-general      { --track: #94a3b8; --track-bg: rgba(148, 163, 184, .14); }
+
+        /* ===== Books Grid ===== */
+        .books-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 20px; }
+
+        .book-card {
+            display: flex; flex-direction: column; padding: 24px;
+            border: 1px solid var(--line); border-radius: var(--radius-lg);
+            background: var(--surface); transition: all .25s;
+            position: relative; overflow: hidden; cursor: pointer; text-align: right;
+            font-family: inherit; color: var(--text);
+        }
+        .book-card::before { content: ""; position: absolute; top: 0; right: 0; width: 4px; height: 100%; background: var(--track); opacity: .9; transition: width .25s; }
+        .book-card:hover { transform: translateY(-4px); border-color: var(--track); box-shadow: 0 14px 36px rgba(0,0,0,.1); }
+        .book-card:hover::before { width: 6px; }
+        html[data-theme="dark"] .book-card:hover { box-shadow: 0 14px 36px rgba(0,0,0,.4); }
+        .book-card:focus-visible { outline: 2px solid var(--track); outline-offset: 3px; }
+
+        .book-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; margin-bottom: 18px; }
+        .book-icon { width: 56px; height: 56px; border-radius: var(--radius-md); background: var(--track-bg); color: var(--track); display: grid; place-items: center; flex-shrink: 0; transition: transform .25s; }
+        .book-card:hover .book-icon { transform: scale(1.08) rotate(-4deg); }
+        .book-icon svg { width: 28px; height: 28px; stroke: currentColor; stroke-width: 1.8; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+        .book-grade { padding: 4px 10px; border-radius: 99px; background: var(--surface-soft); color: var(--muted); font-size: 11px; font-weight: 700; }
+
+        .book-title { font-size: 16px; font-weight: 800; color: var(--text); margin: 0 0 8px; line-height: 1.5; }
+        .book-track-label { display: inline-flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 700; color: var(--track); margin-bottom: 16px; }
+        .book-track-label::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--track); }
+        .book-meta { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 18px; }
+        .book-tag { padding: 4px 10px; border-radius: 8px; background: var(--surface-soft); color: var(--muted); font-size: 11px; font-weight: 600; }
+
+        .book-hint { display: flex; align-items: center; justify-content: space-between; padding-top: 14px; border-top: 1px solid var(--line); font-size: 12px; color: var(--muted); font-weight: 600; }
+        .book-hint svg { width: 16px; height: 16px; stroke: var(--track); stroke-width: 2; fill: none; transition: transform .2s; }
+        .book-card:hover .book-hint svg { transform: translateX(-4px); }
+
+        /* ===== Book Drawer ===== */
+        .drawer-backdrop { position: fixed; inset: 0; z-index: 190; background: rgba(15, 18, 30, .55); backdrop-filter: blur(4px); opacity: 0; pointer-events: none; transition: opacity .3s; }
+        body.drawer-open .drawer-backdrop { opacity: 1; pointer-events: auto; }
+        body.drawer-open { overflow: hidden; }
+
+        .book-drawer { position: fixed; top: 0; right: 0; height: 100vh; width: 440px; max-width: 92vw; z-index: 200; background: var(--surface); border-left: 1px solid var(--line); transform: translateX(100%); transition: transform .32s cubic-bezier(.4, 0, .2, 1); display: flex; flex-direction: column; box-shadow: -16px 0 48px rgba(0,0,0,.25); }
+        body.drawer-open .book-drawer { transform: translateX(0); }
+
+        .drawer-head { display: flex; align-items: center; justify-content: space-between; padding: 20px 24px; border-bottom: 1px solid var(--line); flex-shrink: 0; }
+        .drawer-head-title { font-size: 15px; font-weight: 800; color: var(--text); }
+        .drawer-close { width: 36px; height: 36px; display: grid; place-items: center; border: 1px solid var(--line); border-radius: var(--radius-md); background: var(--surface-soft); color: var(--muted); cursor: pointer; transition: all .2s; }
+        .drawer-close:hover { color: var(--danger); border-color: var(--danger); background: var(--danger-soft); }
+        .drawer-close svg { width: 18px; height: 18px; stroke: currentColor; stroke-width: 2; fill: none; stroke-linecap: round; }
+
+        .drawer-body { flex: 1; overflow-y: auto; padding: 24px; }
+
+        .drawer-hero { display: flex; align-items: center; gap: 16px; padding: 20px; border-radius: var(--radius-lg); background: var(--track-bg); margin-bottom: 24px; }
+        .drawer-hero .book-icon { width: 64px; height: 64px; background: var(--surface); }
+        .drawer-hero .book-icon svg { width: 32px; height: 32px; }
+        .drawer-hero-text h3 { font-size: 18px; font-weight: 900; color: var(--text); margin: 0 0 4px; line-height: 1.5; }
+        .drawer-hero-text p { font-size: 12px; color: var(--track); font-weight: 700; margin: 0; }
+
+        .drawer-section { margin-bottom: 24px; }
+        .drawer-section-title { font-size: 12px; font-weight: 800; color: var(--muted); margin: 0 0 12px; letter-spacing: .3px; }
+
+        .drawer-stats { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+        .drawer-stat { padding: 14px; border: 1px solid var(--line); border-radius: var(--radius-md); background: var(--surface-soft); }
+        .drawer-stat strong { display: block; font-size: 18px; font-weight: 900; color: var(--text); margin-bottom: 2px; }
+        .drawer-stat span { font-size: 11px; color: var(--muted); }
+
+        .drawer-info-list { display: flex; flex-direction: column; border: 1px solid var(--line); border-radius: var(--radius-md); overflow: hidden; }
+        .drawer-info-row { display: flex; justify-content: space-between; align-items: center; padding: 13px 16px; border-bottom: 1px solid var(--line); font-size: 13px; gap: 12px; }
+        .drawer-info-row:last-child { border-bottom: none; }
+        .drawer-info-row .k { color: var(--muted); font-weight: 500; flex-shrink: 0; }
+        .drawer-info-row .v { font-weight: 700; color: var(--text); text-align: left; }
+        .drawer-info-row .v.accent { color: var(--track); }
+        .drawer-info-row .v.gold { color: var(--accent); }
+        .drawer-info-row .v.latin-text { font-size: 13px; }
+        .drawer-info-row .v.mono-text { font-size: 12px; color: var(--muted); }
+
+        .drawer-pdf { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 14px 16px; border: 1px solid var(--line); border-radius: var(--radius-md); background: var(--surface-soft); color: var(--text); font-size: 13px; font-weight: 700; transition: all .2s; }
+        .drawer-pdf:hover { border-color: var(--primary); color: var(--primary); }
+        .drawer-pdf svg { width: 18px; height: 18px; stroke: currentColor; stroke-width: 2; fill: none; flex-shrink: 0; }
+
+        .drawer-foot { padding: 20px 24px; border-top: 1px solid var(--line); flex-shrink: 0; background: var(--surface); }
+        .drawer-foot .btn { width: 100%; min-height: 48px; font-size: 15px; }
+
+        /* ===== Empty / Skeleton ===== */
+        .empty-state { grid-column: 1 / -1; padding: 64px 32px; text-align: center; border: 1px dashed var(--line); border-radius: var(--radius-lg); background: var(--surface); }
+        .empty-state svg { width: 56px; height: 56px; stroke: var(--muted); stroke-width: 1.5; fill: none; margin-bottom: 16px; opacity: .5; }
+        .empty-state h3 { font-size: 16px; font-weight: 800; color: var(--text); margin: 0 0 8px; }
+        .empty-state p { font-size: 13px; color: var(--muted); margin: 0; }
+
+        .skeleton-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 20px; width: 100%; }
+        .skeleton-card { height: 240px; border-radius: var(--radius-lg); background: linear-gradient(90deg, var(--surface-soft) 25%, var(--surface) 50%, var(--surface-soft) 75%); background-size: 200% 100%; animation: shimmer 1.5s infinite; }
+        @keyframes shimmer { to { background-position: -200% 0; } }
+
+        /* ===== Mobile Toggle ===== */
+        .mobile-toggle { display: none; position: fixed; bottom: 24px; left: 24px; z-index: 100; width: 56px; height: 56px; border-radius: 50%; background: var(--primary); color: #fff; border: none; box-shadow: 0 8px 24px rgba(91,97,232,.3); place-items: center; cursor: pointer; transition: transform .2s; }
+        .mobile-toggle:hover { transform: scale(1.05); }
+        .mobile-toggle svg { width: 24px; height: 24px; stroke: currentColor; stroke-width: 2; fill: none; }
+
+        /* ===== Responsive ===== */
+        @media (max-width: 900px) {
+            .app-layout { grid-template-columns: 1fr; }
+            .sidebar { position: fixed; right: -280px; top: 0; height: 100vh; z-index: 99; transition: right .3s ease; width: 280px; }
+            .sidebar.open { right: 0; box-shadow: -10px 0 30px rgba(0,0,0,.15); }
+            .mobile-toggle { display: grid; }
+            .main-content { padding: 24px 20px; }
+            .page-header { flex-direction: column; align-items: flex-start; }
+            .sort-wrap { margin-inline-start: 0; width: 100%; }
+            .sort-select { width: 100%; }
+        }
+        @media (max-width: 600px) {
+            .books-grid { grid-template-columns: 1fr; }
+            .drawer-stats { grid-template-columns: 1fr; }
+            .results-bar { flex-direction: column; align-items: flex-start; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="app-layout">
+    <aside class="sidebar" id="sidebar">
+        <a href="dashboard.html" class="sidebar-brand">
+            <svg viewBox="0 0 32 32"><rect x="3" y="3" width="26" height="26" rx="8"/><path d="M9 16l4.5 4.5L23 11"/></svg>
+            تست‌باکس
+        </a>
+        <nav class="sidebar-nav">
+            <a href="dashboard.html" class="sidebar-link"><svg viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>خانه</a>
+            <a href="books.html" class="sidebar-link active"><svg viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 016.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 014 19.5v-15A2.5 2.5 0 016.5 2z"/></svg>دروس</a>
+            <a href="history.html" class="sidebar-link"><svg viewBox="0 0 24 24"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>تحلیل آزمون‌ها</a>
+            <a href="packages.html" class="sidebar-link"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v10M9 10h6M9 14h6"/></svg>خرید سکه</a>
+            <a href="support.html" class="sidebar-link"><svg viewBox="0 0 24 24"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg>پشتیبانی</a>
+            <a href="profile.html" class="sidebar-link"><svg viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>پروفایل</a>
+        </nav>
+        <div class="sidebar-footer">
+            <button class="btn btn-outline" style="width:100%;" onclick="logout()">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 01-2-2V5a2 2 0 012-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+                خروج از حساب
+            </button>
+        </div>
+    </aside>
+
+    <main class="main-content">
+        <header class="page-header">
+            <div>
+                <h1 class="page-title">
+                    <svg viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 016.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 014 19.5v-15A2.5 2.5 0 016.5 2z"/></svg>
+                    دروس
+                </h1>
+                <p class="page-subtitle">درس مورد نظرت رو انتخاب کن و آزمون بده</p>
+            </div>
+            <span class="books-count">
+                <svg viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 016.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 014 19.5v-15A2.5 2.5 0 016.5 2z"/></svg>
+                <span id="count-text">—</span> درس
+            </span>
+        </header>
+
+        <div class="search-wrap">
+            <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+            <input type="text" id="search" class="search-input" placeholder="جست‌وجو در عنوان، درس، رشته یا شناسه کتاب…">
+        </div>
+
+        <div class="filter-bar">
+            <!-- رشته -->
+            <div class="filter-row">
+                <span class="filter-label">
+                    <svg viewBox="0 0 24 24"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>
+                    رشته
+                </span>
+                <div class="chip-group" id="track-filter">
+                    <button class="track-chip active" data-track="all">همه</button>
+                    <button class="track-chip" data-track="ExperimentalSciences">تجربی</button>
+                    <button class="track-chip" data-track="Mathematics">ریاضی</button>
+                    <button class="track-chip" data-track="Humanities">انسانی</button>
+                    <button class="track-chip" data-track="Vocational">فنی‌وحرفه‌ای</button>
+                </div>
+            </div>
+            <!-- پایه -->
+            <div class="filter-row">
+                <span class="filter-label">
+                    <svg viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 016.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 014 19.5v-15A2.5 2.5 0 016.5 2z"/></svg>
+                    پایه
+                </span>
+                <div class="chip-group" id="grade-filter">
+                    <button class="grade-chip active" data-grade="all">همه</button>
+                    <!-- پایه‌ها داینامیک ساخته می‌شن -->
+                </div>
+                <!-- مرتب‌سازی -->
+                <div class="sort-wrap">
+                    <select class="sort-select" id="sort-select">
+                        <option value="default">مرتب‌سازی: پیش‌فرض</option>
+                        <option value="grade-asc">پایه (کم به زیاد)</option>
+                        <option value="grade-desc">پایه (زیاد به کم)</option>
+                        <option value="year-desc">جدیدترین چاپ</option>
+                        <option value="title-asc">الفبا (پیش‌فرض)</option>
+                    </select>
+                    <svg class="sort-arrow" viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg>
+                </div>
+            </div>
+        </div>
+
+        <!-- نوار نتایج -->
+        <div class="results-bar" id="results-bar">
+            <span class="filter-summary">
+                نمایش <strong id="shown-count">—</strong> از <strong id="total-count">—</strong> درس
+                <span id="active-tags"></span>
+            </span>
+            <button class="reset-btn" id="reset-btn" hidden>
+                <svg viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg>
+                پاک‌سازی فیلترها
+            </button>
+        </div>
+
+        <div id="books-list" class="books-grid">
+            <div class="skeleton-grid">
+                <div class="skeleton-card"></div><div class="skeleton-card"></div>
+                <div class="skeleton-card"></div><div class="skeleton-card"></div>
+            </div>
+        </div>
+    </main>
+</div>
+
+<!-- ===== Drawer ===== -->
+<div class="drawer-backdrop" id="drawer-backdrop"></div>
+<aside class="book-drawer" id="book-drawer" aria-hidden="true">
+    <div class="drawer-head">
+        <span class="drawer-head-title">جزئیات درس</span>
+        <button class="drawer-close" id="drawer-close" aria-label="بستن">
+            <svg viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+    </div>
+    <div class="drawer-body" id="drawer-body"></div>
+    <div class="drawer-foot">
+        <a href="#" class="btn btn-primary" id="drawer-cta">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+            شروع آزمون
+        </a>
+    </div>
+</aside>
+
+<button class="mobile-toggle" id="menu-btn" aria-label="منو">
+    <svg viewBox="0 0 24 24"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+</button>
+
+<script src="app.js"></script>
+<script>
+    if (!requireAuth()) throw new Error('stop');
+
+    let allBooks = [];
+    let currentTrack = 'all';
+    let currentGrade = 'all';
+    let currentSort = 'default';
+    let searchQuery = '';
+
+ const trackNames = {
+    // شاخه‌های نظری
+    'ExperimentalSciences': 'علوم تجربی',
+    'Mathematics': 'ریاضی و فیزیک',
+    'Humanities': 'علوم انسانی',
+
+    // شاخه‌های فنی و مهارتی
+    'TechnicalVocational': 'فنی و حرفه‌ای',
+    'Vocational': 'فنی و حرفه‌ای',
+    'WorkKnowledge': 'کاردانش',
+    'Technical': 'فنی',
+    'VocationalEducation': 'فنی و حرفه‌ای',
+
+    // سایر گروه‌ها
+    'General': 'عمومی',
+    'Common': 'مشترک',
+    'All': 'همه رشته‌ها',
+    'Other': 'سایر',
+
+    // مقادیر فارسی احتمالی
+    'علوم تجربی': 'علوم تجربی',
+    'ریاضی': 'ریاضی و فیزیک',
+    'ریاضی و فیزیک': 'ریاضی و فیزیک',
+    'علوم انسانی': 'علوم انسانی',
+    'فنی و حرفه‌ای': 'فنی و حرفه‌ای',
+    'کاردانش': 'کاردانش',
+    'عمومی': 'عمومی',
+    'مشترک': 'مشترک'
+};
+    const trackClasses = {
+        'ExperimentalSciences': 'track-experimental',
+        'Mathematics': 'track-math',
+        'Humanities': 'track-humanities',
+        'Vocational': 'track-vocational'
+    };
+
+    const SUBJECT_ICONS = {
+        biology: '<path d="M6 18h8"/><path d="M3 22h18"/><path d="M14 22a7 7 0 1 0 0-14h-1"/><path d="M9 14h2"/><path d="M9 12a2 2 0 0 1-2-2V6h6v4a2 2 0 0 1-2 2Z"/><path d="M12 6V3a1 1 0 0 0-1-1H9a1 1 0 0 0-1 1v3"/>',
+        mathematics: '<rect x="4" y="2" width="16" height="20" rx="2"/><line x1="8" y1="6" x2="16" y2="6"/><line x1="8" y1="10" x2="8.01" y2="10"/><line x1="12" y1="10" x2="12.01" y2="10"/><line x1="16" y1="10" x2="16.01" y2="10"/><line x1="8" y1="14" x2="8.01" y2="14"/><line x1="12" y1="14" x2="12.01" y2="14"/><line x1="16" y1="14" x2="16.01" y2="14"/><line x1="8" y1="18" x2="8.01" y2="18"/><line x1="12" y1="18" x2="16" y2="18"/>',
+        physics: '<circle cx="12" cy="12" r="1"/><ellipse cx="12" cy="12" rx="10" ry="4.2"/><ellipse cx="12" cy="12" rx="10" ry="4.2" transform="rotate(60 12 12)"/><ellipse cx="12" cy="12" rx="10" ry="4.2" transform="rotate(120 12 12)"/>',
+        chemistry: '<path d="M9 3h6"/><path d="M10 3v6.3L4.7 18a2 2 0 0 0 1.7 3h11.2a2 2 0 0 0 1.7-3L14 9.3V3"/><path d="M7 15h10"/>',
+        literature: '<path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/><path d="m14 9-2 2 4 4 2-2-4-4z"/>',
+        arabic: '<path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/><path d="M12 8v4M10 10h4"/>',
+        english: '<circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/>',
+        religion: '<path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/><path d="M15 8a3 3 0 1 0 0 6 3.5 3.5 0 0 1 0-6z"/>',
+        philosophy: '<path d="M9.5 2A2.5 2.5 0 0 1 12 4.5v15a2.5 2.5 0 0 1-4.96.44 2.5 2.5 0 0 1-2.96-3.08 3 3 0 0 1-.34-5.58 2.5 2.5 0 0 1 1.32-4.24 2.5 2.5 0 0 1 1.98-3A2.5 2.5 0 0 1 9.5 2Z"/><path d="M14.5 2A2.5 2.5 0 0 0 12 4.5v15a2.5 2.5 0 0 0 4.96.44 2.5 2.5 0 0 0 2.96-3.08 3 3 0 0 0 .34-5.58 2.5 2.5 0 0 0-1.32-4.24 2.5 2.5 0 0 0-1.98-3A2.5 2.5 0 0 0 14.5 2Z"/>',
+        psychology: '<path d="M9.5 2A2.5 2.5 0 0 1 12 4.5v15a2.5 2.5 0 0 1-4.96.44 2.5 2.5 0 0 1-2.96-3.08 3 3 0 0 1-.34-5.58 2.5 2.5 0 0 1 1.32-4.24 2.5 2.5 0 0 1 1.98-3A2.5 2.5 0 0 1 9.5 2Z"/><path d="M14.5 2A2.5 2.5 0 0 0 12 4.5v15a2.5 2.5 0 0 0 4.96.44 2.5 2.5 0 0 0 2.96-3.08 3 3 0 0 0 .34-5.58 2.5 2.5 0 0 0-1.32-4.24 2.5 2.5 0 0 0-1.98-3A2.5 2.5 0 0 0 14.5 2Z"/>',
+        history: '<path d="M5 22h14"/><path d="M5 2h14"/><path d="M17 22v-4.17a2 2 0 0 0-.59-1.42L12 12l-4.41 4.41A2 2 0 0 0 7 17.83V22"/><path d="M7 2v4.17a2 2 0 0 0 .59 1.42L12 12l4.41-4.41A2 2 0 0 0 17 6.17V2"/>',
+        geography: '<circle cx="12" cy="12" r="10"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/>',
+        economics: '<line x1="12" y1="20" x2="12" y2="10"/><line x1="18" y1="20" x2="18" y2="4"/><line x1="6" y1="20" x2="6" y2="16"/><path d="M2 20h20"/>',
+        computer: '<rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/><path d="m7 8 2 2-2 2"/><line x1="13" y1="12" x2="16" y2="12"/>',
+        art: '<path d="M12 22a10 10 0 1 1 0-20 10 10 0 0 1 0 20z"/><circle cx="7.5" cy="10.5" r="1"/><circle cx="12" cy="7.5" r="1"/><circle cx="16.5" cy="10.5" r="1"/><path d="M12 22a5 5 0 0 1 0-10 3 3 0 0 0 0 6"/>',
+        sports: '<circle cx="12" cy="12" r="10"/><path d="M4.93 4.93 12 12l7.07-7.07"/><path d="M4.93 19.07 12 12l7.07 7.07"/><path d="M12 2v20"/>',
+        driving: '<circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="3"/><path d="M12 9V2"/><path d="m9.5 14.5-6 3.5"/><path d="m14.5 14.5 6 3.5"/>',
+        default: '<path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/>'
+    };
+
+    const SUBJECT_ALIASES = {
+        'biology': 'biology', 'زیست': 'biology', 'زیست‌شناسی': 'biology', 'زیست شناسی': 'biology',
+        'mathematics': 'mathematics', 'math': 'mathematics', 'ریاضی': 'mathematics',
+        'physics': 'physics', 'فیزیک': 'physics',
+        'chemistry': 'chemistry', 'شیمی': 'chemistry',
+        'literature': 'literature', 'ادبیات': 'literature', 'فارسی': 'literature',
+        'arabic': 'arabic', 'عربی': 'arabic',
+        'english': 'english', 'زبان': 'english', 'انگلیسی': 'english',
+        'religion': 'religion', 'دینی': 'religion', 'قرآن': 'religion',
+        'philosophy': 'philosophy', 'فلسفه': 'philosophy', 'منطق': 'philosophy',
+        'psychology': 'psychology', 'روانشناسی': 'psychology', 'روان‌شناسی': 'psychology',
+        'history': 'history', 'تاریخ': 'history',
+        'geography': 'geography', 'جغرافیا': 'geography',
+        'economics': 'economics', 'اقتصاد': 'economics',
+        'computer': 'computer', 'کامپیوتر': 'computer', 'رایانه': 'computer', 'فناوری': 'computer',
+        'art': 'art', 'هنر': 'art', 'تصویری': 'art',
+        'sports': 'sports', 'ورزش': 'sports', 'تربیت‌بدنی': 'sports',
+        'driving': 'driving', 'رانندگی': 'driving', 'آیین‌نامه': 'driving'
+    };
+
+    function getSubjectIcon(subject) {
+        if (!subject) return SUBJECT_ICONS.default;
+        const key = String(subject).trim().toLowerCase();
+        const mapped = SUBJECT_ALIASES[key];
+        return mapped ? SUBJECT_ICONS[mapped] : SUBJECT_ICONS.default;
+    }
+    function getTrackClass(track) { return trackClasses[track] || 'track-general'; }
+    function getTrackLabel(track) { return trackNames[track] || 'عمومی'; }
+
+    /* ===== ساخت chip های پایه داینامیک ===== */
+    function buildGradeChips() {
+        const grades = [...new Set(allBooks.map(b => b.grade).filter(Boolean))].sort((a, b) => a - b);
+        const wrap = document.getElementById('grade-filter');
+        // نگه‌داشتن chip "همه"
+        wrap.querySelectorAll('.grade-chip:not([data-grade="all"])').forEach(c => c.remove());
+        grades.forEach(g => {
+            const btn = document.createElement('button');
+            btn.className = 'grade-chip';
+            btn.dataset.grade = g;
+            btn.textContent = 'پایه ' + faNum(g);
+            wrap.appendChild(btn);
+        });
+    }
+
+    /* ===== رندر ===== */
+    function render(list) {
+        const grid = document.getElementById('books-list');
+        document.getElementById('count-text').textContent = faNum(list.length);
+        document.getElementById('shown-count').textContent = faNum(list.length);
+        document.getElementById('total-count').textContent = faNum(allBooks.length);
+        updateResultsBar();
+
+        if (!list.length) {
+            grid.innerHTML = `
+                <div class="empty-state">
+                    <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><line x1="8" y1="11" x2="14" y2="11"/></svg>
+                    <h3>درسی پیدا نشد</h3>
+                    <p>عبارت جست‌وجو یا فیلترها را تغییر بده</p>
+                </div>`;
+            return;
+        }
+
+        grid.innerHTML = list.map((b, i) => {
+            const cls = getTrackClass(b.academic_track);
+            const label = getTrackLabel(b.academic_track);
+            const icon = getSubjectIcon(b.subject);
+            return `
+                <article class="book-card ${cls}" tabindex="0" data-index="${i}" role="button" aria-label="جزئیات ${b.title || 'درس'}">
+                    <div class="book-top">
+                        <div class="book-icon"><svg viewBox="0 0 24 24">${icon}</svg></div>
+                        <span class="book-grade">پایه ${faNum(b.grade)}</span>
+                    </div>
+                    <h3 class="book-title">${b.title || 'بدون عنوان'}</h3>
+                    <span class="book-track-label">${label}</span>
+                    <div class="book-meta">
+                        ${b.publication_year ? `<span class="book-tag">چاپ ${faNum(b.publication_year)}</span>` : ''}
+                        ${b.edition_number ? `<span class="book-tag">ویرایش ${faNum(b.edition_number)}</span>` : ''}
+                    </div>
+                    <div class="book-hint">
+                        <span>مشاهده جزئیات</span>
+                        <svg viewBox="0 0 24 24"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>
+                    </div>
+                </article>`;
+        }).join('');
+    }
+
+    /* ===== نوار نتایج + تگ فیلترهای فعال ===== */
+    function updateResultsBar() {
+        const tags = [];
+        if (currentTrack !== 'all') tags.push(`<span class="active-filter-tag">رشته: <b>${getTrackLabel(currentTrack)}</b></span>`);
+        if (currentGrade !== 'all') tags.push(`<span class="active-filter-tag">پایه: <b>${faNum(currentGrade)}</b></span>`);
+        if (searchQuery) tags.push(`<span class="active-filter-tag">جست‌وجو: <b>«${searchQuery}»</b></span>`);
+        if (currentSort !== 'default') tags.push(`<span class="active-filter-tag">مرتب: <b>${document.getElementById('sort-select').selectedOptions[0].textContent.replace('مرتب‌سازی: ','')}</b></span>`);
+
+        document.getElementById('active-tags').innerHTML = tags.length ? ' ' + tags.join(' ') : '';
+        document.getElementById('reset-btn').hidden = tags.length === 0;
+    }
+
+    /* ===== Drawer ===== */
+    const drawer = document.getElementById('book-drawer');
+    const drawerBody = document.getElementById('drawer-body');
+    const drawerCta = document.getElementById('drawer-cta');
+    const backdrop = document.getElementById('drawer-backdrop');
+
+    function openDrawer(book) {
+        const cls = getTrackClass(book.academic_track);
+        const label = getTrackLabel(book.academic_track);
+        const icon = getSubjectIcon(book.subject);
+
+        drawerBody.innerHTML = `
+            <div class="${cls}">
+                <div class="drawer-hero">
+                    <div class="book-icon"><svg viewBox="0 0 24 24">${icon}</svg></div>
+                    <div class="drawer-hero-text">
+                        <h3>${book.title || 'بدون عنوان'}</h3>
+                        <p>${label}</p>
+                    </div>
+                </div>
+
+                <div class="drawer-section">
+                    <h4 class="drawer-section-title">اطلاعات کلی</h4>
+                    <div class="drawer-stats">
+                        <div class="drawer-stat"><strong>پایه ${faNum(book.grade)}</strong><span>مقطع تحصیلی</span></div>
+                        <div class="drawer-stat"><strong>${book.edition_number ? faNum(book.edition_number) : '—'}</strong><span>شماره ویرایش</span></div>
+                    </div>
+                </div>
+
+                <div class="drawer-section">
+                    <h4 class="drawer-section-title">مشخصات کتاب</h4>
+                    <div class="drawer-info-list">
+                        <div class="drawer-info-row"><span class="k">رشته</span><span class="v accent">${label}</span></div>
+                        <div class="drawer-info-row"><span class="k">موضوع</span><span class="v latin-text">${book.subject || '—'}</span></div>
+                        <div class="drawer-info-row"><span class="k">سال انتشار</span><span class="v latin-text">${book.publication_year || '—'}</span></div>
+                        <div class="drawer-info-row"><span class="k">زبان</span><span class="v">${book.language === 'fa' ? 'فارسی' : (book.language || '—')}</span></div>
+                        <div class="drawer-info-row"><span class="k">شناسه</span><span class="v mono-text">#${book.book_id}</span></div>
+                    </div>
+                </div>
+
+                ${book.pdf_url ? `
+                <div class="drawer-section">
+                    <h4 class="drawer-section-title">منبع</h4>
+                    <a href="${book.pdf_url}" target="_blank" rel="noopener" class="drawer-pdf">
+                        <span>مشاهده فایل PDF کتاب</span>
+                        <svg viewBox="0 0 24 24"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+                    </a>
+                </div>` : ''}
+
+                <div class="drawer-section">
+                    <h4 class="drawer-section-title">چرا این درس؟</h4>
+                    <div class="drawer-info-list">
+                        <div class="drawer-info-row"><span class="k">پاسخ تشریحی</span><span class="v accent">✓ دارد</span></div>
+                        <div class="drawer-info-row"><span class="k">ارجاع به کتاب</span><span class="v accent">✓ فصل و صفحه</span></div>
+                        <div class="drawer-info-row"><span class="k">هزینه هر سوال</span><span class="v gold">۱ سکه</span></div>
+                    </div>
+                </div>
+            </div>`;
+
+        drawerCta.href = `exam.html?book_id=${book.book_id}`;
+        document.body.classList.add('drawer-open');
+        drawer.setAttribute('aria-hidden', 'false');
+    }
+
+    function closeDrawer() {
+        document.body.classList.remove('drawer-open');
+        drawer.setAttribute('aria-hidden', 'true');
+    }
+
+    document.getElementById('books-list').addEventListener('click', (e) => {
+        const card = e.target.closest('.book-card');
+        if (!card) return;
+        const idx = parseInt(card.dataset.index, 10);
+        const book = getFiltered()[idx];
+        if (book) openDrawer(book);
+    });
+
+    document.getElementById('books-list').addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') {
+            const card = e.target.closest('.book-card');
+            if (card) { e.preventDefault(); card.click(); }
+        }
+    });
+
+    document.getElementById('drawer-close').addEventListener('click', closeDrawer);
+    backdrop.addEventListener('click', closeDrawer);
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeDrawer(); });
+
+    /* ===== فیلتر + مرتب‌سازی ===== */
+    function getFiltered() {
+        let list = allBooks.slice();
+        if (currentTrack !== 'all') list = list.filter(b => b.academic_track === currentTrack);
+        if (currentGrade !== 'all') list = list.filter(b => String(b.grade) === String(currentGrade));
+        if (searchQuery) {
+            const q = searchQuery.toLowerCase();
+            list = list.filter(b =>
+                (b.title || '').toLowerCase().includes(q) ||
+                (b.subject || '').toLowerCase().includes(q) ||
+                String(b.book_id || '').toLowerCase().includes(q) ||
+                String(b.publication_year || '').includes(q) ||
+                getTrackLabel(b.academic_track).includes(q)
+            );
+        }
+        switch (currentSort) {
+            case 'grade-asc':  list.sort((a, b) => (a.grade || 0) - (b.grade || 0)); break;
+            case 'grade-desc': list.sort((a, b) => (b.grade || 0) - (a.grade || 0)); break;
+            case 'year-desc':  list.sort((a, b) => (b.publication_year || 0) - (a.publication_year || 0)); break;
+            case 'title-asc':  list.sort((a, b) => (a.title || '').localeCompare(b.title || '', 'fa')); break;
+        }
+        return list;
+    }
+
+    function applyFilters() { render(getFiltered()); }
+
+    document.getElementById('search').addEventListener('input', (e) => {
+        searchQuery = e.target.value.trim();
+        applyFilters();
+    });
+
+    document.getElementById('track-filter').addEventListener('click', (e) => {
+        const chip = e.target.closest('.track-chip');
+        if (!chip) return;
+        document.querySelectorAll('#track-filter .track-chip').forEach(c => c.classList.remove('active'));
+        chip.classList.add('active');
+        currentTrack = chip.dataset.track;
+        applyFilters();
+    });
+
+    document.getElementById('grade-filter').addEventListener('click', (e) => {
+        const chip = e.target.closest('.grade-chip');
+        if (!chip) return;
+        document.querySelectorAll('#grade-filter .grade-chip').forEach(c => c.classList.remove('active'));
+        chip.classList.add('active');
+        currentGrade = chip.dataset.grade;
+        applyFilters();
+    });
+
+    document.getElementById('sort-select').addEventListener('change', (e) => {
+        currentSort = e.target.value;
+        applyFilters();
+    });
+
+    document.getElementById('reset-btn').addEventListener('click', () => {
+        currentTrack = 'all'; currentGrade = 'all'; currentSort = 'default'; searchQuery = '';
+        document.getElementById('search').value = '';
+        document.getElementById('sort-select').value = 'default';
+        document.querySelectorAll('#track-filter .track-chip').forEach(c => c.classList.toggle('active', c.dataset.track === 'all'));
+        document.querySelectorAll('#grade-filter .grade-chip').forEach(c => c.classList.toggle('active', c.dataset.grade === 'all'));
+        applyFilters();
+    });
+
+    /* ===== Mobile Sidebar ===== */
+    const sidebar = document.getElementById('sidebar');
+    const menuBtn = document.getElementById('menu-btn');
+    menuBtn.addEventListener('click', () => sidebar.classList.toggle('open'));
+    document.addEventListener('click', (e) => {
+        if (!sidebar.contains(e.target) && !menuBtn.contains(e.target)) sidebar.classList.remove('open');
+    });
+
+    /* ===== Load ===== */
+    async function load() {
+        try {
+            const r = await apiCall('/v1/books');
+            allBooks = r.data || [];
+            buildGradeChips();
+            applyFilters();
+        } catch (e) {
+            document.getElementById('books-list').innerHTML = `
+                <div class="empty-state">
+                    <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+                    <h3>خطا در دریافت دروس</h3>
+                    <p>${e.message || 'لطفاً صفحه را رفرش کن'}</p>
+                </div>`;
+        }
+    }
+    load();
+</script>
+</body>
+</html>
